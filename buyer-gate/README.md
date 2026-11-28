@@ -12,10 +12,12 @@ python3 buyer-gate/check.py examples/buyer-gate/policy.json \
   --policy-sha256 "$POLICY_SHA" \
   --root examples/buyer-gate \
   --json-out buyer-gate-report.json
-python3 -m unittest discover -s tests -p 'test_buyer_gate.py' -v
+python3 -m unittest discover -s tests -p 'test_buyer_gate*.py' -v
 ```
 
 **Important:** The above command computes a hash from the SAME checkout, so it is only a **smoke test**. For adversarial producer changes, a buyer/reviewer must separately approve and pin the hash **before** accepting the agent's output, ideally in a protected workflow or independent trusted checkout.
+
+For a complete synthetic pass/fail example with a separately documented policy digest, see the [offline matrix demo](../examples/matrix-demo/README.md). No account, API key or payment is needed.
 
 ## 2. Use in GitHub Actions
 
