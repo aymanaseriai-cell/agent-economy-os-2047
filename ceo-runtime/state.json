@@ -293,6 +293,13 @@
       "score": 11,
       "tier": "research_only"
     },
+    "https://github.com/Govcraft/beankeeper/issues/369": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 11,
+      "tier": "research_only"
+    },
     "https://github.com/HospitiumRIS/HospitiumRIS/issues/147": {
       "days_observed": 2,
       "first_seen_day": "2026-11-24",
@@ -396,13 +403,6 @@
       "first_seen_day": "2026-11-22",
       "last_seen_day": "2026-11-28",
       "score": 15,
-      "tier": "research_only"
-    },
-    "https://github.com/MSKazemi/novafabric/issues/286": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 10,
       "tier": "research_only"
     },
     "https://github.com/MahyarJ/spacory/issues/140": {
@@ -706,13 +706,6 @@
       "score": 14,
       "tier": "research_only"
     },
-    "https://github.com/ahed-jneed/ai-assurance/issues/356": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 9,
-      "tier": "research_only"
-    },
     "https://github.com/ahed-jneed/ai-assurance/issues/360": {
       "days_observed": 2,
       "first_seen_day": "2026-11-24",
@@ -788,6 +781,13 @@
       "first_seen_day": "2026-11-24",
       "last_seen_day": "2026-11-26",
       "score": 13,
+      "tier": "research_only"
+    },
+    "https://github.com/ansqhd5774-Choi/zgmini-pc-control/issues/4661": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 14,
       "tier": "research_only"
     },
     "https://github.com/arflexx/Airflex/issues/650": {
@@ -1201,13 +1201,6 @@
       "first_seen_day": "2026-11-21",
       "last_seen_day": "2026-11-28",
       "score": 13,
-      "tier": "research_only"
-    },
-    "https://github.com/hanzoai/agents/issues/84": {
-      "days_observed": 2,
-      "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-22",
-      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/hanzoai/agents/issues/85": {
@@ -1866,6 +1859,13 @@
       "first_seen_day": "2026-11-21",
       "last_seen_day": "2026-11-22",
       "score": 16,
+      "tier": "research_only"
+    },
+    "https://github.com/shahoo-workspace/shahoo/issues/47": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 18,
       "tier": "research_only"
     },
     "https://github.com/sixLUKEY/little-fire-flames/issues/1": {
