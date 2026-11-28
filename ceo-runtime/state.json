@@ -286,13 +286,6 @@
       "score": 12,
       "tier": "research_only"
     },
-    "https://github.com/GaelCT/FastASL/issues/23": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 11,
-      "tier": "research_only"
-    },
     "https://github.com/Govcraft/beankeeper/issues/369": {
       "days_observed": 1,
       "first_seen_day": "2026-11-28",
@@ -413,9 +406,9 @@
       "tier": "research_only"
     },
     "https://github.com/MokuTeam/herdr-agent-board/issues/634": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-11-23",
-      "last_seen_day": "2026-11-23",
+      "last_seen_day": "2026-11-28",
       "score": 12,
       "tier": "research_only"
     },
@@ -508,6 +501,13 @@
       "first_seen_day": "2026-11-26",
       "last_seen_day": "2026-11-26",
       "score": 11,
+      "tier": "research_only"
+    },
+    "https://github.com/PeterPontbriand/investment-analysis-engine/issues/321": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/Pi-Defi-world/acbu-backend/issues/1380": {
@@ -746,6 +746,13 @@
       "first_seen_day": "2026-11-24",
       "last_seen_day": "2026-11-25",
       "score": 15,
+      "tier": "research_only"
+    },
+    "https://github.com/akoita/agent-forge/issues/300": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/alfonsodg/lightdash/issues/40": {
@@ -1701,9 +1708,9 @@
       "tier": "research_only"
     },
     "https://github.com/neilkpatel/whatagentsbuy/issues/16": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-11-23",
-      "last_seen_day": "2026-11-23",
+      "last_seen_day": "2026-11-28",
       "score": 14,
       "tier": "research_only"
     },
@@ -1868,10 +1875,10 @@
       "score": 18,
       "tier": "research_only"
     },
-    "https://github.com/sixLUKEY/little-fire-flames/issues/1": {
-      "days_observed": 2,
-      "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-22",
+    "https://github.com/sinhaparth5/sutra/issues/28": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
       "score": 10,
       "tier": "research_only"
     },
@@ -2041,13 +2048,6 @@
       "first_seen_day": "2026-11-24",
       "last_seen_day": "2026-11-25",
       "score": 16,
-      "tier": "research_only"
-    },
-    "https://github.com/voku/agent-decision/issues/4": {
-      "days_observed": 2,
-      "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-22",
-      "score": 10,
       "tier": "research_only"
     },
     "https://github.com/vstorm-co/agenticos/issues/3342": {
