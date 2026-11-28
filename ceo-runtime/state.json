@@ -392,9 +392,9 @@
       "tier": "research_only"
     },
     "https://github.com/Luminous-Dynamics/mycelix/issues/830": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
+      "last_seen_day": "2026-11-28",
       "score": 15,
       "tier": "research_only"
     },
@@ -515,6 +515,13 @@
       "first_seen_day": "2026-11-25",
       "last_seen_day": "2026-11-26",
       "score": 10,
+      "tier": "research_only"
+    },
+    "https://github.com/Riebart/AgenticDefense/issues/5": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 16,
       "tier": "research_only"
     },
     "https://github.com/RockyRous/Orbita/issues/19": {
@@ -697,13 +704,6 @@
       "first_seen_day": "2026-11-24",
       "last_seen_day": "2026-11-25",
       "score": 14,
-      "tier": "research_only"
-    },
-    "https://github.com/ahed-jneed/ai-assurance/issues/352": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/ahed-jneed/ai-assurance/issues/356": {
