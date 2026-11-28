@@ -615,13 +615,6 @@
       "score": 17,
       "tier": "research_only"
     },
-    "https://github.com/WaylonWalker/markata/issues/2095": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 9,
-      "tier": "research_only"
-    },
     "https://github.com/Xander-Xai/Customer-Service-AI-Agent/issues/31": {
       "days_observed": 2,
       "first_seen_day": "2026-11-23",
@@ -1327,6 +1320,13 @@
       "first_seen_day": "2026-11-26",
       "last_seen_day": "2026-11-26",
       "score": 22,
+      "tier": "research_only"
+    },
+    "https://github.com/ibudasov/forseti/issues/253": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 11,
       "tier": "research_only"
     },
     "https://github.com/imandodo01/Tymetry-web/issues/41": {
