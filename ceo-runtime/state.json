@@ -265,6 +265,13 @@
       "score": 11,
       "tier": "research_only"
     },
+    "https://github.com/FLI-Golf/FliHub-3/issues/94": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 13,
+      "tier": "research_only"
+    },
     "https://github.com/Flanxiyum001/Ryoko/issues/49": {
       "days_observed": 1,
       "first_seen_day": "2026-11-23",
@@ -501,13 +508,6 @@
       "first_seen_day": "2026-11-22",
       "last_seen_day": "2026-11-23",
       "score": 11,
-      "tier": "research_only"
-    },
-    "https://github.com/RahulModugula/gemini-hackathon/issues/24": {
-      "days_observed": 2,
-      "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-22",
-      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/ReinderVosDeWael/rocx/issues/70": {
@@ -1904,9 +1904,9 @@
       "tier": "research_only"
     },
     "https://github.com/sympoies/nils-cli/issues/4179": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-11-27",
-      "last_seen_day": "2026-11-27",
+      "last_seen_day": "2026-11-28",
       "score": 11,
       "tier": "research_only"
     },
