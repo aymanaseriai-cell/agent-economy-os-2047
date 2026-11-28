@@ -4,16 +4,17 @@ on:
     paths:
       - 'buyer-gate/**'
       - 'action.yml'
-      - 'action.yml'
-      - 'tests/test_buyer_gate.py'
+      - 'tests/test_buyer_gate*.py'
       - 'examples/buyer-gate/**'
+      - 'examples/matrix-demo/**'
       - '.github/workflows/buyer-gate-ci.yml'
   pull_request:
     paths:
       - 'buyer-gate/**'
       - 'action.yml'
-      - 'tests/test_buyer_gate.py'
+      - 'tests/test_buyer_gate*.py'
       - 'examples/buyer-gate/**'
+      - 'examples/matrix-demo/**'
       - '.github/workflows/buyer-gate-ci.yml'
   workflow_dispatch:
 permissions:
@@ -31,6 +32,13 @@ jobs:
           python-version: '3.12'
       - name: Adversarial local gate tests
         run: python3 -m unittest discover -s tests -p 'test_buyer_gate.py' -v
+      - name: Verify offline demo pass and fail
+        shell: bash
+        run: |
+          python3 buyer-gate/check.py examples/matrix-demo/policy.json --root examples/matrix-demo/pass --policy-sha256 ae7d7d0a4f151cd4e6751b035e945ea0559917aa5afa08413dad1fc3bc992b38
+          rc=0
+          python3 buyer-gate/check.py examples/matrix-demo/policy.json --root examples/matrix-demo/fail --policy-sha256 ae7d7d0a4f151cd4e6751b035e945ea0559917aa5afa08413dad1fc3bc992b38 || rc=$?
+          test "$rc" -eq 1
       - name: Smoke-only policy hash calculation
         id: sample-pin
         shell: bash
