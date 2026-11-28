@@ -11,8 +11,8 @@ import {parseGithubIssue,parseTransferRequest,analyzeGithubIssue,syntheticExampl
 import {checkUsdcTransfer} from "./onchain.mjs";
 const NAME="agent-bounty-truth-gate";
 const P="/functions/v1/"+NAME;
-const ROOT="https://jzallxzbbdtelcpabfgr.supabase.co"+P;
-const PAYEE="0x935ad91b70c6d0769871416c5904d06fbf9ef586";
+const ROOT="https://slxcsawutbyetqvqzmnc.supabase.co"+P;
+const PAYEE="0xf89f9c88aeb24739340a16c67e2d6cd9b99e13a4";
 const CHAIN="eip155:8453",USDC="0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const PRICE="$0.005";
 const server=new x402ResourceServer(new HTTPFacilitatorClient({url:"https://facilitator.payai.network"}))
