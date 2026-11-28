@@ -461,13 +461,6 @@
       "score": 12,
       "tier": "research_only"
     },
-    "https://github.com/OWASP/Agentic-Evidence/issues/15": {
-      "days_observed": 2,
-      "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-22",
-      "score": 9,
-      "tier": "research_only"
-    },
     "https://github.com/Oddmash/oddmash-skills/issues/89": {
       "days_observed": 1,
       "first_seen_day": "2026-11-25",
@@ -679,9 +672,9 @@
       "tier": "research_only"
     },
     "https://github.com/ZaxbyHub/opencode-swarm/issues/3953": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-11-27",
-      "last_seen_day": "2026-11-27",
+      "last_seen_day": "2026-11-28",
       "score": 14,
       "tier": "research_only"
     },
@@ -1432,6 +1425,13 @@
       "first_seen_day": "2026-11-25",
       "last_seen_day": "2026-11-25",
       "score": 14,
+      "tier": "research_only"
+    },
+    "https://github.com/lancer1977/mindblank/issues/29": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 10,
       "tier": "research_only"
     },
     "https://github.com/lbacik/agent-operator-contract/issues/49": {
