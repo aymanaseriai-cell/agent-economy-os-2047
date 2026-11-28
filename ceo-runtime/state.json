@@ -328,13 +328,6 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/Jaimin-ptl07/FinancialDocumentIntelligence/issues/36": {
-      "days_observed": 2,
-      "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-22",
-      "score": 11,
-      "tier": "research_only"
-    },
     "https://github.com/Jev-Engineering/cookbook/issues/441": {
       "days_observed": 1,
       "first_seen_day": "2026-11-22",
@@ -1771,9 +1764,9 @@
       "tier": "research_only"
     },
     "https://github.com/ozand/kb-bootstrap/issues/129": {
-      "days_observed": 2,
+      "days_observed": 3,
       "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-24",
+      "last_seen_day": "2026-11-28",
       "score": 16,
       "tier": "research_only"
     },
@@ -1908,6 +1901,13 @@
       "first_seen_day": "2026-11-28",
       "last_seen_day": "2026-11-28",
       "score": 13,
+      "tier": "research_only"
+    },
+    "https://github.com/superdupersimple/simple/issues/10": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-28",
+      "score": 10,
       "tier": "research_only"
     },
     "https://github.com/sympoies/nils-cli/issues/4179": {
