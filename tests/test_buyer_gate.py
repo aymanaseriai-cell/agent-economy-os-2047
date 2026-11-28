@@ -143,5 +143,29 @@ class BuyerPinnedGateTests(unittest.TestCase):
         self.pin = self.save()
         self.assertEqual(self.run_gate()["errors"], ["SYMLINK_NOT_ALLOWED"])
 
+    def test_duplicate_artifact_keys_denied(self):
+        self.pin = self.save()
+        (self.p / "outputs" / "answer.json").write_text('{"result":"rejected","result":"approved","count":2}')
+        self.assertFalse(self.run_gate()["local_checks_passed"])
+
+    def test_duplicate_policy_keys_denied(self):
+        self.save()
+        raw = self.path.read_text().replace('"schema":', '"schema":"wrong","schema":', 1)
+        self.path.write_text(raw)
+        self.pin = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        self.assertEqual(self.run_gate()["errors"], ["INVALID_POLICY_JSON"])
+
+    def test_unhashable_type_denied(self):
+        self.policy["requirements"][0]["type"] = []
+        self.pin = self.save()
+        self.assertEqual(self.run_gate()["errors"], ["UNSUPPORTED_REQUIREMENT"])
+
+    def test_oversize_policy_denied(self):
+        self.save()
+        self.path.write_bytes(b" " * 65537)
+        self.pin = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        self.assertEqual(self.run_gate()["errors"], ["POLICY_TOO_LARGE"])
+
+
 if __name__ == "__main__":
     unittest.main()
