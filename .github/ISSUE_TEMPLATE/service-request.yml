@@ -5,7 +5,7 @@ labels: []
 body:
   - type: markdown
     attributes:
-      value: "No purchase is made by opening this issue. This form is public. Do not share secrets, source code from private repos, personal or payment data."
+      value: "Free scope discussion; no purchase is made by opening this issue. Indicative pricing: small integrations from USD 49; bounded enterprise pilot USD 750. Neither is a binding quote or payment request. This form is public. Do not share secrets, source code from private repos, personal or payment data."
   - type: input
     id: public-repository
     attributes:
@@ -33,3 +33,27 @@ body:
       description: What should a successful result look like?
     validations:
       required: true
+  - type: dropdown
+    id: desired-next-step
+    attributes:
+      label: Preferred next step
+      options:
+        - Free technical scope discussion
+        - Help integrating the free Buyer Gate
+        - Explore a scoped paid pilot (no payment now)
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria (optional, public only)
+      description: Describe one observable failure or check that would make the evaluation useful. Do not include confidential information.
+    validations:
+      required: false
+  - type: checkboxes
+    id: public-consent
+    attributes:
+      label: Public submission acknowledgement
+      options:
+        - label: I understand this issue is public and is not a contract or payment authorization.
+          required: true
