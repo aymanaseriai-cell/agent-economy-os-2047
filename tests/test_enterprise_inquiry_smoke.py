@@ -1,5 +1,6 @@
 """Offline tests: no keys, network or real customer data."""
 import unittest
+import json
 from urllib.parse import parse_qs, urlsplit
 from automation.enterprise_inquiry_smoke import auth_headers, run_smoke, FUNCTION, TABLE
 
@@ -16,6 +17,13 @@ class FakeServer:
             assert url == FUNCTION
             if not headers:
                 return 403, {}
+            if isinstance(body, bytes):
+                if len(body) > 8192:
+                    return 413, {}
+                try:
+                    body = json.loads(body.decode("utf-8", errors="strict"))
+                except (UnicodeDecodeError, json.JSONDecodeError):
+                    return 400, {}
             if not body["consent_for_reply"]:
                 return 422, {}
             if self.reject_insert:
@@ -48,6 +56,8 @@ class EnterpriseSmokeTests(unittest.TestCase):
         server = FakeServer()
         result = run_smoke(self.KEY, server)
         self.assertTrue(result["ok"])
+        self.assertTrue(result["oversized_rejected"])
+        self.assertTrue(result["malformed_utf8_rejected"])
         self.assertTrue(server.deleted)
         self.assertEqual(server.rows, [])
         self.assertNotIn(self.KEY, str(result))
@@ -70,6 +80,20 @@ class EnterpriseSmokeTests(unittest.TestCase):
         result = run_smoke(self.KEY, server)
         self.assertFalse(result["ok"])
         self.assertFalse(result["unauthorized_rejected"])
+        self.assertTrue(result["cleanup_verified"])
+        self.assertEqual(server.rows, [])
+
+    def test_unexpected_oversized_acceptance_is_cleaned(self):
+        class BrokenLimitServer(FakeServer):
+            def __call__(self, method, url, headers, body=None):
+                if method == "POST" and isinstance(body, bytes) and len(body) > 8192:
+                    self.rows.append({"contact_email": json.loads(body)["contact_email"]})
+                    return 202, {}
+                return super().__call__(method, url, headers, body)
+        server = BrokenLimitServer()
+        result = run_smoke(self.KEY, server)
+        self.assertFalse(result["ok"])
+        self.assertFalse(result["oversized_rejected"])
         self.assertTrue(result["cleanup_verified"])
         self.assertEqual(server.rows, [])
 
