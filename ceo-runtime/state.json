@@ -839,11 +839,11 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/benyingY/bpai/issues/2": {
+    "https://github.com/barryrwilson/Rimward/issues/392": {
       "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 11,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 10,
       "tier": "research_only"
     },
     "https://github.com/bettegamartin/directfunded-propbot/issues/1": {
@@ -1484,9 +1484,9 @@
       "tier": "research_only"
     },
     "https://github.com/loftwah/app-composer/issues/597": {
-      "days_observed": 4,
+      "days_observed": 5,
       "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-29",
       "score": 12,
       "tier": "research_only"
     },
