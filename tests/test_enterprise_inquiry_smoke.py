@@ -2,7 +2,7 @@
 import unittest
 import json
 from urllib.parse import parse_qs, urlsplit
-from automation.enterprise_inquiry_smoke import auth_headers, run_smoke, FUNCTION, TABLE
+from automation.enterprise_inquiry_smoke import auth_headers, diagnose, run_smoke, FUNCTION, TABLE
 
 
 class FakeServer:
@@ -46,6 +46,38 @@ class FakeServer:
 
 class EnterpriseSmokeTests(unittest.TestCase):
     KEY = "sb_secret_" + "x" * 32
+
+    def test_read_only_diagnostic_distinguishes_function_and_database(self):
+        for function_status, db_status, expected in ((405, 200, True), (403, 200, False), (405, 403, False)):
+            with self.subTest(function_status=function_status, db_status=db_status):
+                calls = []
+                def send(method, url, headers, body=None):
+                    calls.append(method)
+                    self.assertEqual(method, "GET")
+                    self.assertIsNone(body)
+                    if url == FUNCTION:
+                        if not headers:
+                            return 403, {"error": "forbidden"}
+                        return function_status, {"error": "method_not_allowed"} if function_status == 405 else {"error": "forbidden"}
+                    self.assertTrue(url.startswith(TABLE + "?"))
+                    email = parse_qs(urlsplit(url).query)["contact_email"][0]
+                    self.assertTrue(email.startswith("eq.qa-intake-diagnostic-"))
+                    return db_status, [] if db_status == 200 else {"message": "private detail"}
+                result = diagnose(self.KEY, send)
+                self.assertEqual(calls, ["GET"] * 3)
+                self.assertEqual(result["ok"], expected)
+                self.assertEqual(result["function_authorized"], function_status == 405)
+                self.assertEqual(result["data_api_access"], db_status == 200)
+                self.assertNotIn(self.KEY, str(result))
+                self.assertNotIn("private detail", str(result))
+
+    def test_diagnostic_fails_closed_on_transport_error(self):
+        def send(*args):
+            raise RuntimeError(self.KEY)
+        result = diagnose(self.KEY, send)
+        self.assertFalse(result["ok"])
+        self.assertIsNone(result["function_authorized_status"])
+        self.assertNotIn(self.KEY, str(result))
 
     def test_modern_key_uses_only_apikey(self):
         self.assertEqual(auth_headers(self.KEY), {"apikey": self.KEY})
