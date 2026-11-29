@@ -49,6 +49,38 @@ def request(method, url, headers, body=None):
         return response.status, json.loads(raw) if raw else None
 
 
+def diagnose(key, send=request):
+    """Read-only probes separate function authorization from Data API access."""
+    headers = auth_headers(key)
+    email = "qa-intake-diagnostic-" + uuid.uuid4().hex + "@example.invalid"
+    query = TABLE + "?" + urlencode({"contact_email": "eq." + email,
+                                     "select": "contact_email"})
+    result = {"mode": "read_only", "function_anonymous_status": None,
+              "function_authorized_status": None, "data_api_status": None,
+              "anonymous_rejected": False, "function_authorized": False,
+              "data_api_access": False}
+    for name, url, hdr in (
+        ("function_anonymous", FUNCTION, {}),
+        ("function_authorized", FUNCTION, headers),
+        ("data_api", query, headers),
+    ):
+        try:
+            status, body = send("GET", url, hdr)
+            result[name + "_status"] = status
+            if name == "function_anonymous":
+                result["anonymous_rejected"] = status in (401, 403)
+            elif name == "function_authorized":
+                result["function_authorized"] = status == 405 and body == {"error": "method_not_allowed"}
+            else:
+                result["data_api_access"] = status == 200 and body == []
+        except Exception:
+            # Never expose request headers, response body, or exception text.
+            continue
+    result["ok"] = all(result[name] for name in
+                       ("anonymous_rejected", "function_authorized", "data_api_access"))
+    return result
+
+
 def run_smoke(key, send=request):
     headers = auth_headers(key)
     email = "qa-intake-" + uuid.uuid4().hex + "@example.invalid"
@@ -111,15 +143,17 @@ def run_smoke(key, send=request):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run-staging", action="store_true",
-                        help="authorize synthetic insert/replay and exact-row cleanup")
-    if not parser.parse_args().run_staging:
-        parser.error("explicit --run-staging required")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--run-staging", action="store_true",
+                      help="authorize synthetic insert/replay and exact-row cleanup")
+    mode.add_argument("--diagnose-staging", action="store_true",
+                      help="read-only authentication and Data API probes")
+    args = parser.parse_args()
     key = os.environ.get("AE_STAGING_SECRET_KEY")
     if not key:
         key = getpass.getpass("Staging server secret (hidden): ")
     try:
-        result = run_smoke(key)
+        result = diagnose(key) if args.diagnose_staging else run_smoke(key)
     except Exception:
         print(json.dumps({"ok": False, "error": "credential_or_setup_failed"}))
         return 1
