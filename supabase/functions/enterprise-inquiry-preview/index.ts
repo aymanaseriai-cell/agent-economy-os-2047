@@ -2,12 +2,12 @@ import { timingSafeEqual } from "node:crypto";
 const eq=(a:string,b:string)=>{const x=new TextEncoder().encode(a),y=new TextEncoder().encode(b);return y.length>0&&x.length===y.length&&timingSafeEqual(x,y)};
 Deno.serve(async (req: Request) => {
  const reply=(status:number,body:unknown)=>new Response(JSON.stringify(body),{status,headers:{"Content-Type":"application/json","Cache-Control":"no-store"}});
- const legacy=Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")||"";
- let modern="";try{const value=JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")||"{}").default;if(typeof value==="string")modern=value;}catch{}
- const api=req.headers.get("apikey")||"", bearer=req.headers.get("Authorization")||"";
- if(!(eq(api,modern)||eq(api,legacy)||(legacy&&eq(bearer,"Bearer "+legacy))))return reply(403,{error:"forbidden"});
+ // Accept only the default modern server secret; no legacy JWT fallback.
+ let modern="";try{const value=JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS")||"{}").default;if(typeof value==="string"&&value.startsWith("sb_secret_"))modern=value;}catch{}
+ const api=req.headers.get("apikey")||"";
+ if(!eq(api,modern))return reply(403,{error:"forbidden"});
  if(req.method!=="POST")return reply(405,{error:"method_not_allowed"});
- const url=Deno.env.get("SUPABASE_URL"),key=modern||legacy;
+ const url=Deno.env.get("SUPABASE_URL"),key=modern;
  if(!url||!key)return reply(503,{error:"unavailable"});
  let v;
  try {
@@ -34,7 +34,7 @@ Deno.serve(async (req: Request) => {
  const valid=(x:unknown,min:number,max:number)=>typeof x==="string"&&x.trim().length>=min&&x.trim().length<=max;
  if(!v||v.website||v.consent_for_reply!==true||!valid(v.organization,2,120)||!valid(v.contact_email,3,254)||!/^\S+@\S+\.\S+$/.test(v.contact_email.trim())||!valid(v.use_case,30,1000)||!["agent_builder","marketplace","fintech","wallet_provider","strategic_buyer","technology_partner","other"].includes(v.buyer_type)||!["exploring","1-99","100-999","1000+"].includes(v.agent_volume_band))return reply(422,{error:"invalid_input"});
  const row={organization:v.organization.trim(),contact_email:v.contact_email.trim().toLowerCase(),buyer_type:v.buyer_type,agent_volume_band:v.agent_volume_band,use_case:v.use_case.trim(),consent_for_reply:true};
- try{const headers:Record<string,string>={apikey:key,"Content-Type":"application/json",Prefer:"return=minimal"};if(!modern)headers.Authorization="Bearer "+key;
+ try{const headers:Record<string,string>={apikey:key,"Content-Type":"application/json",Prefer:"return=minimal"};
  const r=await fetch(url+"/rest/v1/enterprise_inquiries",{method:"POST",headers,body:JSON.stringify(row)});
  if(r.ok)return reply(202,{status:"accepted_if_new"});
  const e=await r.json().catch(()=>({}));
