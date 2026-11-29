@@ -92,6 +92,14 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         self.assertIn("open-source tool remains free", home)
         self.assertIn("lawful contracting, invoicing and payment arrangements", home)
 
+    def test_home_exposes_free_synthetic_evidence_challenge(self):
+        home = (PAGE.parent / "index.html").read_text(encoding="utf-8")
+        self.assertIn('href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=evidence-challenge.yml"', home)
+        self.assertIn("The evidence challenge uses synthetic examples only", home)
+        self.assertIn("GitHub sign-in is required", home)
+        self.assertIn("All issue requests are public; no payment is required", home)
+        self.assertIn("does not inspect your actual system", home)
+
     def test_no_privileged_preview_or_secret_in_public_page(self):
         self.assertNotIn("/enterprise-inquiry-preview", self.html)
         self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", self.html)
