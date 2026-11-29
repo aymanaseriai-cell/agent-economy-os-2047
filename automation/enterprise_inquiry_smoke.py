@@ -33,7 +33,7 @@ def request(method, url, headers, body=None):
     if url != FUNCTION and not url.startswith(TABLE + "?"):
         raise ValueError("unexpected endpoint")
     hdr = {"Accept": "application/json", **headers}
-    data = None if body is None else json.dumps(body).encode("utf-8")
+    data = body if isinstance(body, bytes) else None if body is None else json.dumps(body).encode("utf-8")
     if data is not None:
         hdr["Content-Type"] = "application/json"
     req = Request(url, data=data, headers=hdr, method=method)
@@ -80,6 +80,11 @@ def run_smoke(key, send=request):
         expect("unauthorized_rejected", send("POST", FUNCTION, {}, row)[0], 403)
         expect("consent_required", send("POST", FUNCTION, headers,
                                         {**row, "consent_for_reply": False})[0], 422)
+        encoded = json.dumps(row).encode("utf-8")
+        oversized = encoded + b" " * (8193 - len(encoded))
+        expect("oversized_rejected", send("POST", FUNCTION, headers, oversized)[0], 413)
+        malformed = encoded.replace(b"Synthetic QA only", b"Synthetic QA \xff only", 1)
+        expect("malformed_utf8_rejected", send("POST", FUNCTION, headers, malformed)[0], 400)
         expect("invalid_requests_no_rows", count_rows(), 0)
         expect("valid_request_accepted", send("POST", FUNCTION, headers, row)[0], 202)
         expect("one_stored_row", count_rows(), 1)
