@@ -251,6 +251,20 @@
       "score": 12,
       "tier": "research_only"
     },
+    "https://github.com/EffortlessMetrics/ripr-swarm/issues/5552": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 14,
+      "tier": "research_only"
+    },
+    "https://github.com/EffortlessMetrics/ripr-swarm/issues/6525": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 16,
+      "tier": "research_only"
+    },
     "https://github.com/FAIR-bioHeaders/FAIR-bioHeaders-Specification/issues/296": {
       "days_observed": 4,
       "first_seen_day": "2026-11-25",
@@ -636,13 +650,6 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/YuanshuoDu/applymate-jobcopilot/issues/1298": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 12,
-      "tier": "research_only"
-    },
     "https://github.com/YuanshuoDu/applymate-jobcopilot/issues/1300": {
       "days_observed": 1,
       "first_seen_day": "2026-11-23",
@@ -760,13 +767,6 @@
       "first_seen_day": "2026-11-27",
       "last_seen_day": "2026-11-27",
       "score": 11,
-      "tier": "research_only"
-    },
-    "https://github.com/ankhorage/devtools/issues/889": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 12,
       "tier": "research_only"
     },
     "https://github.com/ankhorage/rules-repository/issues/39": {
@@ -1350,13 +1350,6 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/invidias-codem/ai-saas/issues/524": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 12,
-      "tier": "research_only"
-    },
     "https://github.com/jarno-niemela/Wardenlens/issues/107": {
       "days_observed": 1,
       "first_seen_day": "2026-11-24",
@@ -1477,9 +1470,9 @@
       "tier": "research_only"
     },
     "https://github.com/loftwah/app-composer/issues/1207": {
-      "days_observed": 3,
+      "days_observed": 4,
       "first_seen_day": "2026-11-24",
-      "last_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-29",
       "score": 11,
       "tier": "research_only"
     },
@@ -2041,6 +2034,13 @@
       "first_seen_day": "2026-11-24",
       "last_seen_day": "2026-11-25",
       "score": 16,
+      "tier": "research_only"
+    },
+    "https://github.com/voku/agent-decision/issues/4": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 10,
       "tier": "research_only"
     },
     "https://github.com/vstorm-co/agenticos/issues/3342": {
