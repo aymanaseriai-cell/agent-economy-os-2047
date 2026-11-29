@@ -120,6 +120,15 @@ def run_smoke(key, send=request):
         expect("one_stored_row", count_rows(), 1)
         expect("replay_accepted", send("POST", FUNCTION, headers, row)[0], 202)
         expect("replay_no_duplicate", count_rows(), 1)
+        for i in (2, 3):
+            distinct = {**row, "use_case": row["use_case"] + f" Distinct case {i}."}
+            expect(f"distinct_{i}_accepted", send("POST", FUNCTION, headers, distinct)[0], 202)
+            expect(f"distinct_{i}_stored", count_rows(), i)
+        fourth = {**row, "use_case": row["use_case"] + " Distinct case 4."}
+        status, data = send("POST", FUNCTION, headers, fourth)
+        expect("fourth_distinct_rate_limited", status, 429)
+        expect("rate_limit_response", data, {"error": "rate_limited"})
+        expect("rate_limit_no_extra_row", count_rows(), 3)
     except Exception:
         results["completed"] = False
     else:
