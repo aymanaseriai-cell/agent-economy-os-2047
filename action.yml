@@ -28,6 +28,16 @@ inputs:
 runs:
   using: "composite"
   steps:
+    - name: Reject incomplete buyer policy configuration
+      shell: bash
+      env:
+        EVIDENCE_POLICY: ${{ inputs.policy }}
+        EVIDENCE_POLICY_SHA256: ${{ inputs.policy-sha256 }}
+      run: |
+        if [[ -z "$EVIDENCE_POLICY" && -n "$EVIDENCE_POLICY_SHA256" ]] || [[ -n "$EVIDENCE_POLICY" && -z "$EVIDENCE_POLICY_SHA256" ]]; then
+          echo "::error::Provide both policy and policy-sha256, or neither for legacy hash-only mode."
+          exit 1
+        fi
     - name: Verify legacy producer-declared hashes
       if: ${{ inputs.policy == '' }}
       shell: bash

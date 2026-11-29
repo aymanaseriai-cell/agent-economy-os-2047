@@ -63,6 +63,33 @@ jobs:
           policy-sha256: ${{ steps.sample-pin.outputs.sha }}
           root: examples/buyer-gate
           report: buyer-gate-root-report.json
+      - name: Reject pin without policy (must not fall back to legacy)
+        id: missing_policy
+        continue-on-error: true
+        uses: ./
+        with:
+          manifest: evidence-manifest.json
+          policy-sha256: ${{ steps.sample-pin.outputs.sha }}
+          root: .
+          report: incomplete-missing-policy-report.json
+      - name: Reject policy without pin
+        id: missing_pin
+        continue-on-error: true
+        uses: ./
+        with:
+          policy: examples/buyer-gate/policy.json
+          root: examples/buyer-gate
+          report: incomplete-missing-pin-report.json
+      - name: Assert both incomplete configurations failed without a report
+        shell: bash
+        env:
+          MISSING_POLICY: ${{ steps.missing_policy.outcome }}
+          MISSING_PIN: ${{ steps.missing_pin.outcome }}
+        run: |
+          test "$MISSING_POLICY" = failure
+          test "$MISSING_PIN" = failure
+          test ! -e incomplete-missing-policy-report.json
+          test ! -e incomplete-missing-pin-report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
