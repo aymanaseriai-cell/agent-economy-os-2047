@@ -34,13 +34,6 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/1StepMore/AutoMedia/issues/629": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 15,
-      "tier": "research_only"
-    },
     "https://github.com/45s/coinzilla/issues/1754": {
       "days_observed": 1,
       "first_seen_day": "2026-11-23",
@@ -188,6 +181,13 @@
       "score": 15,
       "tier": "research_only"
     },
+    "https://github.com/Codevetter/codevetter/issues/467": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 12,
+      "tier": "research_only"
+    },
     "https://github.com/Comfy-Org/ComfyUI_frontend/issues/24212": {
       "days_observed": 3,
       "first_seen_day": "2026-11-24",
@@ -207,6 +207,13 @@
       "first_seen_day": "2026-11-24",
       "last_seen_day": "2026-11-24",
       "score": 11,
+      "tier": "research_only"
+    },
+    "https://github.com/DefuzeX-AI/AgentBehaviorBench/issues/716": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 15,
       "tier": "research_only"
     },
     "https://github.com/Dimkox/Getzilla/issues/152": {
@@ -312,6 +319,20 @@
       "first_seen_day": "2026-11-25",
       "last_seen_day": "2026-11-25",
       "score": 12,
+      "tier": "research_only"
+    },
+    "https://github.com/GoldRay19/Civic-Help-Setu/issues/1676": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 14,
+      "tier": "research_only"
+    },
+    "https://github.com/GoldRay19/Civic-Help-Setu/issues/1695": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 14,
       "tier": "research_only"
     },
     "https://github.com/Govcraft/beankeeper/issues/369": {
@@ -1532,13 +1553,6 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/manishiitg/agentworks/issues/3140": {
-      "days_observed": 2,
-      "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-22",
-      "score": 14,
-      "tier": "research_only"
-    },
     "https://github.com/manvirt97/trading-platform/issues/53": {
       "days_observed": 3,
       "first_seen_day": "2026-11-24",
@@ -1547,16 +1561,16 @@
       "tier": "research_only"
     },
     "https://github.com/marius-patrik/DarkFactory/issues/2694": {
-      "days_observed": 7,
+      "days_observed": 8,
       "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-29",
       "score": 15,
       "tier": "research_only"
     },
     "https://github.com/marius-patrik/DarkFactory/issues/2712": {
-      "days_observed": 8,
+      "days_observed": 9,
       "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-29",
       "score": 15,
       "tier": "research_only"
     },
@@ -1943,20 +1957,6 @@
       "first_seen_day": "2026-11-23",
       "last_seen_day": "2026-11-24",
       "score": 15,
-      "tier": "research_only"
-    },
-    "https://github.com/taralokha/lokha-mcp/issues/279": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 14,
-      "tier": "research_only"
-    },
-    "https://github.com/taralokha/lokha-mcp/issues/280": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 14,
       "tier": "research_only"
     },
     "https://github.com/taspinar/agent-codeyard/issues/408": {
