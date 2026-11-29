@@ -38,3 +38,7 @@ GitHub Actions workflow `agent402-seller-health.yml` performs a read-only health
 The workflow never sends a wallet key, signs a payment, executes a routed paid call, purchases its own services or sends unsolicited outreach. Its reports **cannot be used as accounting statements or proof of revenue**.
 
 Current market uncertainty: volume depends on independent buyer needs, competing sellers, eligibility changes, and public endpoint uptime.
+
+## Receiving-wallet migration gate (2026-11-29)
+
+The legacy route payee and the independently approved receiving address may differ. The replacement configuration is not enabled; do not interpret a successful legacy health check as approval to accept revenue into that destination. Run the read-only monitor with `--expected-payee` followed by the independently confirmed public address (never a private key). The report distinguishes an independent quote match from legacy availability and never authorizes release or proves settlement. Before changing production destinations, verify control of the intended wallet, authorized access to the original deployed project, all route and marketplace metadata, rollback, and unsigned quote alignment. This change does not alter any live payment destination or enable settlement.
