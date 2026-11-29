@@ -153,6 +153,13 @@
       "score": 9,
       "tier": "research_only"
     },
+    "https://github.com/Bidthedog/throng/issues/18": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 11,
+      "tier": "research_only"
+    },
     "https://github.com/CSOAI-ORG/councilof-ai/issues/4828": {
       "days_observed": 1,
       "first_seen_day": "2026-11-24",
@@ -608,13 +615,6 @@
       "score": 12,
       "tier": "research_only"
     },
-    "https://github.com/TrebuchetDynamics/kit/issues/118": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 13,
-      "tier": "research_only"
-    },
     "https://github.com/TrentBest/TheSingularityWorkshop.FSM_Execution/issues/7": {
       "days_observed": 1,
       "first_seen_day": "2026-11-25",
@@ -818,6 +818,13 @@
       "score": 14,
       "tier": "research_only"
     },
+    "https://github.com/asset-intelligence-fyp/asset-intelligence-digital-twin/issues/73": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 12,
+      "tier": "research_only"
+    },
     "https://github.com/astrgd27/CardGameCreator/issues/9": {
       "days_observed": 2,
       "first_seen_day": "2026-11-25",
@@ -910,9 +917,9 @@
       "tier": "research_only"
     },
     "https://github.com/chf3198/megingjord-harness/issues/3576": {
-      "days_observed": 8,
+      "days_observed": 9,
       "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-29",
       "score": 14,
       "tier": "research_only"
     },
@@ -1518,6 +1525,13 @@
       "score": 16,
       "tier": "research_only"
     },
+    "https://github.com/lumenpearson/cdpiui/issues/48": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 16,
+      "tier": "research_only"
+    },
     "https://github.com/macksteward59-lgtm/pocket-ai-lab/issues/255": {
       "days_observed": 1,
       "first_seen_day": "2026-11-22",
@@ -1785,9 +1799,9 @@
       "tier": "research_only"
     },
     "https://github.com/probityai/agent-evidence-vectors/issues/352": {
-      "days_observed": 6,
+      "days_observed": 7,
       "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-27",
+      "last_seen_day": "2026-11-29",
       "score": 12,
       "tier": "research_only"
     },
@@ -2064,13 +2078,6 @@
       "score": 14,
       "tier": "research_only"
     },
-    "https://github.com/wfnuser/cowiki/issues/170": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 12,
-      "tier": "research_only"
-    },
     "https://github.com/writfold-dev/writfold/issues/233": {
       "days_observed": 1,
       "first_seen_day": "2026-11-29",
@@ -2097,13 +2104,6 @@
       "first_seen_day": "2026-11-23",
       "last_seen_day": "2026-11-23",
       "score": 21,
-      "tier": "research_only"
-    },
-    "https://github.com/youthofdnation/AI-Lab/issues/9": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 12,
       "tier": "research_only"
     },
     "https://github.com/zhangyinghao977-beep/hongchenxian-prototype/issues/1": {
