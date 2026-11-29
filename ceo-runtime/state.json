@@ -255,7 +255,7 @@
       "days_observed": 4,
       "first_seen_day": "2026-11-25",
       "last_seen_day": "2026-11-29",
-      "score": 12,
+      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/FHTW-AI25/CiteGuard/issues/29": {
@@ -490,9 +490,9 @@
       "tier": "research_only"
     },
     "https://github.com/PeterPontbriand/investment-analysis-engine/issues/321": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-11-28",
-      "last_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-29",
       "score": 9,
       "tier": "research_only"
     },
