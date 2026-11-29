@@ -18,6 +18,13 @@ Expected responses: 202 accepted_if_new (including duplicates), 400 invalid JSON
 - Successful storage through the deployed HTTP endpoint remains unverified. No synthetic rows remained after the earlier attempt.
 - No real customer, revenue, production cutover, or payment integration is established by these tests.
 
+## Verification record — 2026-11-29
+
+- PR #129 passed both CI jobs and was merged. The preview now caps streamed request bodies at 8192 UTF-8 bytes and rejects malformed UTF-8.
+- Preview V4 is active, and deployed source was compared with merged GitHub source. The existing server-side authorization setting was retained.
+- The public design-partner page still points to the existing, different Supabase project and endpoint. Do not change the destination until a public intake boundary is designed and verified.
+- Database metadata confirmed forced RLS and no anonymous or authenticated SELECT or INSERT grants for enterprise_inquiries. Successful authorized HTTP storage remains unverified.
+
 ## Release gate
 
 - [ ] From a trusted server-side environment, test a synthetic valid request, verify exactly one stored row, replay the request, and verify it still has one row. Clean up synthetic data.

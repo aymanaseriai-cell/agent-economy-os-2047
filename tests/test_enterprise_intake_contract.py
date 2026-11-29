@@ -67,6 +67,13 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
             "exploring", "1-99", "100-999", "1000+"
         })
 
+    def test_submission_has_bounded_payload_and_duplicate_guard(self):
+        self.assertIn('if(button.disabled)return;', self.html)
+        self.assertIn('new TextEncoder().encode(payload).byteLength>8192', self.html)
+        self.assertIn('body:payload,redirect:"error"', self.html)
+        self.assertIn('res.status===413', self.html)
+        self.assertIn('res.status===429', self.html)
+
     def test_no_privileged_preview_or_secret_in_public_page(self):
         self.assertNotIn("/enterprise-inquiry-preview", self.html)
         self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", self.html)
