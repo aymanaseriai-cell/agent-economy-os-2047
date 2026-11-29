@@ -69,6 +69,26 @@ class RepoAuditTests(unittest.TestCase):
         self.assertIn("A public GitHub repository is optional", response)
         self.assertNotIn("Please include a full public repository link", response)
 
+    def test_starter_response_links_scope_and_rehearsal(self):
+        response = build_response({
+            "title": "[Service request] evidence integration",
+            "body": "### What service do you want?\n\nConfigure automated agent-evidence integrity checks"
+        }, fetch=fake_fetch)
+        self.assertIn("USD $49", response)
+        self.assertIn("STARTER_INTEGRATION_OFFER.md", response)
+        self.assertIn("STARTER_DELIVERY_REHEARSAL.md", response)
+        self.assertIn("NOT an invoice", response)
+        self.assertIn("remains free", response)
+        self.assertNotIn("USD $750", response)
+
+    def test_unrelated_integration_does_not_claim_starter_scope(self):
+        response = build_response({
+            "title": "[Service request] other work",
+            "body": "### What service do you want?\n\nAdd safer GitHub Actions CI automation"
+        }, fetch=fake_fetch)
+        self.assertIn("Custom integration request", response)
+        self.assertNotIn("STARTER_DELIVERY_REHEARSAL.md", response)
+
     def test_free_audit_still_requires_public_repo(self):
         response = build_response({"title": "[Free audit] please check", "body": "_No response_"}, fetch=fake_fetch)
         self.assertIn("Please include a full public repository link", response)
