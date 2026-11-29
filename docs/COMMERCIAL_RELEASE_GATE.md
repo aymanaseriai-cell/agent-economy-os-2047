@@ -9,6 +9,27 @@ Status: free scope discussion only. No paid order or payment request is authoriz
 - The private staging inquiry function has forced RLS and bounded input. The managed connector returned 403; successful authenticated HTTP storage remains unverified. See [preview verification](ENTERPRISE_INQUIRY_PREVIEW.md).
 - No confirmed paying customer or revenue is established by these checks.
 
+## Live inbound smoke tests — 29 November 2026
+
+Reviewed main revision: `410a89a060f19160c2c9c4079c94bbb4e2fe5377`. [Main CI](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46286525663) succeeded, and Pages reported this revision built without error. These checks establish specific public GitHub automation behavior, not successful HTTP storage in the private Supabase preview.
+
+| Internal QA | Observed result |
+| --- | --- |
+| [#142](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/142) | Free Buyer Gate help; no incidental repository audit or paid pitch. |
+| [#143](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/143) | Own public repository checklist, seven presence signals, 100/100; not a security rating. |
+| [#145](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/145) | Nonbinding USD 49 starter scope; no invoice or payment request. |
+| [#144](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/144) | Nonbinding USD 750 enterprise scope; no invoice or payment request. |
+| [#146](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/146) | Free synthetic reference-contradiction diagnostic; input context not echoed, no commercial pitch; freshness remained unverified. |
+
+All five issues were explicitly labeled internal synthetic QA and closed after verifying the automated response. Exclude them from customer, adoption and revenue counts. No third-party outreach, payment, or real customer data was involved. Do not repeat public test issues solely to increase activity metrics.
+
+### Owner-dependent blockers
+
+- Original deployed project: recover legitimate administrative access to the existing project via its owner account. Do not redirect traffic or weaken authorization to bypass access.
+- Private staging: run the documented trusted-terminal synthetic smoke test; do not share secret keys with chat or public CI. The authorized HTTP insertion and replay result is still unverified.
+- Paid release: confirm legal business status, authorized payment channel and the real server-side payment hold. Until then use only the free workflow and nonbinding scope discussion.
+- Acquisition: require genuine external opt-in and independently confirmed settlement before counting paid customers or revenue.
+
 ## Before issuing any binding quote or payment instructions
 
 - [ ] Confirm business registration/status, tax and invoicing obligations with a qualified Moroccan adviser.
