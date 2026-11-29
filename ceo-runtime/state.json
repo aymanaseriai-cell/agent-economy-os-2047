@@ -798,9 +798,9 @@
       "tier": "research_only"
     },
     "https://github.com/ansqhd5774-Choi/zgmini-pc-control/issues/4661": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-11-28",
-      "last_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-29",
       "score": 14,
       "tier": "research_only"
     },
@@ -1308,13 +1308,6 @@
       "score": 12,
       "tier": "research_only"
     },
-    "https://github.com/holmgr/TheBlackLedger/issues/4": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 13,
-      "tier": "research_only"
-    },
     "https://github.com/hose1021/grimoria/issues/519": {
       "days_observed": 2,
       "first_seen_day": "2026-11-27",
@@ -1418,13 +1411,6 @@
       "first_seen_day": "2026-11-25",
       "last_seen_day": "2026-11-26",
       "score": 10,
-      "tier": "research_only"
-    },
-    "https://github.com/ktogias/gnostoa/issues/512": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/kub0san/shenanigans-core/issues/51": {
@@ -1586,6 +1572,13 @@
       "first_seen_day": "2026-11-21",
       "last_seen_day": "2026-11-23",
       "score": 17,
+      "tier": "research_only"
+    },
+    "https://github.com/maxqstudio/max-trading-agent-v2/issues/33": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 12,
       "tier": "research_only"
     },
     "https://github.com/mctlhq/mctl-gitops/issues/2978": {
@@ -2097,6 +2090,13 @@
       "first_seen_day": "2026-11-22",
       "last_seen_day": "2026-11-22",
       "score": 13,
+      "tier": "research_only"
+    },
+    "https://github.com/yaoshining/y3code/issues/9": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 11,
       "tier": "research_only"
     },
     "https://github.com/youling/TraceScalpel/issues/7": {
