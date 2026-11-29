@@ -45,3 +45,5 @@ jobs:
           node-version: '22'
       - name: Test enterprise inquiry handler without network or secrets
         run: node --experimental-strip-types --test supabase/functions/enterprise-inquiry-preview/index.test.mjs
+      - name: Verify browser synthetic demo against shipped fixtures
+        run: node --test tests/browser_evidence_demo.test.mjs
