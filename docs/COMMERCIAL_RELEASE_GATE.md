@@ -30,6 +30,12 @@ All five issues were explicitly labeled internal synthetic QA and closed after v
 - Paid release: confirm legal business status, authorized payment channel and the real server-side payment hold. Until then use only the free workflow and nonbinding scope discussion.
 - Acquisition: require genuine external opt-in and independently confirmed settlement before counting paid customers or revenue.
 
+## Independent free-service continuity path
+
+The Pages deployment and repository automation can serve the verified free audit, synthetic challenge and offline Buyer Gate without the inaccessible legacy Supabase project or Floot site. The controlled design-partner page links only to that independent free path; this does not shut down, migrate or recover the legacy service. The prior links are retained in Git history. Payment solicitation and private contact collection remain paused.
+
+Recovery inventory as of 29 November 2026: the accessible Supabase project contains two RLS-enabled public tables (enterprise inquiries, with zero rows at review; and payment receiving configuration) and two active preview Edge Functions (bountytruth-preview and enterprise-inquiry-preview). The repository contains source for the enterprise preview and the historical Bounty Truth and Work Covenant services. Do not assume those files represent every legacy deployed function or any historical database data. Before recreating other functions, verify licensing, data ownership, dependencies, deployment configuration, tests and permitted cost. Do not copy or activate historical payment routes. The trusted staging smoke script still requires authorized server credentials; repository Actions secrets metadata showed no dedicated staging secret at review. Never expose a secret value in a public workflow or repository.
+
 ## Before issuing any binding quote or payment instructions
 
 - [ ] Confirm business registration/status, tax and invoicing obligations with a qualified Moroccan adviser.

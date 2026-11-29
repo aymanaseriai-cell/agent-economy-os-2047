@@ -51,6 +51,16 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         self.assertIn("No payment", self.html)
         self.assertIn("GitHub sign-in is required", self.html)
 
+    def test_design_partner_has_independent_free_routes(self):
+        self.assertIn("./index.html", self.parser.links)
+        self.assertIn("https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=evidence-challenge.yml", self.parser.links)
+        self.assertIn("https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/main/buyer-gate", self.parser.links)
+        self.assertNotIn("floot.app", self.html)
+        self.assertNotIn("supabase.co", self.html)
+        pilot = (PAGE.parent / "ENTERPRISE_EVIDENCE_PILOT.md").read_text(encoding="utf-8")
+        self.assertIn("GitHub sign-in required", pilot)
+        self.assertNotIn("supabase.co/functions/v1/", pilot)
+
     def test_home_links_bounded_starter_offer_and_rehearsal(self):
         home = (PAGE.parent / "index.html").read_text(encoding="utf-8")
         for filename in ("STARTER_INTEGRATION_OFFER.md", "STARTER_DELIVERY_REHEARSAL.md"):
