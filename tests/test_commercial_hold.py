@@ -13,6 +13,13 @@ class CommercialHoldTests(unittest.TestCase):
             self.assertIn("46278837512", content)
             self.assertIn("does not mean the hold is enforced", content)
 
+    def test_bounty_guide_has_no_active_purchasing_recipe(self):
+        guide = (ROOT / "docs/BOUNTY_TRUTH_GATE.md").read_text(encoding="utf-8")
+        self.assertIn("PAYMENT HOLD", guide)
+        self.assertIn("Do not send funds, sign transactions", guide)
+        self.assertNotIn("## Agent purchasing recipe", guide)
+        self.assertNotIn("Use the buyer's own funded x402 client", guide)
+
     def test_public_offer_does_not_request_payment(self):
         home = (ROOT / "docs/index.html").read_text(encoding="utf-8")
         self.assertIn("Do not send cryptocurrency or make any payment now.", home)

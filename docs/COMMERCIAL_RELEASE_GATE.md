@@ -22,7 +22,10 @@ Status: free scope discussion only. No paid order or payment request is authoriz
 Official Moroccan reference points (checked 29 November 2026):
 - [Financial authorities' warning regarding virtual currencies, 15 October 2026](https://www.oc.gov.ma/ar/actualites/nouvelle-mise-en-garde-des-autorites-financieres-contre-lutilisation-des-monnaies)
 - [Office des Changes: export of services](https://www.oc.gov.ma/fr/personnes-morales/exportations-de-services)
-- [Office des Changes: export receipt repatriation](https://www.oc.gov.ma/fr/personnes-morales/rapatriement-du-produit-des-exportations-de-services)
+- [Office des Changes: 15 October 2026 clarification on virtual currencies](https://www.oc.gov.ma/fr/actualites/communique-mise-au-point-au-sujet-de-lutilisation-des-monnaies-virtuelles)
+- [Office des Changes: current export FAQ](https://www.oc.gov.ma/fr/faq?active=1107&field_categorie_target_id=31)
+
+The current export-of-services page and FAQ state a general 90-day repatriation period from service delivery. An older page citing IGOC 2013 states 60 days and must not be used as current guidance. Confirm applicability and any exceptions with an authorized Moroccan intermediary before contracting.
 
 These are preliminary operational safeguards, not an individualized legal or tax opinion. Do not assume the references establish eligibility for a particular legal form or provider.
 
