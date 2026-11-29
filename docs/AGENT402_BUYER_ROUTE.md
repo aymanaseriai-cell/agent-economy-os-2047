@@ -42,3 +42,7 @@ Current market uncertainty: volume depends on independent buyer needs, competing
 ## Receiving-wallet migration gate (2026-11-29)
 
 The legacy route payee and the independently approved receiving address may differ. The replacement configuration is not enabled; do not interpret a successful legacy health check as approval to accept revenue into that destination. Run the read-only monitor with `--expected-payee` followed by the independently confirmed public address (never a private key). The report distinguishes an independent quote match from legacy availability and never authorizes release or proves settlement. Before changing production destinations, verify control of the intended wallet, authorized access to the original deployed project, all route and marketplace metadata, rollback, and unsigned quote alignment. This change does not alter any live payment destination or enable settlement.
+
+### Manual migration evidence run
+
+The existing read-only seller-health workflow accepts an optional `expected_payee` manual-dispatch input. Provide only the independently approved **public** address (public workflow logs may expose that input). Scheduled runs retain the legacy comparison. The manual run publishes quote and payee-match status even if availability fails; neither a match nor a successful workflow authorizes changing the receiving wallet, paying, or claiming revenue. Do not dispatch any trading workflow for this check.
