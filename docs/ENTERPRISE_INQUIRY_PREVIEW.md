@@ -34,7 +34,11 @@ Expected responses: 202 accepted_if_new (including duplicates), 400 invalid JSON
 - [ ] Test staging website integration and rollback before switching the live form.
 - [ ] Confirm monitoring and a safe operational cost limit.
 
-Keep the existing production configuration unchanged until these gates pass.
+Keep the existing production backend configuration unchanged until these gates pass.
+
+## Temporary public-page intake hold
+
+The GitHub Pages design-partner page uses a static, non-collecting contact notice instead of the previously unverified private inquiry form. Its content security policy blocks scripts, connections and form submissions. The only inquiry route advertised there is the existing public, non-sensitive GitHub service request, with an explicit privacy warning. This change does not delete or disable the legacy server endpoint, change Floot, or establish successful private HTTP storage. Restore a private form only after the release gate above is verified, including privacy and retention requirements. The prior form implementation is retained in Git history for review, not as a live fallback.
 
 ## Trusted staging smoke test
 
