@@ -1,0 +1,29 @@
+# Commercial release gate — 29 November 2026
+
+Status: free scope discussion only. No paid order or payment request is authorized by this document.
+
+## Confirmed evidence
+
+- The main website build and CI succeeded for the preceding release: [CI](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278254206), [Pages](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278254000).
+- [Unsigned wallet audit](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278837512): three HTTP 402 challenges; all three payee comparisons failed; zero purchases; payment release false.
+- The private staging inquiry function has forced RLS and bounded input. The managed connector returned 403; successful authenticated HTTP storage remains unverified. See [preview verification](ENTERPRISE_INQUIRY_PREVIEW.md).
+- No confirmed paying customer or revenue is established by these checks.
+
+## Before issuing any binding quote or payment instructions
+
+- [ ] Confirm business registration/status, tax and invoicing obligations with a qualified Moroccan adviser.
+- [ ] Confirm a permitted payment channel and settlement documentation with an authorized bank or intermediary; for export services, confirm applicable contracting, currency and repatriation requirements.
+- [ ] Agree scope, customer identity, acceptance criteria, delivery, cancellation and dispute terms separately.
+- [ ] Protect any confidential client data through a suitable authorized private channel.
+- [ ] Recover authorized administrative access to the legacy project; verify actual deployed payment and discovery controls. The public documentation hold is not an enforced server shutdown.
+- [ ] Verify the intended production intake with authorized synthetic data and cleanup, monitoring and rollback.
+- [ ] Keep records of actual invoices, bank settlement and fees before claiming revenue.
+
+Official Moroccan reference points (checked 29 November 2026):
+- [Financial authorities' warning regarding virtual currencies, 15 October 2026](https://www.oc.gov.ma/ar/actualites/nouvelle-mise-en-garde-des-autorites-financieres-contre-lutilisation-des-monnaies)
+- [Office des Changes: export of services](https://www.oc.gov.ma/fr/personnes-morales/exportations-de-services)
+- [Office des Changes: export receipt repatriation](https://www.oc.gov.ma/fr/personnes-morales/rapatriement-du-produit-des-exportations-de-services)
+
+These are preliminary operational safeguards, not an individualized legal or tax opinion. Do not assume the references establish eligibility for a particular legal form or provider.
+
+Until the applicable gates pass: free open-source tools and public non-sensitive scope discussion only; do not collect payments, disclose secrets, or send private data through GitHub Issues.
