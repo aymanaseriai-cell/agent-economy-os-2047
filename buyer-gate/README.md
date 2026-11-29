@@ -45,7 +45,7 @@ jobs:
           path: buyer-gate-report.json
 ```
 
-Replace both placeholders with a code commit SHA you reviewed and a buyer-controlled policy digest. Do not trust a pin that an untrusted PR can freely change along with the policy, do not treat a PR's own workflow as buyer authorization, and do not call this a production supply-chain security certification.
+Replace both placeholders with a code commit SHA you reviewed and a buyer-controlled policy digest. When using the compatibility root action, specify both policy inputs or neither; an incomplete pair must fail rather than fall back to legacy hash-only mode. Do not trust a pin that an untrusted PR can freely change along with the policy, do not treat a PR's own workflow as buyer authorization, and do not call this a production supply-chain security certification.
 
 ## 3. Supported bounded predicates
 
