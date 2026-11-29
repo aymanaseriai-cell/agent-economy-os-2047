@@ -391,6 +391,13 @@
       "score": 17,
       "tier": "research_only"
     },
+    "https://github.com/Mesh-LLM/capsules-plugin/issues/431": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 13,
+      "tier": "research_only"
+    },
     "https://github.com/MokuTeam/herdr-agent-board/issues/634": {
       "days_observed": 2,
       "first_seen_day": "2026-11-23",
@@ -826,9 +833,9 @@
       "tier": "research_only"
     },
     "https://github.com/auscaster/frantic-board/issues/540": {
-      "days_observed": 4,
+      "days_observed": 5,
       "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-29",
       "score": 9,
       "tier": "research_only"
     },
@@ -1511,13 +1518,6 @@
       "score": 16,
       "tier": "research_only"
     },
-    "https://github.com/lyngon/devkit/issues/13": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 11,
-      "tier": "research_only"
-    },
     "https://github.com/macksteward59-lgtm/pocket-ai-lab/issues/255": {
       "days_observed": 1,
       "first_seen_day": "2026-11-22",
@@ -1966,13 +1966,6 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/thschue/goldie/issues/54": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 11,
-      "tier": "research_only"
-    },
     "https://github.com/tonydzi/awesome-verified-agents/issues/14": {
       "days_observed": 3,
       "first_seen_day": "2026-11-21",
@@ -2076,6 +2069,13 @@
       "first_seen_day": "2026-11-22",
       "last_seen_day": "2026-11-22",
       "score": 12,
+      "tier": "research_only"
+    },
+    "https://github.com/writfold-dev/writfold/issues/233": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/x402-foundation/x402/issues/2833": {
