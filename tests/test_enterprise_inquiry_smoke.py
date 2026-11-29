@@ -8,6 +8,7 @@ from automation.enterprise_inquiry_smoke import auth_headers, diagnose, run_smok
 class FakeServer:
     def __init__(self, reject_insert=False, fail_delete=False):
         self.rows = []
+        self.cases = set()
         self.reject_insert = reject_insert
         self.fail_delete = fail_delete
         self.deleted = False
@@ -28,8 +29,13 @@ class FakeServer:
                 return 422, {}
             if self.reject_insert:
                 return 403, {}
-            if not self.rows:
-                self.rows.append({"contact_email": body["contact_email"]})
+            case = body["use_case"]
+            if case in self.cases:
+                return 202, {}
+            if len(self.rows) >= 3:
+                return 429, {"error": "rate_limited"}
+            self.cases.add(case)
+            self.rows.append({"contact_email": body["contact_email"]})
             return 202, {}
         assert url.startswith(TABLE + "?")
         email = parse_qs(urlsplit(url).query)["contact_email"][0]
@@ -39,6 +45,7 @@ class FakeServer:
             if self.fail_delete:
                 return 503, {}
             self.rows.clear()
+            self.cases.clear()
             return 204, None
         assert method == "GET"
         return 200, list(self.rows)
@@ -92,6 +99,8 @@ class EnterpriseSmokeTests(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertTrue(result["oversized_rejected"])
         self.assertTrue(result["malformed_utf8_rejected"])
+        self.assertTrue(result["fourth_distinct_rate_limited"])
+        self.assertTrue(result["rate_limit_no_extra_row"])
         self.assertTrue(server.deleted)
         self.assertEqual(server.rows, [])
         self.assertNotIn(self.KEY, str(result))
@@ -128,6 +137,20 @@ class EnterpriseSmokeTests(unittest.TestCase):
         result = run_smoke(self.KEY, server)
         self.assertFalse(result["ok"])
         self.assertFalse(result["oversized_rejected"])
+        self.assertTrue(result["cleanup_verified"])
+        self.assertEqual(server.rows, [])
+
+    def test_unexpected_fourth_acceptance_fails_and_cleans(self):
+        class BrokenRateServer(FakeServer):
+            def __call__(self, method, url, headers, body=None):
+                if method == "POST" and isinstance(body, dict) and body["use_case"].endswith("Distinct case 4."):
+                    self.rows.append({"contact_email": body["contact_email"]})
+                    return 202, {}
+                return super().__call__(method, url, headers, body)
+        server = BrokenRateServer()
+        result = run_smoke(self.KEY, server)
+        self.assertFalse(result["ok"])
+        self.assertFalse(result["fourth_distinct_rate_limited"])
         self.assertTrue(result["cleanup_verified"])
         self.assertEqual(server.rows, [])
 

@@ -6,7 +6,7 @@ Status: free scope discussion only. No paid order or payment request is authoriz
 
 - The main website build and CI succeeded for the preceding release: [CI](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278254206), [Pages](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278254000).
 - [Unsigned wallet audit](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278837512): three HTTP 402 challenges; all three payee comparisons failed; zero purchases; payment release false.
-- The private staging inquiry function has forced RLS and bounded input. The managed connector returned 403; successful authenticated HTTP storage remains unverified. See [preview verification](ENTERPRISE_INQUIRY_PREVIEW.md).
+- The private staging inquiry function has forced RLS and bounded input. The managed connector returned 403 earlier; the protected V5 verification subsequently passed authenticated HTTP insertion, replay and cleanup in [run 46296433693](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46296433693). See [preview verification](ENTERPRISE_INQUIRY_PREVIEW.md).
 - No confirmed paying customer or revenue is established by these checks.
 
 ## Live inbound smoke tests — 29 November 2026
@@ -26,7 +26,7 @@ All five issues were explicitly labeled internal synthetic QA and closed after v
 ### Owner-dependent blockers
 
 - Original deployed project: recover legitimate administrative access to the existing project via its owner account. Do not redirect traffic or weaken authorization to bypass access.
-- Private staging: run the documented trusted-terminal synthetic smoke test; do not share secret keys with chat or public CI. The authorized HTTP insertion and replay result is still unverified.
+- Private staging: authorized HTTP insertion and replay passed; remaining gates include HTTP throttling, safe public intake design, privacy, monitoring and legacy key migration. No secret values in chat or logs.
 - Paid release: confirm legal business status, authorized payment channel and the real server-side payment hold. Until then use only the free workflow and nonbinding scope discussion.
 - Acquisition: require genuine external opt-in and independently confirmed settlement before counting paid customers or revenue.
 
@@ -34,7 +34,7 @@ All five issues were explicitly labeled internal synthetic QA and closed after v
 
 The Pages deployment and repository automation can serve the verified free audit, synthetic challenge and offline Buyer Gate without the inaccessible legacy Supabase project or Floot site. The controlled design-partner page links only to that independent free path; this does not shut down, migrate or recover the legacy service. The prior links are retained in Git history. Payment solicitation and private contact collection remain paused.
 
-Recovery inventory as of 29 November 2026: the accessible Supabase project contains two RLS-enabled public tables (enterprise inquiries, with zero rows at review; and payment receiving configuration) and two active preview Edge Functions (bountytruth-preview and enterprise-inquiry-preview). The repository contains source for the enterprise preview and the historical Bounty Truth and Work Covenant services. Do not assume those files represent every legacy deployed function or any historical database data. Before recreating other functions, verify licensing, data ownership, dependencies, deployment configuration, tests and permitted cost. Do not copy or activate historical payment routes. The trusted staging smoke script still requires authorized server credentials; repository Actions secrets metadata showed no dedicated staging secret at review. Never expose a secret value in a public workflow or repository.
+Recovery inventory as of 29 November 2026: the accessible Supabase project contains two RLS-enabled public tables (enterprise inquiries, with zero rows at review; and payment receiving configuration) and two active preview Edge Functions (bountytruth-preview and enterprise-inquiry-preview). The repository contains source for the enterprise preview and the historical Bounty Truth and Work Covenant services. Do not assume those files represent every legacy deployed function or any historical database data. Before recreating other functions, verify licensing, data ownership, dependencies, deployment configuration, tests and permitted cost. Do not copy or activate historical payment routes. The dedicated temporary environment secret was removed after successful verification. Any new authorized smoke run needs a securely supplied current key. Never expose a secret value in a public workflow or repository.
 
 ## Before issuing any binding quote or payment instructions
 

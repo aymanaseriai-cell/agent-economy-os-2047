@@ -27,12 +27,13 @@ Expected responses: 202 accepted_if_new (including duplicates), 400 invalid JSON
 
 ## Modern-only authorization hardening
 
-The revised staging handler intentionally removes the legacy service-role JWT fallback and accepts only the exact default modern server secret via the apikey header. The smoke client also rejects legacy JWTs. This is application-level hardening, not project-wide revocation of a legacy credential. It must be tested and deployed before the revised behavior is asserted for live traffic. Review legacy dependencies and rotate/revoke compromised credentials via Supabase's documented project-wide process. No credential values belong in this repository. A successful live authenticated storage test remains outstanding.
+The revised staging handler intentionally removes the legacy service-role JWT fallback and accepts only the exact default modern server secret via the apikey header. The smoke client also rejects legacy JWTs. This is application-level hardening, not project-wide revocation of a legacy credential. V5 was deployed and the deployed source matched the merged revision. Review legacy dependencies and rotate/revoke compromised credentials via Supabase's documented project-wide process. No credential values belong in this repository. The live authenticated storage test passed as recorded below.
 
 ## Release gate
 
-- [ ] From a trusted server-side environment, test a synthetic valid request, verify exactly one stored row, replay the request, and verify it still has one row. Clean up synthetic data.
-- [ ] Verify consent rejection, oversized input, and throttling through the HTTP endpoint.
+- [x] From a trusted server-side environment, test a synthetic valid request, verify exactly one stored row, replay the request, and verify it still has one row. Clean up synthetic data.
+- [x] Verify consent rejection, oversized input and malformed UTF-8 through HTTP.
+- [ ] Verify per-email throttling through HTTP; database-only and offline checks do not satisfy this gate.
 - [ ] Design a public intake endpoint with independent abuse prevention and bounded request processing. Do not expose privileged credentials or repurpose the private preview directly from the browser.
 - [ ] Review privacy notice, data retention/deletion, consent, and applicable legal requirements before real customer collection.
 - [ ] Test staging website integration and rollback before switching the live form.
@@ -67,4 +68,13 @@ A dedicated `staging-intake` environment is intended for a single owner-approved
 
 Before using it, review the exact workflow and pinned source, environment protection settings, and trust in GitHub-hosted runners. If the owner chooses this route, add the current default modern server secret directly to the protected environment through GitHub's secure secret settings under the name `AE_STAGING_SECRET_KEY`. Do not place it in a workflow input, issue, chat, repository file, or logs. Approve only the reviewed run and remove the environment secret after verification. This is optional; the private terminal procedure remains preferred if available. Do not supply the exposed legacy JWT. An environment without the secret must fail before making any authorized call.
 
-No successful live test is established merely by creating the environment or workflow. A protected environment is not an alternative to project-wide revocation of compromised credentials.
+A successful live test requires actual execution, as documented below. A protected environment is not an alternative to project-wide revocation of compromised credentials.
+
+
+## Verified V5 live smoke — 29 November 2026
+
+[Protected workflow run 46296433693](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46296433693), pinned smoke client at `9fe3089fdb6c34f12c384f1d680528898c64115e`, completed successfully: anonymous rejection, authorized method rejection, authorized Data API access, consent/size/UTF-8 rejection, valid 202 insertion, exact row count 1, replay and unchanged row count, exact-row cleanup. An independent administrative SQL query confirmed zero total inquiries, zero synthetic rows, forced RLS and disabled payment configuration. The temporary GitHub environment secret was deleted after the run; the duplicate run was cancelled. No customer data or payment involved.
+
+The expanded smoke client additionally submits two distinct inquiries for the same synthetic address and checks that a fourth distinct inquiry receives HTTP 429 and does not increase the row count beyond three. These new assertions require a new reviewed protected run with a current server secret; the earlier successful run did not test them. The existing workflow pins the earlier client until a reviewed pin update is merged.
+
+Legacy API key enablement was checked and remains enabled at project level. The other staging function, bountytruth-preview V1, has gateway JWT verification enabled. Do not claim project-wide revocation or change that gateway setting without a dependency and authentication migration review. See [official migration guidance](https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys). This is not a public intake release.
