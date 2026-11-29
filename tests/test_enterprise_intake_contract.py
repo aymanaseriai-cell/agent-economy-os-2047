@@ -74,6 +74,24 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         self.assertIn('res.status===413', self.html)
         self.assertIn('res.status===429', self.html)
 
+    def test_public_fallback_is_explicit_and_does_not_forward_form(self):
+        link = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml"
+        self.assertIn('href="' + link + '"', self.html)
+        self.assertIn("GitHub Issues are public", self.html)
+        self.assertIn("Nothing is transferred automatically", self.html)
+        self.assertIn("do not copy your email", self.html)
+        script = self.html.split("<script>", 1)[1].split("</script>", 1)[0]
+        self.assertNotIn(link, script)
+
+    def test_home_links_bounded_starter_offer_and_rehearsal(self):
+        home = (PAGE.parent / "index.html").read_text(encoding="utf-8")
+        for filename in ("STARTER_INTEGRATION_OFFER.md", "STARTER_DELIVERY_REHEARSAL.md"):
+            self.assertIn('href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/main/docs/' + filename + '"', home)
+            self.assertTrue((PAGE.parent / filename).is_file())
+        self.assertIn("$49 indicative", home)
+        self.assertIn("open-source tool remains free", home)
+        self.assertIn("lawful contracting, invoicing and payment arrangements", home)
+
     def test_no_privileged_preview_or_secret_in_public_page(self):
         self.assertNotIn("/enterprise-inquiry-preview", self.html)
         self.assertNotIn("SUPABASE_SERVICE_ROLE_KEY", self.html)
