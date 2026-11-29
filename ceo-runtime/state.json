@@ -763,9 +763,9 @@
       "tier": "research_only"
     },
     "https://github.com/alfonsodg/lightdash/issues/40": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-11-27",
-      "last_seen_day": "2026-11-27",
+      "last_seen_day": "2026-11-29",
       "score": 14,
       "tier": "research_only"
     },
@@ -1267,9 +1267,9 @@
       "tier": "research_only"
     },
     "https://github.com/hanzoai/cloud/issues/39": {
-      "days_observed": 6,
+      "days_observed": 7,
       "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-26",
+      "last_seen_day": "2026-11-29",
       "score": 19,
       "tier": "research_only"
     },
@@ -1295,9 +1295,9 @@
       "tier": "research_only"
     },
     "https://github.com/hgjr55mvv4-cell/Chapin-Road-Farm/issues/86": {
-      "days_observed": 7,
+      "days_observed": 8,
       "first_seen_day": "2026-11-21",
-      "last_seen_day": "2026-11-27",
+      "last_seen_day": "2026-11-29",
       "score": 12,
       "tier": "research_only"
     },
@@ -1645,9 +1645,9 @@
       "tier": "research_only"
     },
     "https://github.com/moldovancsaba/habi/issues/606": {
-      "days_observed": 2,
+      "days_observed": 3,
       "first_seen_day": "2026-11-27",
-      "last_seen_day": "2026-11-28",
+      "last_seen_day": "2026-11-29",
       "score": 16,
       "tier": "research_only"
     },
@@ -1917,6 +1917,13 @@
       "score": 10,
       "tier": "research_only"
     },
+    "https://github.com/suxess-it/kubriX-cli/issues/39": {
+      "days_observed": 1,
+      "first_seen_day": "2026-11-29",
+      "last_seen_day": "2026-11-29",
+      "score": 19,
+      "tier": "research_only"
+    },
     "https://github.com/sympoies/nils-cli/issues/4179": {
       "days_observed": 2,
       "first_seen_day": "2026-11-27",
@@ -2083,13 +2090,6 @@
       "first_seen_day": "2026-11-21",
       "last_seen_day": "2026-11-29",
       "score": 15,
-      "tier": "research_only"
-    },
-    "https://github.com/yanaalvasiu/byte/issues/2": {
-      "days_observed": 1,
-      "first_seen_day": "2026-11-22",
-      "last_seen_day": "2026-11-22",
-      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/yaoshining/y3code/issues/9": {
