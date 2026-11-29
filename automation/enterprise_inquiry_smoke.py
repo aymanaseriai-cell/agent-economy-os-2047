@@ -24,9 +24,7 @@ def auth_headers(key):
         raise ValueError("invalid server credential format")
     if key.startswith("sb_secret_"):
         return {"apikey": key}
-    if re.fullmatch(r"eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+", key):
-        return {"apikey": key, "Authorization": "Bearer " + key}
-    raise ValueError("server credential required")
+    raise ValueError("modern default server secret required")
 
 
 def request(method, url, headers, body=None):

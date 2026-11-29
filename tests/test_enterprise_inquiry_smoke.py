@@ -83,6 +83,8 @@ class EnterpriseSmokeTests(unittest.TestCase):
         self.assertEqual(auth_headers(self.KEY), {"apikey": self.KEY})
         with self.assertRaises(ValueError):
             auth_headers("sb_publishable_" + "x" * 32)
+        with self.assertRaises(ValueError):
+            auth_headers("eyJ" + "x" * 20 + "." + "x" * 20 + "." + "x" * 20)
 
     def test_full_cycle_and_cleanup(self):
         server = FakeServer()

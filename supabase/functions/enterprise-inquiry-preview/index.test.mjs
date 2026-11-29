@@ -3,20 +3,38 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 const endpoint = 'https://example.invalid';
-const fakeKey = 'local-test-only';
+const fakeKey = 'sb_secret_' + 'local-test-only';
+const fakeLegacy = 'legacy-test-only';
+const fakePublic = 'sb_publishable_' + 'local-test-only';
 const valid = {organization:' Example team ',contact_email:' QA@example.invalid ',buyer_type:'other',agent_volume_band:'exploring',use_case:'Synthetic request for offline handler testing.',consent_for_reply:true};
 
 test('enterprise inquiry handler (no network)', async (t) => {
   let handler, calls = [], response;
   const originalFetch = globalThis.fetch;
   const originalDeno = globalThis.Deno;
-  globalThis.Deno = {env:{get:(name)=>({SUPABASE_URL:endpoint,SUPABASE_SECRET_KEYS:JSON.stringify({default:fakeKey})})[name]},serve:(fn)=>{handler=fn;}};
+  globalThis.Deno = {env:{get:(name)=>({SUPABASE_URL:endpoint,SUPABASE_SECRET_KEYS:JSON.stringify({default:fakeKey,other:'sb_secret_other-test-only'}),SUPABASE_SERVICE_ROLE_KEY:fakeLegacy,SUPABASE_PUBLISHABLE_KEYS:JSON.stringify({default:fakePublic})})[name]},serve:(fn)=>{handler=fn;}};
   globalThis.fetch = async (url, options) => {calls.push({url,options});return response();};
   try {
     await import('./index.ts');
     const send = (body, key=fakeKey, method='POST') => handler(new Request(endpoint,{method,headers:{apikey:key},...(method==='POST'?{body:typeof body==='string'?body:JSON.stringify(body)}:{})}));
     const expect = async (res, status, body) => {assert.equal(res.status,status);assert.deepEqual(await res.json(),body);};
     await t.test('reject unauthorized request',async()=>{await expect(await send(valid,'wrong'),403,{error:'forbidden'});});
+    await t.test('deny legacy and publishable keys and non-default secrets',async()=>{
+      for(const headers of [{apikey:fakeLegacy},{Authorization:'Bearer '+fakeLegacy},{apikey:fakeLegacy,Authorization:'Bearer '+fakeLegacy},{apikey:fakePublic},{apikey:'sb_secret_other-test-only'},{Authorization:'Bearer '+fakeKey}]){
+        await expect(await handler(new Request(endpoint,{method:'GET',headers})),403,{error:'forbidden'});
+      }
+      assert.equal(calls.length,0);
+    });
+    await t.test('fail closed without a valid default modern key',async()=>{
+      const prev=globalThis.Deno.env.get;
+      try{
+        for(const config of ['{}','not-json',JSON.stringify({default:fakePublic})]){
+          globalThis.Deno.env.get=name=>name==='SUPABASE_SECRET_KEYS'?config:prev(name);
+          await expect(await send(valid),403,{error:'forbidden'});
+        }
+      } finally {globalThis.Deno.env.get=prev;}
+      assert.equal(calls.length,0);
+    });
     await t.test('reject unsupported method',async()=>{await expect(await send(valid,fakeKey,'GET'),405,{error:'method_not_allowed'});});
     await t.test('reject malformed JSON',async()=>{await expect(await send('{'),400,{error:'invalid_request'});});
     await t.test('reject oversized body',async()=>{await expect(await send('x'.repeat(8193)),413,{error:'too_large'});});
