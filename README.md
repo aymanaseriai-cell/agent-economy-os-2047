@@ -131,6 +131,8 @@ Automation runs on GitHub's infrastructure, subject to GitHub Actions service av
 
 ## 💵 Commercial paths (status is important)
 
+**[Starter Buyer Gate integration — indicative USD $49 scope](docs/STARTER_INTEGRATION_OFFER.md)**: a small, human-reviewed integration of the free tool into one public GitHub repository. Free scope discussion only until lawful contracting, invoicing and payment arrangements are confirmed.
+
 | Path | Status | Honest limitation |
 | --- | --- | --- |
 | GitHub Sponsors | **Registration required** | No sponsor payout is set up by this code. Sponsorship requires GitHub approval and payout onboarding. |
