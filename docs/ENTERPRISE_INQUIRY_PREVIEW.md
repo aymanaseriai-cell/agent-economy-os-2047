@@ -35,3 +35,9 @@ Expected responses: 202 accepted_if_new (including duplicates), 400 invalid JSON
 - [ ] Confirm monitoring and a safe operational cost limit.
 
 Keep the existing production configuration unchanged until these gates pass.
+
+## Trusted staging smoke test
+
+The optional `python3 automation/enterprise_inquiry_smoke.py --run-staging` script targets only the accessible preview project. Run it only from an authorized private terminal with its default server secret supplied via the environment variable `AE_STAGING_SECRET_KEY` or hidden terminal input. Never put the key in a command argument, browser, chat, repository or shared CI log. A modern secret uses the apikey header; legacy JWT service-role keys also use Authorization. The test creates a random synthetic example.invalid address, checks unauthenticated and consent-denied cases, verifies successful insertion and duplicate suppression, and attempts exact-row cleanup in finally. It reports only check results, not credentials or response bodies. If cleanup fails, it prints the synthetic address for targeted operator cleanup. No production switch, payment or real customer data is involved.
+
+On 29 November, a managed connector invocation using its service-role mode returned 403, and a targeted database query found zero test rows. This does not establish a server-side auth defect; the connector's actual credential/header mapping was not established. Existing authorization remains unchanged. The standalone script has offline tests; a successful authorized live smoke test remains outstanding until executed in a trusted environment.
