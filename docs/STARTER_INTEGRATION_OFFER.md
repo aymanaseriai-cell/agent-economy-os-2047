@@ -27,6 +27,10 @@ Work is limited to one public repository, one workflow and non-sensitive files; 
 
 The buyer reviews these results independently. The open-source gate is free to install yourself: [Buyer Gate documentation](../buyer-gate/README.md). This proposed fee covers scoped integration work, not access to the software.
 
+## Preview the delivery process
+
+[Offline delivery rehearsal and handoff checklist](STARTER_DELIVERY_REHEARSAL.md): reuse the existing synthetic matrix demo, including a deliberate rejected result. This is a rehearsal, not a customer delivery.
+
 ## Free scope discussion
 
 [Submit a public nonbinding service request](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml). Choose the appropriate integration service and describe only non-sensitive requirements. A public issue is not a contract or order. Never include private code, credentials, personal information or payment data.
