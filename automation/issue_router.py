@@ -37,7 +37,13 @@ def build_response(issue, fetch=None):
     category = "free" if title.startswith("[Free audit]") else "service" if title.startswith("[Service request]") else None
     if not category:
         return None
-    slug = find_repo(issue.get("body", ""))
+    body = issue.get("body", "")
+    # Only inspect the repository expressly supplied in the form field.
+    # Preserve compatibility with old free-audit issues containing only a URL.
+    supplied = form_value(body, "Public GitHub repository")
+    if supplied is None and category == "free" and isinstance(body, str):
+        supplied = body.strip()
+    slug = find_repo(supplied) if isinstance(supplied, str) and URL_PATTERN.fullmatch(supplied) else None
     head = [MARKER, "Thanks for your request. This is an automated reply based on public GitHub information only.", ""]
     if slug:
         try:
@@ -51,7 +57,16 @@ def build_response(issue, fetch=None):
         head.append("A public GitHub repository is optional for service inquiries. No automated repository-readiness check was performed. For enterprise evidence reviews, describe only a public or synthetic acceptance failure; any nonpublic scope must be agreed separately via an approved channel.")
     if category == "service":
         chosen = form_value(issue.get("body", ""), "What service do you want?")
-        if chosen == "Evaluate agent handoff evidence and buyer acceptance (enterprise audit)":
+        preferred = form_value(body, "Preferred next step")
+        if preferred == "Help integrating the free Buyer Gate":
+            head += [
+                "",
+                "### Free Buyer Gate integration help",
+                "Use the open-source tool without paying. No invoice, order or payment is requested.",
+                "[Buyer Gate documentation](https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/main/buyer-gate) and [synthetic delivery rehearsal](https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/main/docs/STARTER_DELIVERY_REHEARSAL.md).",
+                "Which public or synthetic check would you like to configure? Please do not share private repositories or credentials.",
+            ]
+        elif chosen == "Evaluate agent handoff evidence and buyer acceptance (enterprise audit)":
             head += [
                 "",
                 "### Evidence failure-mode audit — enterprise scope (non-binding)",
