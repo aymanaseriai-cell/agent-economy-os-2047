@@ -14,6 +14,7 @@ import re
 import stat
 import sys
 from pathlib import Path
+from decimal import Decimal, InvalidOperation
 
 SCHEMA = "agent-economy.buyer-gate/1"
 HEX = re.compile(r"^[0-9a-f]{64}$")
@@ -100,7 +101,16 @@ def strict_json(text):
         return result
     def reject_constant(value):
         raise ValueError("non-finite JSON constant")
-    return json.loads(text, object_pairs_hook=unique, parse_constant=reject_constant)
+    def exact_decimal(value):
+        try:
+            parsed = Decimal(value)
+        except (InvalidOperation, ValueError) as exc:
+            raise ValueError("invalid JSON decimal") from exc
+        if not parsed.is_finite():
+            raise ValueError("non-finite JSON decimal")
+        return parsed
+    return json.loads(text, object_pairs_hook=unique, parse_constant=reject_constant,
+                      parse_float=exact_decimal)
 
 
 def load_policy(policy_path: Path, expected_digest: str):
