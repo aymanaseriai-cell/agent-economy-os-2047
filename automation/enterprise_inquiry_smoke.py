@@ -1,0 +1,126 @@
+"""Explicit opt-in, staging-only synthetic HTTP smoke test. Never log secrets."""
+import argparse
+import getpass
+import json
+import os
+import re
+import uuid
+from urllib.error import HTTPError
+from urllib.parse import urlencode
+from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+
+ORIGIN = "https://slxcsawutbyetqvqzmnc.supabase.co"
+FUNCTION = ORIGIN + "/functions/v1/enterprise-inquiry-preview"
+TABLE = ORIGIN + "/rest/v1/enterprise_inquiries"
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def auth_headers(key):
+    if not isinstance(key, str) or not re.fullmatch(r"[A-Za-z0-9_.-]{20,4096}", key):
+        raise ValueError("invalid server credential format")
+    if key.startswith("sb_secret_"):
+        return {"apikey": key}
+    if re.fullmatch(r"eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+", key):
+        return {"apikey": key, "Authorization": "Bearer " + key}
+    raise ValueError("server credential required")
+
+
+def request(method, url, headers, body=None):
+    if url != FUNCTION and not url.startswith(TABLE + "?"):
+        raise ValueError("unexpected endpoint")
+    hdr = {"Accept": "application/json", **headers}
+    data = None if body is None else json.dumps(body).encode("utf-8")
+    if data is not None:
+        hdr["Content-Type"] = "application/json"
+    req = Request(url, data=data, headers=hdr, method=method)
+    opener = build_opener(ProxyHandler({}), NoRedirect())
+    try:
+        response = opener.open(req, timeout=15)
+    except HTTPError as exc:
+        response = exc
+    with response:
+        raw = response.read(65537)
+        if len(raw) > 65536:
+            raise ValueError("response too large")
+        return response.status, json.loads(raw) if raw else None
+
+
+def run_smoke(key, send=request):
+    headers = auth_headers(key)
+    email = "qa-intake-" + uuid.uuid4().hex + "@example.invalid"
+    query = TABLE + "?" + urlencode({"contact_email": "eq." + email,
+                                     "select": "contact_email"})
+    row = {"organization": "Synthetic QA only", "contact_email": email,
+           "buyer_type": "other", "agent_volume_band": "exploring",
+           "use_case": "Synthetic staging HTTP verification, not a customer inquiry.",
+           "consent_for_reply": True}
+    results = {}
+    attempted_insert = False
+
+    def count_rows():
+        status, data = send("GET", query, headers)
+        if status != 200 or not isinstance(data, list) or any(
+                not isinstance(x, dict) or x.get("contact_email") != email for x in data):
+            raise ValueError("targeted row verification failed")
+        return len(data)
+
+    def expect(name, actual, expected):
+        results[name] = actual == expected
+        if not results[name]:
+            raise ValueError("check failed")
+
+    try:
+        expect("initial_empty", count_rows(), 0)
+        # Even unexpectedly accepted negative probes must be cleaned up.
+        attempted_insert = True
+        expect("unauthorized_rejected", send("POST", FUNCTION, {}, row)[0], 403)
+        expect("consent_required", send("POST", FUNCTION, headers,
+                                        {**row, "consent_for_reply": False})[0], 422)
+        expect("invalid_requests_no_rows", count_rows(), 0)
+        expect("valid_request_accepted", send("POST", FUNCTION, headers, row)[0], 202)
+        expect("one_stored_row", count_rows(), 1)
+        expect("replay_accepted", send("POST", FUNCTION, headers, row)[0], 202)
+        expect("replay_no_duplicate", count_rows(), 1)
+    except Exception:
+        results["completed"] = False
+    else:
+        results["completed"] = True
+    finally:
+        if attempted_insert:
+            try:
+                status, _ = send("DELETE", query, {**headers, "Prefer": "return=minimal"})
+                results["cleanup_verified"] = status in (200, 204) and count_rows() == 0
+            except Exception:
+                results["cleanup_verified"] = False
+        else:
+            results["cleanup_verified"] = None
+    if results["cleanup_verified"] is False:
+        results["synthetic_email_for_cleanup"] = email
+    results["ok"] = results["completed"] and results["cleanup_verified"] is True
+    return results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-staging", action="store_true",
+                        help="authorize synthetic insert/replay and exact-row cleanup")
+    if not parser.parse_args().run_staging:
+        parser.error("explicit --run-staging required")
+    key = os.environ.get("AE_STAGING_SECRET_KEY")
+    if not key:
+        key = getpass.getpass("Staging server secret (hidden): ")
+    try:
+        result = run_smoke(key)
+    except Exception:
+        print(json.dumps({"ok": False, "error": "credential_or_setup_failed"}))
+        return 1
+    print(json.dumps(result, sort_keys=True))
+    return 0 if result["ok"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
