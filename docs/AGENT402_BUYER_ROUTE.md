@@ -2,7 +2,11 @@
 
 This page describes **two existing public x402 v2 services on Base**. Listing, eligibility, health, quoted prices and search ranking can change. No paid transactions or buyers are implied by being listed.
 
-## Available paid routes
+**PAYMENT HOLD — do not pay these legacy x402 routes.** The 29 November 2026 unsigned audit found that all three challenged payees differed from the independently designated receiving address. The operator has not verified lawful payment arrangements or authorized payment release. Public endpoint availability does not mean the hold is enforced at the legacy server; live configuration is not under confirmed administrative control. Use the free tools or nonbinding scope discussion only.
+
+[Unsigned quote audit result](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278837512).
+
+## Legacy routes (technical reference only)
 
 | Service | Direct paid GET resource | Price | Intended buyer |
 | --- | --- | --- | --- |
@@ -20,10 +24,10 @@ Both accept GET with required query parameter `tx`; optional parameters: `to`, `
 
 ## Buyer trust checks
 
-Before paying, the buyer must verify the x402 quote independently:
+For read-only comparison, the historical quote fields are listed below. Do not use them as payment instructions:
 - Network: `eip155:8453` (Base mainnet).
 - Token: native USDC on Base, contract `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`.
-- Payee: `0x935ad91b70c6d0769871416c5904d06fbf9ef586`.
+- Historical payee (not authorized for new payment): `0x935ad91b70c6d0769871416c5904d06fbf9ef586`.
 - Correct expected micro-USDC amount: `5000` or `10000`.
 - A credible real transaction hash and enough confirmations are required to establish actual settlement evidence. A payment quote or a demo does **not** prove the service is fit for a production use case.
 

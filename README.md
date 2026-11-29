@@ -47,6 +47,10 @@ Agents can prepare deterministic, caller-defined technical work checks and evalu
 
 ## Agent402 buyer discovery (Base USDC x402)
 
+**PAYMENT HOLD — do not pay these legacy x402 routes.** The 29 November 2026 unsigned audit found that all three challenged payees differed from the independently designated receiving address. The operator has not verified lawful payment arrangements or authorized payment release. Public endpoint availability does not mean the hold is enforced at the legacy server; live configuration is not under confirmed administrative control. Use the free tools or nonbinding scope discussion only.
+
+[Unsigned quote audit result](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278837512) · [Commercial release gate](docs/COMMERCIAL_RELEASE_GATE.md).
+
 Our two public Base USDC receipt-checking routes have been indexed by Agent402's buyer router in its **unproven seller tier**. They advertise prices of 0.005 and 0.01 USDC and validate transfer receipts read-only. The API returns a 402 challenge for purchases; **no customer or sale is implied**.
 
 [Agent402 buyer recipe and verification requirements](docs/AGENT402_BUYER_ROUTE.md) · [live public seller marketplace](https://agent402.tools/marketplace)
