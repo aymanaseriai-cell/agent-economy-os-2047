@@ -59,6 +59,20 @@ class EnterpriseSmokeTests(unittest.TestCase):
         self.assertFalse(result["valid_request_accepted"])
         self.assertTrue(result["cleanup_verified"])
 
+    def test_unexpected_unauthorized_insert_is_cleaned(self):
+        class BrokenAuthServer(FakeServer):
+            def __call__(self, method, url, headers, body=None):
+                if method == "POST" and not headers:
+                    self.rows.append({"contact_email": body["contact_email"]})
+                    return 202, {}
+                return super().__call__(method, url, headers, body)
+        server = BrokenAuthServer()
+        result = run_smoke(self.KEY, server)
+        self.assertFalse(result["ok"])
+        self.assertFalse(result["unauthorized_rejected"])
+        self.assertTrue(result["cleanup_verified"])
+        self.assertEqual(server.rows, [])
+
     def test_cleanup_failure_is_visible(self):
         result = run_smoke(self.KEY, FakeServer(fail_delete=True))
         self.assertFalse(result["ok"])

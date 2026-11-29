@@ -75,11 +75,12 @@ def run_smoke(key, send=request):
 
     try:
         expect("initial_empty", count_rows(), 0)
+        # Even unexpectedly accepted negative probes must be cleaned up.
+        attempted_insert = True
         expect("unauthorized_rejected", send("POST", FUNCTION, {}, row)[0], 403)
         expect("consent_required", send("POST", FUNCTION, headers,
                                         {**row, "consent_for_reply": False})[0], 422)
         expect("invalid_requests_no_rows", count_rows(), 0)
-        attempted_insert = True
         expect("valid_request_accepted", send("POST", FUNCTION, headers, row)[0], 202)
         expect("one_stored_row", count_rows(), 1)
         expect("replay_accepted", send("POST", FUNCTION, headers, row)[0], 202)
