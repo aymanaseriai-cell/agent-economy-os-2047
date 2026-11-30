@@ -25,6 +25,8 @@ ALLOWED = {"file_exists", "file_sha256", "json_pointer_equals", "text_contains"}
 MAX_POLICY_BYTES = 64 * 1024
 MAX_ARTIFACT_BYTES = 4 * 1024 * 1024
 MAX_REQUIREMENTS = 30
+MAX_JSON_NUMBER_CHARS = 4096
+MAX_JSON_DEPTH = 128
 # Security-critical path traversal must not silently fall back to string paths.
 DIR_FD_SUPPORTED = (os.open in os.supports_dir_fd and os.stat in os.supports_dir_fd
                     and os.stat in os.supports_follow_symlinks
@@ -200,7 +202,13 @@ def strict_json(text):
         return result
     def reject_constant(value):
         raise ValueError("non-finite JSON constant")
+    def bounded_int(value):
+        if len(value) > MAX_JSON_NUMBER_CHARS:
+            raise ValueError("JSON number too long")
+        return int(value)
     def exact_decimal(value):
+        if len(value) > MAX_JSON_NUMBER_CHARS:
+            raise ValueError("JSON number too long")
         try:
             parsed = Decimal(value)
         except (InvalidOperation, ValueError) as exc:
@@ -208,8 +216,23 @@ def strict_json(text):
         if not parsed.is_finite():
             raise ValueError("non-finite JSON decimal")
         return parsed
-    return json.loads(text, object_pairs_hook=unique, parse_constant=reject_constant,
-                      parse_float=exact_decimal)
+    result = json.loads(text, object_pairs_hook=unique, parse_constant=reject_constant,
+                        parse_float=exact_decimal, parse_int=bounded_int)
+    # Iterator stack retains at most one iterator per nesting level.
+    stack = [iter((result,))]
+    while stack:
+        try:
+            value = next(stack[-1])
+        except StopIteration:
+            stack.pop()
+            continue
+        if len(stack) > MAX_JSON_DEPTH:
+            raise ValueError("JSON too deep")
+        if isinstance(value, dict) and value:
+            stack.append(iter(value.values()))
+        elif isinstance(value, list) and value:
+            stack.append(iter(value))
+    return result
 
 
 def _read_policy_bytes(policy_path: Path) -> bytes:
