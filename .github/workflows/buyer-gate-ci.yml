@@ -31,7 +31,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Adversarial local gate tests
-        run: python3 -m unittest discover -s tests -p 'test_buyer_gate.py' -v
+        run: python3 -m unittest discover -s tests -p 'test_buyer_gate*.py' -v
       - name: Verify offline demo pass and fail
         shell: bash
         run: |
@@ -50,6 +50,27 @@ jobs:
           policy-sha256: ${{ steps.sample-pin.outputs.sha }}
           root: examples/buyer-gate
           report: buyer-gate-example-report.json
+      - name: Save initial report checksum
+        id: initial-report
+        shell: bash
+        run: echo "sha=$(sha256sum buyer-gate-example-report.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Reject an existing report destination
+        id: report_collision
+        continue-on-error: true
+        uses: ./buyer-gate
+        with:
+          policy: examples/buyer-gate/policy.json
+          policy-sha256: ${{ steps.sample-pin.outputs.sha }}
+          root: examples/buyer-gate
+          report: buyer-gate-example-report.json
+      - name: Assert report collision failed without altering the report
+        shell: bash
+        env:
+          COLLISION_OUTCOME: ${{ steps.report_collision.outcome }}
+          INITIAL_REPORT_SHA: ${{ steps.initial-report.outputs.sha }}
+        run: |
+          test "$COLLISION_OUTCOME" = failure
+          test "$(sha256sum buyer-gate-example-report.json | cut -d' ' -f1)" = "$INITIAL_REPORT_SHA"
       - name: Smoke-test root action backward compatibility
         uses: ./
         with:
