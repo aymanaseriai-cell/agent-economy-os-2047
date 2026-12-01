@@ -66,3 +66,7 @@ The JSON report always keeps `buyer_identity_verified=false`, `agent_execution_v
 ## 4. Business relevance
 
 This is **a free technical pilot primitive**, not evidence of adoption or monetization. A team that needs an independently scoped, human-approved evidence audit can review the [enterprise pilot concept](../docs/ENTERPRISE_EVIDENCE_PILOT.md) and [submit an opt-in service inquiry](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml). Any USD $750 proposal is indicative and conditional on lawful contracting and invoicing; do not request USDC payment.
+
+### JSON resource budget (review candidate)
+
+JSON equality checks reject more than 100,000 structural markers (opening string quotes and punctuation outside strings) before decoding. This is an additional compatibility limit: valid JSON within the byte limit can now be rejected with `JSON_STRUCTURE_LIMIT_EXCEEDED`. Malformed pointer escapes are rejected during policy preflight. Recoverable parser memory errors produce `JSON_RESOURCE_EXHAUSTED`; this is not a universal memory guarantee and cannot handle OS termination or interpreter startup failure. Use a supervised Linux runner with independent time and memory limits. Re-review policies and large structured artifacts before adoption. This change does not establish independent security approval.

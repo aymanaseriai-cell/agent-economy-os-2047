@@ -41,3 +41,7 @@ For a self-contained *synthetic* smoke test, you may explicitly label the trust 
 - Do not autonomously change repo files or deploy production code. Seek authorization for any side effects.
 
 The packaged script is a bit-for-bit copy of the MIT-licensed `buyer-gate/check.py` implementation in the associated Agent Economy OS 2047 source revision. No network calls, AI API keys or paid services are required.
+
+### JSON resource budget (review candidate)
+
+JSON equality checks reject more than 100,000 structural markers (opening string quotes and punctuation outside strings) before decoding. This is an additional compatibility limit: valid JSON within the byte limit can now be rejected with `JSON_STRUCTURE_LIMIT_EXCEEDED`. Malformed pointer escapes are rejected during policy preflight. Recoverable parser memory errors produce `JSON_RESOURCE_EXHAUSTED`; this is not a universal memory guarantee and cannot handle OS termination or interpreter startup failure. Use a supervised Linux runner with independent time and memory limits. Re-review policies and large structured artifacts before adoption. This change does not establish independent security approval.

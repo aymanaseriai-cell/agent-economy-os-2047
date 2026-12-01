@@ -27,6 +27,9 @@ MAX_ARTIFACT_BYTES = 4 * 1024 * 1024
 MAX_REQUIREMENTS = 30
 MAX_JSON_NUMBER_CHARS = 4096
 MAX_JSON_DEPTH = 128
+# Conservative structural budget before allocating a decoded object tree.
+MAX_JSON_STRUCTURAL_TOKENS = 100_000
+_JSON_MARKERS = re.compile(r'["\\{}\[\],:]')
 # Security-critical path traversal must not silently fall back to string paths.
 DIR_FD_SUPPORTED = (os.open in os.supports_dir_fd and os.stat in os.supports_dir_fd
                     and os.stat in os.supports_follow_symlinks
@@ -175,13 +178,16 @@ def _read_artifact_fd(fd: int) -> bytes:
         os.close(fd)
 
 
-def pointer_value(obj, pointer: str):
-    if not isinstance(pointer, str) or not pointer.startswith("/") or len(pointer) > 150:
+def _validate_pointer(pointer):
+    if (not isinstance(pointer, str) or not pointer.startswith("/")
+            or len(pointer) > 150 or re.search(r"~(?![01])", pointer)):
         raise GateError("INVALID_JSON_POINTER")
+
+
+def pointer_value(obj, pointer: str):
+    _validate_pointer(pointer)
     cursor = obj
     for raw in pointer.split("/")[1:]:
-        if re.search(r"~(?![01])", raw):
-            raise GateError("INVALID_JSON_POINTER")
         key = raw.replace("~1", "/").replace("~0", "~")
         if isinstance(cursor, dict) and key in cursor:
             cursor = cursor[key]
@@ -192,7 +198,35 @@ def pointer_value(obj, pointer: str):
     return cursor
 
 
+def _limit_json_structure(text):
+    """Count structural punctuation outside strings before json.loads.
+
+    This is a resource preflight, not a JSON grammar validator. Escaped quotes
+    and punctuation in strings do not count. The decoder still validates syntax.
+    """
+    count = 0
+    in_string = False
+    skip_until = 0
+    for marker in _JSON_MARKERS.finditer(text):
+        if marker.start() < skip_until:
+            continue
+        char = marker.group()
+        if in_string:
+            if char == "\\":
+                skip_until = marker.start() + 2
+            elif char == '"':
+                in_string = False
+            continue
+        if char == '"':
+            in_string = True
+        if char != "\\":
+            count += 1
+            if count > MAX_JSON_STRUCTURAL_TOKENS:
+                raise GateError("JSON_STRUCTURE_LIMIT_EXCEEDED")
+
+
 def strict_json(text):
+    _limit_json_structure(text)
     def unique(pairs):
         result = {}
         for key, value in pairs:
@@ -269,6 +303,8 @@ def load_policy(policy_path: Path, expected_digest: str):
         raise GateError("POLICY_PIN_MISMATCH")
     try:
         policy = strict_json(content.decode("utf-8"))
+    except MemoryError as exc:
+        raise GateError("JSON_RESOURCE_EXHAUSTED") from exc
     except (ValueError, UnicodeError, RecursionError) as exc:
         raise GateError("INVALID_POLICY_JSON") from exc
     if not isinstance(policy, dict) or policy.get("schema") != SCHEMA:
@@ -296,8 +332,7 @@ def load_policy(policy_path: Path, expected_digest: str):
             raise GateError("INVALID_SHA256")
         if kind == "json_pointer_equals":
             pointer = requirement.get("pointer")
-            if not isinstance(pointer, str) or not pointer.startswith("/") or len(pointer) > 150:
-                raise GateError("INVALID_JSON_POINTER")
+            _validate_pointer(pointer)
             if "expected" not in requirement or isinstance(requirement["expected"], (dict, list)):
                 raise GateError("INVALID_EXPECTED_VALUE")
         if kind == "text_contains" and (
@@ -323,11 +358,15 @@ class _ArtifactViews:
         if key not in self.cache:
             try:
                 self.cache[key] = (True, factory())
+            except GateError as exc:
+                self.cache[key] = (False, str(exc))
+            except MemoryError:
+                self.cache[key] = (False, "JSON_RESOURCE_EXHAUSTED")
             except (UnicodeError, ValueError, RecursionError):
-                self.cache[key] = (False, None)
+                self.cache[key] = (False, "INVALID_ARTIFACT_CONTENT")
         ok, value = self.cache[key]
         if not ok:
-            raise GateError("INVALID_ARTIFACT_CONTENT")
+            raise GateError(value)
         return value
 
     def digest(self):
