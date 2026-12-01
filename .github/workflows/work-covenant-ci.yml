@@ -53,3 +53,16 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 tests/work_covenant/postgres_replay_ci.py
+      - name: Prepare restricted disposable integration login
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -c "CREATE ROLE replay_app_ci LOGIN PASSWORD 'disposable_app_ci_only' NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT NOBYPASSRLS; GRANT ae_replay_writer TO replay_app_ci;"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Install pinned PostgreSQL client in isolated runner directory
+        run: npm install --prefix "$RUNNER_TEMP/replay-pg-client" --ignore-scripts --no-audit --no-fund --save-exact pg@8.16.3
+      - name: Test signed proof through real restricted PostgreSQL connection pools
+        env:
+          REPLAY_PG_CLIENT: ${{ runner.temp }}/replay-pg-client/node_modules/pg/lib/index.js
+          REPLAY_TEST_ONLY: "1"
+        run: node --test tests/work_covenant/postgres_guard_integration.mjs
