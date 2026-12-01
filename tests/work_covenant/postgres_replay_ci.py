@@ -34,10 +34,13 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(query("BEGIN; SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('%s','%s'); ROLLBACK;"%(k,EXP)),'t')
         self.assertEqual(reserve(k),'t'); self.assertEqual(reserve(k),'f')
     def test_06_disable_and_reenable_preserves_state(self):
-        query('REVOKE EXECUTE ON FUNCTION ae_replay_private.reserve(text,timestamptz) FROM ae_replay_writer;')
+        query((ROOT/'services/agent-work-covenant-2047/postgres-replay-pause-review.sql').read_text())
         query("SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('%s','%s');"%(KEY,EXP),False)
-        query('GRANT EXECUTE ON FUNCTION ae_replay_private.reserve(text,timestamptz) TO ae_replay_writer;')
+        query("SET ROLE ae_replay_writer; INSERT INTO ae_replay_private.claims(replay_key,expires_at) VALUES ('%s','%s');"%('d'*64,EXP),False)
+        query("SET ROLE ae_replay_writer; SELECT replay_key FROM ae_replay_private.claims;",False)
+        query((ROOT/'services/agent-work-covenant-2047/postgres-replay-resume-review.sql').read_text())
         self.assertEqual(reserve(),'f'); self.assertEqual(reserve('c'*64),'t')
+        self.assertEqual(reserve('d'*64),'t')
     def test_07_invalid_key_rejected(self):
         query("SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('bad','%s');"%EXP,False)
 if __name__=='__main__': unittest.main(verbosity=2)
