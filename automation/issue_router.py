@@ -30,6 +30,26 @@ def find_repo(body):
     return match.group(1) + "/" + name
 
 
+SERVICE_ACK_HEADING = "### Public submission acknowledgement"
+SERVICE_ACK_LABEL = "I understand this issue is public and is not a contract or payment authorization."
+
+
+def has_service_acknowledgement(body):
+    """Require the final, unique acknowledgement section from the public form.
+
+    This checks submitted text only; it cannot authenticate a checkbox event,
+    buyer identity, consent to a contract, or payment authorization.
+    """
+    if not isinstance(body, str) or len(body) > 16000:
+        return False
+    lines = body.splitlines()
+    headings = [i for i, line in enumerate(lines) if line.rstrip(" \t") == SERVICE_ACK_HEADING]
+    if len(headings) != 1:
+        return False
+    tail = "\n".join(lines[headings[0] + 1:]).strip()
+    return bool(re.fullmatch(r"- \[[xX]\] " + re.escape(SERVICE_ACK_LABEL), tail))
+
+
 def build_response(issue, fetch=None):
     title = issue.get("title", "")
     if isinstance(title, str) and title.startswith("[Evidence challenge]"):
@@ -38,6 +58,8 @@ def build_response(issue, fetch=None):
     if not category:
         return None
     body = issue.get("body", "")
+    if category == "service" and not has_service_acknowledgement(body):
+        return None
     # Only inspect the repository expressly supplied in the form field.
     # Preserve compatibility with old free-audit issues containing only a URL.
     supplied = form_value(body, "Public GitHub repository")
