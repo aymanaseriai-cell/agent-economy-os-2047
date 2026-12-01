@@ -17,10 +17,16 @@ description: Offline technical acceptance of AI-agent deliverables against a sep
 
 ## Run offline
 
-Run this command from the installed skill directory, using a Python 3.12+ interpreter:
+Use a supervised Linux/POSIX runner with Python 3.12+, directory-descriptor,
+no-follow and hard-link support. Work in a stable, buyer-controlled isolated
+workspace. Do not evaluate files while an untrusted process can modify them.
+Keep the trusted policy and report directory outside the untrusted deliverable tree.
+
+Run this command from the installed skill directory. Unset GITHUB_STEP_SUMMARY
+to disable the checker's optional GitHub Actions summary append:
 
 ```bash
-python3 scripts/check.py /path/to/policy.json \
+env -u GITHUB_STEP_SUMMARY python3 scripts/check.py /path/to/policy.json \
   --policy-sha256 <64-char-previously-trusted-sha256> \
   --root /path/to/deliverables \
   --json-out /path/to/technical-result.json
