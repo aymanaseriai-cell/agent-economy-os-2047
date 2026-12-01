@@ -1,0 +1,7 @@
+{
+  "cases": {
+    "edit": "passed",
+    "reconstruct": "passed",
+    "repair": "passed"
+  }
+}
