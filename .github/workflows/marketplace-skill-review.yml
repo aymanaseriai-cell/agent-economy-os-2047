@@ -6,6 +6,7 @@ on:
       - 'buyer-gate/check.py'
       - 'examples/buyer-gate/**'
       - 'tests/test_marketplace_skill_package.py'
+      - 'tests/test_marketplace_transient_skill.py'
       - '.github/workflows/marketplace-skill-review.yml'
   workflow_dispatch:
 permissions:
@@ -33,5 +34,16 @@ jobs:
         with:
           name: buyer-acceptance-skill-review-only
           path: dist/agent-economy-buyer-acceptance-0.1.0.zip
+          retention-days: 14
+          if-no-files-found: error
+      - name: Verify transient skill archive without installation
+        run: python3 -m unittest discover -s tests -p 'test_marketplace_transient_skill.py' -v
+      - name: Build transient review-only archive
+        run: python3 distribution/agensi/build_transient_skill.py
+      - name: Upload separate transient review candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: buyer-gate-transient-review-only
+          path: dist/buyer-gate-transient-review.zip
           retention-days: 14
           if-no-files-found: error
