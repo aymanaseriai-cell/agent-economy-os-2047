@@ -24,4 +24,32 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: node --test tests/work_covenant/test_core.mjs tests/work_covenant/test_http.mjs tests/work_covenant/test_challenge_guard.mjs tests/work_covenant/test_replay_ledger.mjs
+      - run: node --test tests/work_covenant/test_core.mjs tests/work_covenant/test_http.mjs tests/work_covenant/test_challenge_guard.mjs tests/work_covenant/test_replay_ledger.mjs tests/work_covenant/test_postgres_replay_store.mjs
+  postgres-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: replay_ci
+          POSTGRES_PASSWORD: disposable_ci_only
+          POSTGRES_DB: replay91_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U replay_ci -d replay91_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGUSER: replay_ci
+      PGPASSWORD: disposable_ci_only
+      PGDATABASE: replay91_ci
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tests/work_covenant/postgres_replay_ci.py
