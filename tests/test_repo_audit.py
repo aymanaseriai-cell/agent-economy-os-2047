@@ -146,5 +146,35 @@ class RepoAuditTests(unittest.TestCase):
         result = build_response({"title": "[Service request] test", "body": body}, fetch=fake_fetch)
         self.assertIn("100/100", result)
 
+    def test_explicit_starter_choice_routes_to_same_nonbinding_scope(self):
+        body = ("### What service do you want?\n\nStarter: buyer-pinned output evidence, indicative 49 USD (public/synthetic only)" + ACK)
+        result = build_response({"title": "[Service request] test", "body": body}, fetch=fake_fetch)
+        self.assertIn("USD $49", result)
+        self.assertIn("STARTER_INTEGRATION_OFFER.md", result)
+        self.assertIn("NOT an invoice", result)
+        self.assertNotIn("USD $750", result)
+        free = body.replace(ACK, "\n\n### Preferred next step\n\nHelp integrating the free Buyer Gate" + ACK)
+        self.assertIn("Free Buyer Gate integration help", build_response({"title": "[Service request] test", "body": free}, fetch=fake_fetch))
+
+    def test_future_optional_followup_section_before_final_ack(self):
+        label = "I request automated replies to my follow-up comments on this public GitHub issue."
+        for value in ("x", " "):
+            body = "### Public automated follow-up consent\n\n- [" + value + "] " + label
+            with self.subTest(value=value):
+                self.assertIsNone(build_response({"title": "[Service request] test", "body": body}, fetch=fake_fetch))
+                self.assertIsNotNone(build_response({"title": "[Service request] test", "body": body + ACK}, fetch=fake_fetch))
+
+    def test_template_preserves_mandatory_final_ack_and_new_starter(self):
+        form = (Path(__file__).resolve().parents[1] / ".github/ISSUE_TEMPLATE/service-request.yml").read_text()
+        self.assertEqual(form.count("id: public-consent"), 1)
+        self.assertEqual(form.count("Starter: buyer-pinned output evidence, indicative 49 USD (public/synthetic only)"), 1)
+        final = form.split("id: public-consent", 1)[1]
+        self.assertIn("label: Public submission acknowledgement", final)
+        self.assertIn("required: true", final)
+        self.assertNotIn("\n  - type:", final)
+        self.assertIn("id: desired-next-step", form)
+        self.assertIn("id: acceptance-criteria", form)
+        self.assertNotIn("id: automated-followup-consent", form)  # Inactive workflow stays out of public form.
+
 if __name__ == '__main__':
     unittest.main()

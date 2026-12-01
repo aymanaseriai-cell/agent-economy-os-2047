@@ -96,7 +96,8 @@ def build_response(issue, fetch=None):
                 "[Review the testable scope and limitations](https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/main/docs/ENTERPRISE_EVIDENCE_PILOT.md).",
                 "**One qualification question:** What exactly must a buyer verify before accepting this agent's output?",
             ]
-        elif chosen == "Configure automated agent-evidence integrity checks":
+        elif chosen in ("Configure automated agent-evidence integrity checks",
+                        "Starter: buyer-pinned output evidence, indicative 49 USD (public/synthetic only)"):
             head += [
                 "",
                 "### Starter Buyer Gate integration (non-binding)",
