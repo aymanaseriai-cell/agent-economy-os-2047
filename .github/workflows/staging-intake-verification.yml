@@ -1,0 +1,47 @@
+name: Protected staging intake verification
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: staging-intake-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: staging-intake
+    steps:
+      - name: Retrieve only the reviewed smoke client from immutable commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q reviewed
+          git -C reviewed fetch --no-tags --depth=1 https://github.com/aymanaseriai-cell/agent-economy-os-2047.git 9ccb6cf792a263727927c0762f6c1cd5b18f014d
+          git -C reviewed checkout --detach FETCH_HEAD
+          test "$(git -C reviewed rev-parse HEAD)" = "9ccb6cf792a263727927c0762f6c1cd5b18f014d"
+      - name: Read-only staging authentication diagnostic
+        shell: bash
+        working-directory: reviewed
+        env:
+          AE_STAGING_SECRET_KEY: ${{ secrets.AE_STAGING_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ "${AE_STAGING_SECRET_KEY:-}" != sb_secret_* ]]; then
+            echo "Missing modern staging secret; no authorized request made."
+            exit 1
+          fi
+          python3 -I automation/enterprise_inquiry_smoke.py --diagnose-staging
+      - name: Synthetic staging storage, replay and cleanup
+        if: success()
+        shell: bash
+        working-directory: reviewed
+        env:
+          AE_STAGING_SECRET_KEY: ${{ secrets.AE_STAGING_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          if [[ "${AE_STAGING_SECRET_KEY:-}" != sb_secret_* ]]; then
+            echo "Missing modern staging secret; no authorized request made."
+            exit 1
+          fi
+          python3 -I automation/enterprise_inquiry_smoke.py --run-staging
