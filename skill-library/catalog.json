@@ -1,0 +1,4664 @@
+[
+  {
+    "id": "engineering-design-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-api",
+    "category": "engineering",
+    "subject": "API",
+    "action": "validate"
+  },
+  {
+    "id": "engineering-design-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-cli",
+    "category": "engineering",
+    "subject": "CLI",
+    "action": "validate"
+  },
+  {
+    "id": "engineering-design-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-sdk",
+    "category": "engineering",
+    "subject": "SDK",
+    "action": "validate"
+  },
+  {
+    "id": "engineering-design-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-web-ui",
+    "category": "engineering",
+    "subject": "web UI",
+    "action": "validate"
+  },
+  {
+    "id": "engineering-design-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-worker",
+    "category": "engineering",
+    "subject": "worker",
+    "action": "validate"
+  },
+  {
+    "id": "engineering-design-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-configuration",
+    "category": "engineering",
+    "subject": "configuration",
+    "action": "validate"
+  },
+  {
+    "id": "engineering-design-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-dependency",
+    "category": "engineering",
+    "subject": "dependency",
+    "action": "validate"
+  },
+  {
+    "id": "engineering-design-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-release",
+    "category": "engineering",
+    "subject": "release",
+    "action": "validate"
+  },
+  {
+    "id": "engineering-design-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-documentation",
+    "category": "engineering",
+    "subject": "documentation",
+    "action": "validate"
+  },
+  {
+    "id": "engineering-design-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "design"
+  },
+  {
+    "id": "engineering-implement-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "implement"
+  },
+  {
+    "id": "engineering-review-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "review"
+  },
+  {
+    "id": "engineering-test-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "test"
+  },
+  {
+    "id": "engineering-debug-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "debug"
+  },
+  {
+    "id": "engineering-refactor-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "refactor"
+  },
+  {
+    "id": "engineering-benchmark-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "benchmark"
+  },
+  {
+    "id": "engineering-document-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "document"
+  },
+  {
+    "id": "engineering-maintain-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "maintain"
+  },
+  {
+    "id": "engineering-validate-repository",
+    "category": "engineering",
+    "subject": "repository",
+    "action": "validate"
+  },
+  {
+    "id": "agents-design-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-tool-calling",
+    "category": "agents",
+    "subject": "tool calling",
+    "action": "harden"
+  },
+  {
+    "id": "agents-design-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-agent-routing",
+    "category": "agents",
+    "subject": "agent routing",
+    "action": "harden"
+  },
+  {
+    "id": "agents-design-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-task-planning",
+    "category": "agents",
+    "subject": "task planning",
+    "action": "harden"
+  },
+  {
+    "id": "agents-design-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-memory",
+    "category": "agents",
+    "subject": "memory",
+    "action": "harden"
+  },
+  {
+    "id": "agents-design-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-retrieval",
+    "category": "agents",
+    "subject": "retrieval",
+    "action": "harden"
+  },
+  {
+    "id": "agents-design-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-structured-output",
+    "category": "agents",
+    "subject": "structured output",
+    "action": "harden"
+  },
+  {
+    "id": "agents-design-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-evaluation",
+    "category": "agents",
+    "subject": "evaluation",
+    "action": "harden"
+  },
+  {
+    "id": "agents-design-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-handoff",
+    "category": "agents",
+    "subject": "handoff",
+    "action": "harden"
+  },
+  {
+    "id": "agents-design-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-prompt",
+    "category": "agents",
+    "subject": "prompt",
+    "action": "harden"
+  },
+  {
+    "id": "agents-design-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "design"
+  },
+  {
+    "id": "agents-implement-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "implement"
+  },
+  {
+    "id": "agents-review-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "review"
+  },
+  {
+    "id": "agents-test-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "test"
+  },
+  {
+    "id": "agents-debug-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "debug"
+  },
+  {
+    "id": "agents-benchmark-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "benchmark"
+  },
+  {
+    "id": "agents-document-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "document"
+  },
+  {
+    "id": "agents-monitor-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "monitor"
+  },
+  {
+    "id": "agents-validate-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "validate"
+  },
+  {
+    "id": "agents-harden-sandbox",
+    "category": "agents",
+    "subject": "sandbox",
+    "action": "harden"
+  },
+  {
+    "id": "security-design-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "design"
+  },
+  {
+    "id": "security-review-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "review"
+  },
+  {
+    "id": "security-test-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "test"
+  },
+  {
+    "id": "security-monitor-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "monitor"
+  },
+  {
+    "id": "security-document-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "document"
+  },
+  {
+    "id": "security-harden-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "harden"
+  },
+  {
+    "id": "security-triage-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "triage"
+  },
+  {
+    "id": "security-validate-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "validate"
+  },
+  {
+    "id": "security-inventory-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "inventory"
+  },
+  {
+    "id": "security-remediate-authentication",
+    "category": "security",
+    "subject": "authentication",
+    "action": "remediate"
+  },
+  {
+    "id": "security-design-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "design"
+  },
+  {
+    "id": "security-review-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "review"
+  },
+  {
+    "id": "security-test-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "test"
+  },
+  {
+    "id": "security-monitor-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "monitor"
+  },
+  {
+    "id": "security-document-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "document"
+  },
+  {
+    "id": "security-harden-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "harden"
+  },
+  {
+    "id": "security-triage-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "triage"
+  },
+  {
+    "id": "security-validate-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "validate"
+  },
+  {
+    "id": "security-inventory-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "inventory"
+  },
+  {
+    "id": "security-remediate-authorization",
+    "category": "security",
+    "subject": "authorization",
+    "action": "remediate"
+  },
+  {
+    "id": "security-design-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "design"
+  },
+  {
+    "id": "security-review-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "review"
+  },
+  {
+    "id": "security-test-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "test"
+  },
+  {
+    "id": "security-monitor-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "monitor"
+  },
+  {
+    "id": "security-document-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "document"
+  },
+  {
+    "id": "security-harden-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "harden"
+  },
+  {
+    "id": "security-triage-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "triage"
+  },
+  {
+    "id": "security-validate-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "validate"
+  },
+  {
+    "id": "security-inventory-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "inventory"
+  },
+  {
+    "id": "security-remediate-secrets",
+    "category": "security",
+    "subject": "secrets",
+    "action": "remediate"
+  },
+  {
+    "id": "security-design-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "design"
+  },
+  {
+    "id": "security-review-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "review"
+  },
+  {
+    "id": "security-test-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "test"
+  },
+  {
+    "id": "security-monitor-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "monitor"
+  },
+  {
+    "id": "security-document-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "document"
+  },
+  {
+    "id": "security-harden-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "harden"
+  },
+  {
+    "id": "security-triage-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "triage"
+  },
+  {
+    "id": "security-validate-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "validate"
+  },
+  {
+    "id": "security-inventory-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "inventory"
+  },
+  {
+    "id": "security-remediate-input-validation",
+    "category": "security",
+    "subject": "input validation",
+    "action": "remediate"
+  },
+  {
+    "id": "security-design-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "design"
+  },
+  {
+    "id": "security-review-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "review"
+  },
+  {
+    "id": "security-test-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "test"
+  },
+  {
+    "id": "security-monitor-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "monitor"
+  },
+  {
+    "id": "security-document-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "document"
+  },
+  {
+    "id": "security-harden-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "harden"
+  },
+  {
+    "id": "security-triage-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "triage"
+  },
+  {
+    "id": "security-validate-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "validate"
+  },
+  {
+    "id": "security-inventory-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "inventory"
+  },
+  {
+    "id": "security-remediate-dependency-security",
+    "category": "security",
+    "subject": "dependency security",
+    "action": "remediate"
+  },
+  {
+    "id": "security-design-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "design"
+  },
+  {
+    "id": "security-review-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "review"
+  },
+  {
+    "id": "security-test-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "test"
+  },
+  {
+    "id": "security-monitor-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "monitor"
+  },
+  {
+    "id": "security-document-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "document"
+  },
+  {
+    "id": "security-harden-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "harden"
+  },
+  {
+    "id": "security-triage-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "triage"
+  },
+  {
+    "id": "security-validate-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "validate"
+  },
+  {
+    "id": "security-inventory-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "inventory"
+  },
+  {
+    "id": "security-remediate-audit-logging",
+    "category": "security",
+    "subject": "audit logging",
+    "action": "remediate"
+  },
+  {
+    "id": "database-design-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "design"
+  },
+  {
+    "id": "database-review-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "review"
+  },
+  {
+    "id": "database-test-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "test"
+  },
+  {
+    "id": "database-benchmark-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "benchmark"
+  },
+  {
+    "id": "database-document-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "document"
+  },
+  {
+    "id": "database-monitor-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "monitor"
+  },
+  {
+    "id": "database-validate-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "validate"
+  },
+  {
+    "id": "database-debug-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "debug"
+  },
+  {
+    "id": "database-maintain-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "maintain"
+  },
+  {
+    "id": "database-inventory-schema",
+    "category": "database",
+    "subject": "schema",
+    "action": "inventory"
+  },
+  {
+    "id": "database-design-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "design"
+  },
+  {
+    "id": "database-review-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "review"
+  },
+  {
+    "id": "database-test-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "test"
+  },
+  {
+    "id": "database-benchmark-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "benchmark"
+  },
+  {
+    "id": "database-document-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "document"
+  },
+  {
+    "id": "database-monitor-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "monitor"
+  },
+  {
+    "id": "database-validate-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "validate"
+  },
+  {
+    "id": "database-debug-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "debug"
+  },
+  {
+    "id": "database-maintain-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "maintain"
+  },
+  {
+    "id": "database-inventory-migration",
+    "category": "database",
+    "subject": "migration",
+    "action": "inventory"
+  },
+  {
+    "id": "database-design-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "design"
+  },
+  {
+    "id": "database-review-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "review"
+  },
+  {
+    "id": "database-test-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "test"
+  },
+  {
+    "id": "database-benchmark-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "benchmark"
+  },
+  {
+    "id": "database-document-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "document"
+  },
+  {
+    "id": "database-monitor-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "monitor"
+  },
+  {
+    "id": "database-validate-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "validate"
+  },
+  {
+    "id": "database-debug-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "debug"
+  },
+  {
+    "id": "database-maintain-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "maintain"
+  },
+  {
+    "id": "database-inventory-row-security",
+    "category": "database",
+    "subject": "row security",
+    "action": "inventory"
+  },
+  {
+    "id": "database-design-query",
+    "category": "database",
+    "subject": "query",
+    "action": "design"
+  },
+  {
+    "id": "database-review-query",
+    "category": "database",
+    "subject": "query",
+    "action": "review"
+  },
+  {
+    "id": "database-test-query",
+    "category": "database",
+    "subject": "query",
+    "action": "test"
+  },
+  {
+    "id": "database-benchmark-query",
+    "category": "database",
+    "subject": "query",
+    "action": "benchmark"
+  },
+  {
+    "id": "database-document-query",
+    "category": "database",
+    "subject": "query",
+    "action": "document"
+  },
+  {
+    "id": "database-monitor-query",
+    "category": "database",
+    "subject": "query",
+    "action": "monitor"
+  },
+  {
+    "id": "database-validate-query",
+    "category": "database",
+    "subject": "query",
+    "action": "validate"
+  },
+  {
+    "id": "database-debug-query",
+    "category": "database",
+    "subject": "query",
+    "action": "debug"
+  },
+  {
+    "id": "database-maintain-query",
+    "category": "database",
+    "subject": "query",
+    "action": "maintain"
+  },
+  {
+    "id": "database-inventory-query",
+    "category": "database",
+    "subject": "query",
+    "action": "inventory"
+  },
+  {
+    "id": "database-design-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "design"
+  },
+  {
+    "id": "database-review-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "review"
+  },
+  {
+    "id": "database-test-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "test"
+  },
+  {
+    "id": "database-benchmark-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "benchmark"
+  },
+  {
+    "id": "database-document-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "document"
+  },
+  {
+    "id": "database-monitor-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "monitor"
+  },
+  {
+    "id": "database-validate-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "validate"
+  },
+  {
+    "id": "database-debug-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "debug"
+  },
+  {
+    "id": "database-maintain-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "maintain"
+  },
+  {
+    "id": "database-inventory-backup",
+    "category": "database",
+    "subject": "backup",
+    "action": "inventory"
+  },
+  {
+    "id": "web3-design-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "design"
+  },
+  {
+    "id": "web3-review-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "review"
+  },
+  {
+    "id": "web3-test-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "test"
+  },
+  {
+    "id": "web3-document-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "document"
+  },
+  {
+    "id": "web3-monitor-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "monitor"
+  },
+  {
+    "id": "web3-validate-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "validate"
+  },
+  {
+    "id": "web3-inventory-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "inventory"
+  },
+  {
+    "id": "web3-debug-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "debug"
+  },
+  {
+    "id": "web3-benchmark-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "benchmark"
+  },
+  {
+    "id": "web3-harden-wallet-integration",
+    "category": "web3",
+    "subject": "wallet integration",
+    "action": "harden"
+  },
+  {
+    "id": "web3-design-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "design"
+  },
+  {
+    "id": "web3-review-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "review"
+  },
+  {
+    "id": "web3-test-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "test"
+  },
+  {
+    "id": "web3-document-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "document"
+  },
+  {
+    "id": "web3-monitor-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "monitor"
+  },
+  {
+    "id": "web3-validate-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "validate"
+  },
+  {
+    "id": "web3-inventory-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "inventory"
+  },
+  {
+    "id": "web3-debug-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "debug"
+  },
+  {
+    "id": "web3-benchmark-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "benchmark"
+  },
+  {
+    "id": "web3-harden-chain-events",
+    "category": "web3",
+    "subject": "chain events",
+    "action": "harden"
+  },
+  {
+    "id": "web3-design-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "design"
+  },
+  {
+    "id": "web3-review-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "review"
+  },
+  {
+    "id": "web3-test-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "test"
+  },
+  {
+    "id": "web3-document-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "document"
+  },
+  {
+    "id": "web3-monitor-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "monitor"
+  },
+  {
+    "id": "web3-validate-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "validate"
+  },
+  {
+    "id": "web3-inventory-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "inventory"
+  },
+  {
+    "id": "web3-debug-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "debug"
+  },
+  {
+    "id": "web3-benchmark-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "benchmark"
+  },
+  {
+    "id": "web3-harden-transaction-simulation",
+    "category": "web3",
+    "subject": "transaction simulation",
+    "action": "harden"
+  },
+  {
+    "id": "web3-design-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "design"
+  },
+  {
+    "id": "web3-review-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "review"
+  },
+  {
+    "id": "web3-test-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "test"
+  },
+  {
+    "id": "web3-document-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "document"
+  },
+  {
+    "id": "web3-monitor-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "monitor"
+  },
+  {
+    "id": "web3-validate-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "validate"
+  },
+  {
+    "id": "web3-inventory-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "inventory"
+  },
+  {
+    "id": "web3-debug-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "debug"
+  },
+  {
+    "id": "web3-benchmark-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "benchmark"
+  },
+  {
+    "id": "web3-harden-contract-interface",
+    "category": "web3",
+    "subject": "contract interface",
+    "action": "harden"
+  },
+  {
+    "id": "web3-design-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "design"
+  },
+  {
+    "id": "web3-review-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "review"
+  },
+  {
+    "id": "web3-test-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "test"
+  },
+  {
+    "id": "web3-document-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "document"
+  },
+  {
+    "id": "web3-monitor-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "monitor"
+  },
+  {
+    "id": "web3-validate-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "validate"
+  },
+  {
+    "id": "web3-inventory-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "inventory"
+  },
+  {
+    "id": "web3-debug-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "debug"
+  },
+  {
+    "id": "web3-benchmark-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "benchmark"
+  },
+  {
+    "id": "web3-harden-payment-reconciliation",
+    "category": "web3",
+    "subject": "payment reconciliation",
+    "action": "harden"
+  },
+  {
+    "id": "web3-design-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "design"
+  },
+  {
+    "id": "web3-review-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "review"
+  },
+  {
+    "id": "web3-test-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "test"
+  },
+  {
+    "id": "web3-document-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "document"
+  },
+  {
+    "id": "web3-monitor-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "monitor"
+  },
+  {
+    "id": "web3-validate-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "validate"
+  },
+  {
+    "id": "web3-inventory-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "inventory"
+  },
+  {
+    "id": "web3-debug-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "debug"
+  },
+  {
+    "id": "web3-benchmark-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "benchmark"
+  },
+  {
+    "id": "web3-harden-token-risk",
+    "category": "web3",
+    "subject": "token risk",
+    "action": "harden"
+  },
+  {
+    "id": "automation-design-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "design"
+  },
+  {
+    "id": "automation-implement-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "implement"
+  },
+  {
+    "id": "automation-review-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "review"
+  },
+  {
+    "id": "automation-test-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "test"
+  },
+  {
+    "id": "automation-debug-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "debug"
+  },
+  {
+    "id": "automation-document-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "document"
+  },
+  {
+    "id": "automation-monitor-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "monitor"
+  },
+  {
+    "id": "automation-validate-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "validate"
+  },
+  {
+    "id": "automation-maintain-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "maintain"
+  },
+  {
+    "id": "automation-benchmark-workflow",
+    "category": "automation",
+    "subject": "workflow",
+    "action": "benchmark"
+  },
+  {
+    "id": "automation-design-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "design"
+  },
+  {
+    "id": "automation-implement-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "implement"
+  },
+  {
+    "id": "automation-review-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "review"
+  },
+  {
+    "id": "automation-test-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "test"
+  },
+  {
+    "id": "automation-debug-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "debug"
+  },
+  {
+    "id": "automation-document-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "document"
+  },
+  {
+    "id": "automation-monitor-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "monitor"
+  },
+  {
+    "id": "automation-validate-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "validate"
+  },
+  {
+    "id": "automation-maintain-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "maintain"
+  },
+  {
+    "id": "automation-benchmark-webhook",
+    "category": "automation",
+    "subject": "webhook",
+    "action": "benchmark"
+  },
+  {
+    "id": "automation-design-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "design"
+  },
+  {
+    "id": "automation-implement-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "implement"
+  },
+  {
+    "id": "automation-review-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "review"
+  },
+  {
+    "id": "automation-test-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "test"
+  },
+  {
+    "id": "automation-debug-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "debug"
+  },
+  {
+    "id": "automation-document-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "document"
+  },
+  {
+    "id": "automation-monitor-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "monitor"
+  },
+  {
+    "id": "automation-validate-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "validate"
+  },
+  {
+    "id": "automation-maintain-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "maintain"
+  },
+  {
+    "id": "automation-benchmark-scheduler",
+    "category": "automation",
+    "subject": "scheduler",
+    "action": "benchmark"
+  },
+  {
+    "id": "automation-design-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "design"
+  },
+  {
+    "id": "automation-implement-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "implement"
+  },
+  {
+    "id": "automation-review-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "review"
+  },
+  {
+    "id": "automation-test-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "test"
+  },
+  {
+    "id": "automation-debug-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "debug"
+  },
+  {
+    "id": "automation-document-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "document"
+  },
+  {
+    "id": "automation-monitor-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "monitor"
+  },
+  {
+    "id": "automation-validate-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "validate"
+  },
+  {
+    "id": "automation-maintain-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "maintain"
+  },
+  {
+    "id": "automation-benchmark-queue",
+    "category": "automation",
+    "subject": "queue",
+    "action": "benchmark"
+  },
+  {
+    "id": "automation-design-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "design"
+  },
+  {
+    "id": "automation-implement-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "implement"
+  },
+  {
+    "id": "automation-review-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "review"
+  },
+  {
+    "id": "automation-test-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "test"
+  },
+  {
+    "id": "automation-debug-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "debug"
+  },
+  {
+    "id": "automation-document-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "document"
+  },
+  {
+    "id": "automation-monitor-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "monitor"
+  },
+  {
+    "id": "automation-validate-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "validate"
+  },
+  {
+    "id": "automation-maintain-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "maintain"
+  },
+  {
+    "id": "automation-benchmark-retry",
+    "category": "automation",
+    "subject": "retry",
+    "action": "benchmark"
+  },
+  {
+    "id": "automation-design-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "design"
+  },
+  {
+    "id": "automation-implement-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "implement"
+  },
+  {
+    "id": "automation-review-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "review"
+  },
+  {
+    "id": "automation-test-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "test"
+  },
+  {
+    "id": "automation-debug-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "debug"
+  },
+  {
+    "id": "automation-document-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "document"
+  },
+  {
+    "id": "automation-monitor-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "monitor"
+  },
+  {
+    "id": "automation-validate-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "validate"
+  },
+  {
+    "id": "automation-maintain-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "maintain"
+  },
+  {
+    "id": "automation-benchmark-integration",
+    "category": "automation",
+    "subject": "integration",
+    "action": "benchmark"
+  },
+  {
+    "id": "marketing-research-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "research"
+  },
+  {
+    "id": "marketing-draft-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "draft"
+  },
+  {
+    "id": "marketing-review-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "review"
+  },
+  {
+    "id": "marketing-test-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "test"
+  },
+  {
+    "id": "marketing-measure-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "measure"
+  },
+  {
+    "id": "marketing-document-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "document"
+  },
+  {
+    "id": "marketing-audit-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "audit"
+  },
+  {
+    "id": "marketing-compare-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "compare"
+  },
+  {
+    "id": "marketing-improve-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "improve"
+  },
+  {
+    "id": "marketing-validate-landing-page",
+    "category": "marketing",
+    "subject": "landing page",
+    "action": "validate"
+  },
+  {
+    "id": "marketing-research-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "research"
+  },
+  {
+    "id": "marketing-draft-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "draft"
+  },
+  {
+    "id": "marketing-review-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "review"
+  },
+  {
+    "id": "marketing-test-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "test"
+  },
+  {
+    "id": "marketing-measure-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "measure"
+  },
+  {
+    "id": "marketing-document-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "document"
+  },
+  {
+    "id": "marketing-audit-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "audit"
+  },
+  {
+    "id": "marketing-compare-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "compare"
+  },
+  {
+    "id": "marketing-improve-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "improve"
+  },
+  {
+    "id": "marketing-validate-seo",
+    "category": "marketing",
+    "subject": "SEO",
+    "action": "validate"
+  },
+  {
+    "id": "marketing-research-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "research"
+  },
+  {
+    "id": "marketing-draft-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "draft"
+  },
+  {
+    "id": "marketing-review-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "review"
+  },
+  {
+    "id": "marketing-test-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "test"
+  },
+  {
+    "id": "marketing-measure-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "measure"
+  },
+  {
+    "id": "marketing-document-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "document"
+  },
+  {
+    "id": "marketing-audit-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "audit"
+  },
+  {
+    "id": "marketing-compare-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "compare"
+  },
+  {
+    "id": "marketing-improve-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "improve"
+  },
+  {
+    "id": "marketing-validate-content",
+    "category": "marketing",
+    "subject": "content",
+    "action": "validate"
+  },
+  {
+    "id": "marketing-research-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "research"
+  },
+  {
+    "id": "marketing-draft-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "draft"
+  },
+  {
+    "id": "marketing-review-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "review"
+  },
+  {
+    "id": "marketing-test-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "test"
+  },
+  {
+    "id": "marketing-measure-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "measure"
+  },
+  {
+    "id": "marketing-document-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "document"
+  },
+  {
+    "id": "marketing-audit-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "audit"
+  },
+  {
+    "id": "marketing-compare-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "compare"
+  },
+  {
+    "id": "marketing-improve-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "improve"
+  },
+  {
+    "id": "marketing-validate-positioning",
+    "category": "marketing",
+    "subject": "positioning",
+    "action": "validate"
+  },
+  {
+    "id": "marketing-research-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "research"
+  },
+  {
+    "id": "marketing-draft-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "draft"
+  },
+  {
+    "id": "marketing-review-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "review"
+  },
+  {
+    "id": "marketing-test-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "test"
+  },
+  {
+    "id": "marketing-measure-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "measure"
+  },
+  {
+    "id": "marketing-document-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "document"
+  },
+  {
+    "id": "marketing-audit-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "audit"
+  },
+  {
+    "id": "marketing-compare-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "compare"
+  },
+  {
+    "id": "marketing-improve-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "improve"
+  },
+  {
+    "id": "marketing-validate-distribution",
+    "category": "marketing",
+    "subject": "distribution",
+    "action": "validate"
+  },
+  {
+    "id": "marketing-research-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "research"
+  },
+  {
+    "id": "marketing-draft-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "draft"
+  },
+  {
+    "id": "marketing-review-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "review"
+  },
+  {
+    "id": "marketing-test-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "test"
+  },
+  {
+    "id": "marketing-measure-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "measure"
+  },
+  {
+    "id": "marketing-document-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "document"
+  },
+  {
+    "id": "marketing-audit-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "audit"
+  },
+  {
+    "id": "marketing-compare-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "compare"
+  },
+  {
+    "id": "marketing-improve-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "improve"
+  },
+  {
+    "id": "marketing-validate-conversion",
+    "category": "marketing",
+    "subject": "conversion",
+    "action": "validate"
+  },
+  {
+    "id": "sales-research-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "research"
+  },
+  {
+    "id": "sales-draft-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "draft"
+  },
+  {
+    "id": "sales-review-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "review"
+  },
+  {
+    "id": "sales-measure-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "measure"
+  },
+  {
+    "id": "sales-document-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "document"
+  },
+  {
+    "id": "sales-audit-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "audit"
+  },
+  {
+    "id": "sales-compare-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "compare"
+  },
+  {
+    "id": "sales-improve-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "improve"
+  },
+  {
+    "id": "sales-validate-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "validate"
+  },
+  {
+    "id": "sales-prepare-lead-qualification",
+    "category": "sales",
+    "subject": "lead qualification",
+    "action": "prepare"
+  },
+  {
+    "id": "sales-research-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "research"
+  },
+  {
+    "id": "sales-draft-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "draft"
+  },
+  {
+    "id": "sales-review-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "review"
+  },
+  {
+    "id": "sales-measure-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "measure"
+  },
+  {
+    "id": "sales-document-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "document"
+  },
+  {
+    "id": "sales-audit-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "audit"
+  },
+  {
+    "id": "sales-compare-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "compare"
+  },
+  {
+    "id": "sales-improve-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "improve"
+  },
+  {
+    "id": "sales-validate-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "validate"
+  },
+  {
+    "id": "sales-prepare-discovery",
+    "category": "sales",
+    "subject": "discovery",
+    "action": "prepare"
+  },
+  {
+    "id": "sales-research-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "research"
+  },
+  {
+    "id": "sales-draft-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "draft"
+  },
+  {
+    "id": "sales-review-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "review"
+  },
+  {
+    "id": "sales-measure-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "measure"
+  },
+  {
+    "id": "sales-document-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "document"
+  },
+  {
+    "id": "sales-audit-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "audit"
+  },
+  {
+    "id": "sales-compare-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "compare"
+  },
+  {
+    "id": "sales-improve-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "improve"
+  },
+  {
+    "id": "sales-validate-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "validate"
+  },
+  {
+    "id": "sales-prepare-proposal",
+    "category": "sales",
+    "subject": "proposal",
+    "action": "prepare"
+  },
+  {
+    "id": "sales-research-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "research"
+  },
+  {
+    "id": "sales-draft-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "draft"
+  },
+  {
+    "id": "sales-review-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "review"
+  },
+  {
+    "id": "sales-measure-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "measure"
+  },
+  {
+    "id": "sales-document-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "document"
+  },
+  {
+    "id": "sales-audit-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "audit"
+  },
+  {
+    "id": "sales-compare-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "compare"
+  },
+  {
+    "id": "sales-improve-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "improve"
+  },
+  {
+    "id": "sales-validate-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "validate"
+  },
+  {
+    "id": "sales-prepare-pipeline",
+    "category": "sales",
+    "subject": "pipeline",
+    "action": "prepare"
+  },
+  {
+    "id": "sales-research-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "research"
+  },
+  {
+    "id": "sales-draft-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "draft"
+  },
+  {
+    "id": "sales-review-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "review"
+  },
+  {
+    "id": "sales-measure-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "measure"
+  },
+  {
+    "id": "sales-document-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "document"
+  },
+  {
+    "id": "sales-audit-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "audit"
+  },
+  {
+    "id": "sales-compare-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "compare"
+  },
+  {
+    "id": "sales-improve-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "improve"
+  },
+  {
+    "id": "sales-validate-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "validate"
+  },
+  {
+    "id": "sales-prepare-customer-onboarding",
+    "category": "sales",
+    "subject": "customer onboarding",
+    "action": "prepare"
+  },
+  {
+    "id": "strategy-research-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "research"
+  },
+  {
+    "id": "strategy-draft-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "draft"
+  },
+  {
+    "id": "strategy-review-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "review"
+  },
+  {
+    "id": "strategy-measure-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "measure"
+  },
+  {
+    "id": "strategy-document-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "document"
+  },
+  {
+    "id": "strategy-audit-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "audit"
+  },
+  {
+    "id": "strategy-compare-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "compare"
+  },
+  {
+    "id": "strategy-improve-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "improve"
+  },
+  {
+    "id": "strategy-validate-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "validate"
+  },
+  {
+    "id": "strategy-prepare-market",
+    "category": "strategy",
+    "subject": "market",
+    "action": "prepare"
+  },
+  {
+    "id": "strategy-research-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "research"
+  },
+  {
+    "id": "strategy-draft-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "draft"
+  },
+  {
+    "id": "strategy-review-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "review"
+  },
+  {
+    "id": "strategy-measure-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "measure"
+  },
+  {
+    "id": "strategy-document-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "document"
+  },
+  {
+    "id": "strategy-audit-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "audit"
+  },
+  {
+    "id": "strategy-compare-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "compare"
+  },
+  {
+    "id": "strategy-improve-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "improve"
+  },
+  {
+    "id": "strategy-validate-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "validate"
+  },
+  {
+    "id": "strategy-prepare-roadmap",
+    "category": "strategy",
+    "subject": "roadmap",
+    "action": "prepare"
+  },
+  {
+    "id": "strategy-research-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "research"
+  },
+  {
+    "id": "strategy-draft-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "draft"
+  },
+  {
+    "id": "strategy-review-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "review"
+  },
+  {
+    "id": "strategy-measure-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "measure"
+  },
+  {
+    "id": "strategy-document-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "document"
+  },
+  {
+    "id": "strategy-audit-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "audit"
+  },
+  {
+    "id": "strategy-compare-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "compare"
+  },
+  {
+    "id": "strategy-improve-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "improve"
+  },
+  {
+    "id": "strategy-validate-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "validate"
+  },
+  {
+    "id": "strategy-prepare-risk",
+    "category": "strategy",
+    "subject": "risk",
+    "action": "prepare"
+  },
+  {
+    "id": "strategy-research-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "research"
+  },
+  {
+    "id": "strategy-draft-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "draft"
+  },
+  {
+    "id": "strategy-review-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "review"
+  },
+  {
+    "id": "strategy-measure-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "measure"
+  },
+  {
+    "id": "strategy-document-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "document"
+  },
+  {
+    "id": "strategy-audit-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "audit"
+  },
+  {
+    "id": "strategy-compare-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "compare"
+  },
+  {
+    "id": "strategy-improve-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "improve"
+  },
+  {
+    "id": "strategy-validate-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "validate"
+  },
+  {
+    "id": "strategy-prepare-partnership",
+    "category": "strategy",
+    "subject": "partnership",
+    "action": "prepare"
+  },
+  {
+    "id": "finance-research-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "research"
+  },
+  {
+    "id": "finance-draft-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "draft"
+  },
+  {
+    "id": "finance-review-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "review"
+  },
+  {
+    "id": "finance-measure-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "measure"
+  },
+  {
+    "id": "finance-document-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "document"
+  },
+  {
+    "id": "finance-audit-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "audit"
+  },
+  {
+    "id": "finance-compare-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "compare"
+  },
+  {
+    "id": "finance-improve-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "improve"
+  },
+  {
+    "id": "finance-validate-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "validate"
+  },
+  {
+    "id": "finance-prepare-budget",
+    "category": "finance",
+    "subject": "budget",
+    "action": "prepare"
+  },
+  {
+    "id": "finance-research-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "research"
+  },
+  {
+    "id": "finance-draft-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "draft"
+  },
+  {
+    "id": "finance-review-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "review"
+  },
+  {
+    "id": "finance-measure-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "measure"
+  },
+  {
+    "id": "finance-document-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "document"
+  },
+  {
+    "id": "finance-audit-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "audit"
+  },
+  {
+    "id": "finance-compare-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "compare"
+  },
+  {
+    "id": "finance-improve-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "improve"
+  },
+  {
+    "id": "finance-validate-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "validate"
+  },
+  {
+    "id": "finance-prepare-cash-flow",
+    "category": "finance",
+    "subject": "cash flow",
+    "action": "prepare"
+  },
+  {
+    "id": "finance-research-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "research"
+  },
+  {
+    "id": "finance-draft-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "draft"
+  },
+  {
+    "id": "finance-review-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "review"
+  },
+  {
+    "id": "finance-measure-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "measure"
+  },
+  {
+    "id": "finance-document-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "document"
+  },
+  {
+    "id": "finance-audit-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "audit"
+  },
+  {
+    "id": "finance-compare-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "compare"
+  },
+  {
+    "id": "finance-improve-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "improve"
+  },
+  {
+    "id": "finance-validate-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "validate"
+  },
+  {
+    "id": "finance-prepare-unit-economics",
+    "category": "finance",
+    "subject": "unit economics",
+    "action": "prepare"
+  },
+  {
+    "id": "finance-research-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "research"
+  },
+  {
+    "id": "finance-draft-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "draft"
+  },
+  {
+    "id": "finance-review-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "review"
+  },
+  {
+    "id": "finance-measure-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "measure"
+  },
+  {
+    "id": "finance-document-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "document"
+  },
+  {
+    "id": "finance-audit-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "audit"
+  },
+  {
+    "id": "finance-compare-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "compare"
+  },
+  {
+    "id": "finance-improve-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "improve"
+  },
+  {
+    "id": "finance-validate-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "validate"
+  },
+  {
+    "id": "finance-prepare-invoice",
+    "category": "finance",
+    "subject": "invoice",
+    "action": "prepare"
+  },
+  {
+    "id": "compliance-research-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "research"
+  },
+  {
+    "id": "compliance-draft-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "draft"
+  },
+  {
+    "id": "compliance-review-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "review"
+  },
+  {
+    "id": "compliance-document-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "document"
+  },
+  {
+    "id": "compliance-audit-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "audit"
+  },
+  {
+    "id": "compliance-compare-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "compare"
+  },
+  {
+    "id": "compliance-validate-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "validate"
+  },
+  {
+    "id": "compliance-inventory-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "inventory"
+  },
+  {
+    "id": "compliance-prepare-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "prepare"
+  },
+  {
+    "id": "compliance-monitor-privacy",
+    "category": "compliance",
+    "subject": "privacy",
+    "action": "monitor"
+  },
+  {
+    "id": "compliance-research-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "research"
+  },
+  {
+    "id": "compliance-draft-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "draft"
+  },
+  {
+    "id": "compliance-review-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "review"
+  },
+  {
+    "id": "compliance-document-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "document"
+  },
+  {
+    "id": "compliance-audit-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "audit"
+  },
+  {
+    "id": "compliance-compare-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "compare"
+  },
+  {
+    "id": "compliance-validate-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "validate"
+  },
+  {
+    "id": "compliance-inventory-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "inventory"
+  },
+  {
+    "id": "compliance-prepare-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "prepare"
+  },
+  {
+    "id": "compliance-monitor-terms",
+    "category": "compliance",
+    "subject": "terms",
+    "action": "monitor"
+  },
+  {
+    "id": "compliance-research-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "research"
+  },
+  {
+    "id": "compliance-draft-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "draft"
+  },
+  {
+    "id": "compliance-review-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "review"
+  },
+  {
+    "id": "compliance-document-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "document"
+  },
+  {
+    "id": "compliance-audit-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "audit"
+  },
+  {
+    "id": "compliance-compare-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "compare"
+  },
+  {
+    "id": "compliance-validate-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "validate"
+  },
+  {
+    "id": "compliance-inventory-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "inventory"
+  },
+  {
+    "id": "compliance-prepare-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "prepare"
+  },
+  {
+    "id": "compliance-monitor-licensing",
+    "category": "compliance",
+    "subject": "licensing",
+    "action": "monitor"
+  },
+  {
+    "id": "analytics-design-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "design"
+  },
+  {
+    "id": "analytics-implement-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "implement"
+  },
+  {
+    "id": "analytics-review-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "review"
+  },
+  {
+    "id": "analytics-test-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "test"
+  },
+  {
+    "id": "analytics-measure-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "measure"
+  },
+  {
+    "id": "analytics-document-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "document"
+  },
+  {
+    "id": "analytics-audit-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "audit"
+  },
+  {
+    "id": "analytics-compare-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "compare"
+  },
+  {
+    "id": "analytics-validate-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "validate"
+  },
+  {
+    "id": "analytics-debug-event-tracking",
+    "category": "analytics",
+    "subject": "event tracking",
+    "action": "debug"
+  },
+  {
+    "id": "analytics-design-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "design"
+  },
+  {
+    "id": "analytics-implement-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "implement"
+  },
+  {
+    "id": "analytics-review-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "review"
+  },
+  {
+    "id": "analytics-test-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "test"
+  },
+  {
+    "id": "analytics-measure-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "measure"
+  },
+  {
+    "id": "analytics-document-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "document"
+  },
+  {
+    "id": "analytics-audit-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "audit"
+  },
+  {
+    "id": "analytics-compare-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "compare"
+  },
+  {
+    "id": "analytics-validate-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "validate"
+  },
+  {
+    "id": "analytics-debug-funnel",
+    "category": "analytics",
+    "subject": "funnel",
+    "action": "debug"
+  },
+  {
+    "id": "analytics-design-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "design"
+  },
+  {
+    "id": "analytics-implement-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "implement"
+  },
+  {
+    "id": "analytics-review-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "review"
+  },
+  {
+    "id": "analytics-test-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "test"
+  },
+  {
+    "id": "analytics-measure-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "measure"
+  },
+  {
+    "id": "analytics-document-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "document"
+  },
+  {
+    "id": "analytics-audit-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "audit"
+  },
+  {
+    "id": "analytics-compare-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "compare"
+  },
+  {
+    "id": "analytics-validate-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "validate"
+  },
+  {
+    "id": "analytics-debug-retention",
+    "category": "analytics",
+    "subject": "retention",
+    "action": "debug"
+  },
+  {
+    "id": "analytics-design-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "design"
+  },
+  {
+    "id": "analytics-implement-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "implement"
+  },
+  {
+    "id": "analytics-review-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "review"
+  },
+  {
+    "id": "analytics-test-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "test"
+  },
+  {
+    "id": "analytics-measure-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "measure"
+  },
+  {
+    "id": "analytics-document-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "document"
+  },
+  {
+    "id": "analytics-audit-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "audit"
+  },
+  {
+    "id": "analytics-compare-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "compare"
+  },
+  {
+    "id": "analytics-validate-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "validate"
+  },
+  {
+    "id": "analytics-debug-dashboard",
+    "category": "analytics",
+    "subject": "dashboard",
+    "action": "debug"
+  },
+  {
+    "id": "product-research-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "research"
+  },
+  {
+    "id": "product-design-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "design"
+  },
+  {
+    "id": "product-draft-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "draft"
+  },
+  {
+    "id": "product-review-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "review"
+  },
+  {
+    "id": "product-test-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "test"
+  },
+  {
+    "id": "product-measure-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "measure"
+  },
+  {
+    "id": "product-document-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "document"
+  },
+  {
+    "id": "product-compare-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "compare"
+  },
+  {
+    "id": "product-improve-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "improve"
+  },
+  {
+    "id": "product-validate-user-journey",
+    "category": "product",
+    "subject": "user journey",
+    "action": "validate"
+  },
+  {
+    "id": "product-research-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "research"
+  },
+  {
+    "id": "product-design-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "design"
+  },
+  {
+    "id": "product-draft-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "draft"
+  },
+  {
+    "id": "product-review-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "review"
+  },
+  {
+    "id": "product-test-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "test"
+  },
+  {
+    "id": "product-measure-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "measure"
+  },
+  {
+    "id": "product-document-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "document"
+  },
+  {
+    "id": "product-compare-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "compare"
+  },
+  {
+    "id": "product-improve-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "improve"
+  },
+  {
+    "id": "product-validate-accessibility",
+    "category": "product",
+    "subject": "accessibility",
+    "action": "validate"
+  },
+  {
+    "id": "product-research-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "research"
+  },
+  {
+    "id": "product-design-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "design"
+  },
+  {
+    "id": "product-draft-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "draft"
+  },
+  {
+    "id": "product-review-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "review"
+  },
+  {
+    "id": "product-test-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "test"
+  },
+  {
+    "id": "product-measure-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "measure"
+  },
+  {
+    "id": "product-document-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "document"
+  },
+  {
+    "id": "product-compare-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "compare"
+  },
+  {
+    "id": "product-improve-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "improve"
+  },
+  {
+    "id": "product-validate-interface",
+    "category": "product",
+    "subject": "interface",
+    "action": "validate"
+  },
+  {
+    "id": "product-research-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "research"
+  },
+  {
+    "id": "product-design-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "design"
+  },
+  {
+    "id": "product-draft-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "draft"
+  },
+  {
+    "id": "product-review-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "review"
+  },
+  {
+    "id": "product-test-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "test"
+  },
+  {
+    "id": "product-measure-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "measure"
+  },
+  {
+    "id": "product-document-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "document"
+  },
+  {
+    "id": "product-compare-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "compare"
+  },
+  {
+    "id": "product-improve-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "improve"
+  },
+  {
+    "id": "product-validate-requirements",
+    "category": "product",
+    "subject": "requirements",
+    "action": "validate"
+  },
+  {
+    "id": "quality-design-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "design"
+  },
+  {
+    "id": "quality-implement-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "implement"
+  },
+  {
+    "id": "quality-review-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "review"
+  },
+  {
+    "id": "quality-test-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "test"
+  },
+  {
+    "id": "quality-debug-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "debug"
+  },
+  {
+    "id": "quality-benchmark-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "benchmark"
+  },
+  {
+    "id": "quality-document-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "document"
+  },
+  {
+    "id": "quality-monitor-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "monitor"
+  },
+  {
+    "id": "quality-validate-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "validate"
+  },
+  {
+    "id": "quality-maintain-unit-tests",
+    "category": "quality",
+    "subject": "unit tests",
+    "action": "maintain"
+  },
+  {
+    "id": "quality-design-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "design"
+  },
+  {
+    "id": "quality-implement-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "implement"
+  },
+  {
+    "id": "quality-review-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "review"
+  },
+  {
+    "id": "quality-test-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "test"
+  },
+  {
+    "id": "quality-debug-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "debug"
+  },
+  {
+    "id": "quality-benchmark-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "benchmark"
+  },
+  {
+    "id": "quality-document-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "document"
+  },
+  {
+    "id": "quality-monitor-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "monitor"
+  },
+  {
+    "id": "quality-validate-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "validate"
+  },
+  {
+    "id": "quality-maintain-integration-tests",
+    "category": "quality",
+    "subject": "integration tests",
+    "action": "maintain"
+  },
+  {
+    "id": "quality-design-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "design"
+  },
+  {
+    "id": "quality-implement-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "implement"
+  },
+  {
+    "id": "quality-review-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "review"
+  },
+  {
+    "id": "quality-test-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "test"
+  },
+  {
+    "id": "quality-debug-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "debug"
+  },
+  {
+    "id": "quality-benchmark-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "benchmark"
+  },
+  {
+    "id": "quality-document-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "document"
+  },
+  {
+    "id": "quality-monitor-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "monitor"
+  },
+  {
+    "id": "quality-validate-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "validate"
+  },
+  {
+    "id": "quality-maintain-release-acceptance",
+    "category": "quality",
+    "subject": "release acceptance",
+    "action": "maintain"
+  },
+  {
+    "id": "research-research-market-signals",
+    "category": "research",
+    "subject": "market signals",
+    "action": "research"
+  },
+  {
+    "id": "research-research-technical-literature",
+    "category": "research",
+    "subject": "technical literature",
+    "action": "research"
+  },
+  {
+    "id": "research-research-competitor-evidence",
+    "category": "research",
+    "subject": "competitor evidence",
+    "action": "research"
+  },
+  {
+    "id": "research-research-customer-needs",
+    "category": "research",
+    "subject": "customer needs",
+    "action": "research"
+  },
+  {
+    "id": "research-research-open-source",
+    "category": "research",
+    "subject": "open source",
+    "action": "research"
+  },
+  {
+    "id": "research-research-agent-standards",
+    "category": "research",
+    "subject": "agent standards",
+    "action": "research"
+  },
+  {
+    "id": "research-research-pricing-evidence",
+    "category": "research",
+    "subject": "pricing evidence",
+    "action": "research"
+  },
+  {
+    "id": "research-research-risk-evidence",
+    "category": "research",
+    "subject": "risk evidence",
+    "action": "research"
+  },
+  {
+    "id": "research-research-benchmark-evidence",
+    "category": "research",
+    "subject": "benchmark evidence",
+    "action": "research"
+  },
+  {
+    "id": "research-research-product-hypotheses",
+    "category": "research",
+    "subject": "product hypotheses",
+    "action": "research"
+  },
+  {
+    "id": "research-research-integration-options",
+    "category": "research",
+    "subject": "integration options",
+    "action": "research"
+  },
+  {
+    "id": "research-research-regulatory-sources",
+    "category": "research",
+    "subject": "regulatory sources",
+    "action": "research"
+  },
+  {
+    "id": "research-research-developer-experience",
+    "category": "research",
+    "subject": "developer experience",
+    "action": "research"
+  },
+  {
+    "id": "research-research-adoption-signals",
+    "category": "research",
+    "subject": "adoption signals",
+    "action": "research"
+  },
+  {
+    "id": "research-research-distribution-channels",
+    "category": "research",
+    "subject": "distribution channels",
+    "action": "research"
+  },
+  {
+    "id": "research-research-failure-modes",
+    "category": "research",
+    "subject": "failure modes",
+    "action": "research"
+  },
+  {
+    "id": "research-research-experiment-results",
+    "category": "research",
+    "subject": "experiment results",
+    "action": "research"
+  }
+]

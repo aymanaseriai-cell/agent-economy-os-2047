@@ -1,0 +1,61 @@
+// Offline handler tests. Node 22+: node --experimental-strip-types --test index.test.mjs
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+
+const endpoint = 'https://example.invalid';
+const fakeKey = 'sb_secret_' + 'local-test-only';
+const fakeLegacy = 'legacy-test-only';
+const fakePublic = 'sb_publishable_' + 'local-test-only';
+const valid = {organization:' Example team ',contact_email:' QA@example.invalid ',buyer_type:'other',agent_volume_band:'exploring',use_case:'Synthetic request for offline handler testing.',consent_for_reply:true};
+
+test('enterprise inquiry handler (no network)', async (t) => {
+  let handler, calls = [], response;
+  const originalFetch = globalThis.fetch;
+  const originalDeno = globalThis.Deno;
+  globalThis.Deno = {env:{get:(name)=>({SUPABASE_URL:endpoint,SUPABASE_SECRET_KEYS:JSON.stringify({default:fakeKey,other:'sb_secret_other-test-only'}),SUPABASE_SERVICE_ROLE_KEY:fakeLegacy,SUPABASE_PUBLISHABLE_KEYS:JSON.stringify({default:fakePublic})})[name]},serve:(fn)=>{handler=fn;}};
+  globalThis.fetch = async (url, options) => {calls.push({url,options});return response();};
+  try {
+    await import('./index.ts');
+    const send = (body, key=fakeKey, method='POST') => handler(new Request(endpoint,{method,headers:{apikey:key},...(method==='POST'?{body:typeof body==='string'?body:JSON.stringify(body)}:{})}));
+    const expect = async (res, status, body) => {assert.equal(res.status,status);assert.deepEqual(await res.json(),body);};
+    await t.test('reject unauthorized request',async()=>{await expect(await send(valid,'wrong'),403,{error:'forbidden'});});
+    await t.test('deny legacy and publishable keys and non-default secrets',async()=>{
+      for(const headers of [{apikey:fakeLegacy},{Authorization:'Bearer '+fakeLegacy},{apikey:fakeLegacy,Authorization:'Bearer '+fakeLegacy},{apikey:fakePublic},{apikey:'sb_secret_other-test-only'},{Authorization:'Bearer '+fakeKey}]){
+        await expect(await handler(new Request(endpoint,{method:'GET',headers})),403,{error:'forbidden'});
+      }
+      assert.equal(calls.length,0);
+    });
+    await t.test('fail closed without a valid default modern key',async()=>{
+      const prev=globalThis.Deno.env.get;
+      try{
+        for(const config of ['{}','not-json',JSON.stringify({default:fakePublic})]){
+          globalThis.Deno.env.get=name=>name==='SUPABASE_SECRET_KEYS'?config:prev(name);
+          await expect(await send(valid),403,{error:'forbidden'});
+        }
+      } finally {globalThis.Deno.env.get=prev;}
+      assert.equal(calls.length,0);
+    });
+    await t.test('reject unsupported method',async()=>{await expect(await send(valid,fakeKey,'GET'),405,{error:'method_not_allowed'});});
+    await t.test('reject malformed JSON',async()=>{await expect(await send('{'),400,{error:'invalid_request'});});
+    await t.test('reject oversized body',async()=>{await expect(await send('x'.repeat(8193)),413,{error:'too_large'});});
+    await t.test('enforce limit in UTF-8 bytes',async()=>{await expect(await send('é'.repeat(4097)),413,{error:'too_large'});});
+    await t.test('cancel oversized streamed request',async()=>{
+      let cancelled=false;
+      const stream=new ReadableStream({start(c){c.enqueue(new Uint8Array(8192));c.enqueue(new Uint8Array(1));},cancel(){cancelled=true;}});
+      const req=new Request(endpoint,{method:'POST',headers:{apikey:fakeKey},body:stream,duplex:'half'});
+      await expect(await handler(req),413,{error:'too_large'});
+      assert.equal(cancelled,true);
+    });
+    await t.test('reject invalid UTF-8 before JSON parsing',async()=>{
+      const req=new Request(endpoint,{method:'POST',headers:{apikey:fakeKey},body:new Uint8Array([34,255,34])});
+      await expect(await handler(req),400,{error:'invalid_request'});
+    });
+    await t.test('allow exact byte limit to reach JSON validation',async()=>{await expect(await send(' '.repeat(8188)+'null'),422,{error:'invalid_input'});});
+    await t.test('require consent and reject honeypot',async()=>{await expect(await send({...valid,consent_for_reply:false}),422,{error:'invalid_input'});await expect(await send({...valid,website:'spam'}),422,{error:'invalid_input'});assert.equal(calls.length,0);});
+    await t.test('accept and normalize valid payload',async()=>{response=()=>new Response(null,{status:201});await expect(await send(valid),202,{status:'accepted_if_new'});assert.equal(calls.length,1);assert.equal(calls[0].url,endpoint+'/rest/v1/enterprise_inquiries');assert.equal(JSON.parse(calls[0].options.body).contact_email,'qa@example.invalid');assert.equal(JSON.parse(calls[0].options.body).organization,'Example team');});
+    await t.test('handle duplicate',async()=>{response=()=>Response.json({code:'23505'},{status:409});await expect(await send(valid),202,{status:'accepted_if_new'});});
+    await t.test('handle rate limit',async()=>{response=()=>Response.json({code:'P0001',message:'inquiry rate exceeded'},{status:400});await expect(await send(valid),429,{error:'rate_limited'});});
+    await t.test('hide upstream errors',async()=>{response=()=>Response.json({message:'private database detail'},{status:500});await expect(await send(valid),503,{error:'storage_unavailable'});});
+    await t.test('handle storage connection failure',async()=>{response=()=>{throw new Error('offline')};await expect(await send(valid),503,{error:'storage_unavailable'});});
+  } finally {globalThis.fetch=originalFetch;if(originalDeno===undefined)delete globalThis.Deno;else globalThis.Deno=originalDeno;}
+});

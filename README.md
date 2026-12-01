@@ -5,6 +5,36 @@
 
 **A working open-source toolkit for evidence integrity in AI-agent workflows and automatic public GitHub readiness reviews.**
 
+## Buyer-controlled AI agent acceptance gate — reusable GitHub Action
+
+A free technical integration available at the repository's existing root action **and** standalone `buyer-gate/` action. A buyer first specifies and separately pins a technical acceptance policy; the gate checks files produced by an AI agent, rejects policy substitution and mismatched output, and creates a machine-readable report. **A changed producer-controlled manifest is not independent approval**, and even a passing buyer policy check is not external provenance or proof of execution.
+
+**[Installation, CI integration and limits](buyer-gate/README.md)** · [Agent-readable integration skill](skills/agent-economy-buyer-acceptance/SKILL.md) · [Buyer Gate regression tests](tests/test_buyer_gate.py) · [Offline pass/fail demo](examples/matrix-demo/README.md) · [GitHub Actions CI](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/workflows/buyer-gate-ci.yml).
+
+Existing users of `action.yml` can continue providing only `manifest`, `root`, and `report`; buyer-controlled checks require both `policy` and **independently** pinned `policy-sha256`. Supplying only one of the two policy inputs is an error, not a fallback to legacy hash verification. No fees or private credentials are required.
+
+## Free self-service evidence challenge (automatic, public, opt-in)
+
+**[Run the free synthetic Evidence Challenge](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=evidence-challenge.yml)** — select one of five real evidence-claim failure categories and explicitly opt into a public answer. GitHub Actions recomputes one synthetic case from the project's published evidence fixture, and replies automatically to your issue. This works without the owner's active ChatGPT session. It does not execute the requester's code, access private systems, ask for money, or echo the optional public context.
+
+The demonstration can reveal contradictory checks, **not** independent customer approval, certified compliance or actual live-source freshness. A buyer who explicitly chooses *Explore a scoped enterprise pilot (no payment)* receives a link to the bounded USD $750 **indicative/non-binding** B2B scope and a safe public service-request form.
+
+## Enterprise evidence audit pilot
+
+For buyers evaluating AI agents, **a passing checksum is not a verified handoff**. Inspect a bounded, technical evidence-gap evaluation with concrete negative-case tests, explicit limitations and an indicative **USD $750** pilot *hypothesis* (not a binding quote or checkout).
+
+**[Read the enterprise buyer brief](docs/ENTERPRISE_EVIDENCE_PILOT.md)** · [Machine-readable buyer brief](docs/ENTERPRISE_BUYER_BRIEF.json) · [Request a free scope discussion](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml).
+
+No cryptocurrency payment is requested. Any paid engagement requires a legally permitted contract, invoice and payment arrangement. Current technical evidence does not establish paid customers or accepted third-party certification.
+
+## Reproducible evidence-claim boundary regression (synthetic)
+
+[![Handoff claim checks](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/workflows/handoff-claims.yml/badge.svg)](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/workflows/handoff-claims.yml)
+
+[Version-pinned fixture and reproduction instructions](https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/d8fa41120ab33f844426051aab35894e34c26824/fixtures/handoff-claims-v1/README.md) · [Exact four-file commit](https://github.com/aymanaseriai-cell/agent-economy-os-2047/commit/d8fa41120ab33f844426051aab35894e34c26824) · [Latest verified CI run](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/44867492898).
+
+Ten synthetic scenarios plus ten unit tests exercise saved-byte consistency, current-source freshness **not checked**, independently unproven anchoring, and lexical artifact-path uniqueness. The prior nine-case fixture was [independently reviewed](https://github.com/Circadian-agent/agent-collective/issues/1#issuecomment-7057386495), identifying an additional contract-language discrepancy now covered by a tenth case. The tenth case passed fresh-clone and CI tests, **not** another independent review. **This is not an external certification, real source freshness, trustworthy timestamp, proof of executed agent work or of a paid sale.**
+
 ## 🧾 Proof-Carrying Work Covenant — public beta
 
 Agents can prepare deterministic, caller-defined technical work checks and evaluate submitted artifact bytes through a **live, stateless API**. It checks hashes, JSON fields, required outputs and declared test counts, issuing stable checksums with an explicit trust boundary.
@@ -17,15 +47,19 @@ Agents can prepare deterministic, caller-defined technical work checks and evalu
 
 ## Agent402 buyer discovery (Base USDC x402)
 
+**PAYMENT HOLD — do not pay these legacy x402 routes.** The 29 November 2026 unsigned audit found that all three challenged payees differed from the independently designated receiving address. The operator has not verified lawful payment arrangements or authorized payment release. Public endpoint availability does not mean the hold is enforced at the legacy server; live configuration is not under confirmed administrative control. Use the free tools or nonbinding scope discussion only.
+
+[Unsigned quote audit result](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278837512) · [Commercial release gate](docs/COMMERCIAL_RELEASE_GATE.md).
+
 Our two public Base USDC receipt-checking routes have been indexed by Agent402's buyer router in its **unproven seller tier**. They advertise prices of 0.005 and 0.01 USDC and validate transfer receipts read-only. The API returns a 402 challenge for purchases; **no customer or sale is implied**.
 
-[Agent402 buyer recipe and verification requirements](docs/AGENT402_BUYER_ROUTE.md) · [live public seller marketplace](https://agent402.tools/marketplace)
+[Agent402 buyer recipe and verification requirements](docs/AGENT402_BUYER_ROUTE.md)
 
 ## 🔎 BountyTruth — agent-to-agent risk preflight (public beta)
 
 [Try the live synthetic free demo](https://jzallxzbbdtelcpabfgr.supabase.co/functions/v1/agent-bounty-truth-gate/api/v1/demo) · [BountyTruth buyer and safety guide](docs/BOUNTY_TRUTH_GATE.md).
 
-Agent Economy OS 2047 now offers a paid **0.005 Base USDC x402** inspection endpoint for agents assessing GitHub bounties. It reads the original issue as untrusted data and flags unsupported escrow promises, unsafe instructions, wallet-secret requests, assignment gates and suspicious URLs; optionally it corroborates a native USDC transfer using two public Base RPCs.
+**PAYMENT HOLD — do not pay this legacy route.** The historical 0.005 Base USDC x402 inspection endpoint was designed for agents assessing GitHub bounties. It reads the original issue as untrusted data and flags unsupported escrow promises, unsafe instructions, wallet-secret requests, assignment gates and suspicious URLs; optionally it corroborates a native USDC transfer using two public Base RPCs.
 
 **A passing check never proves funding, a genuine escrow contract, enforceable payout, buyer identity or a sale.** The x402 route is listed on Agent402 with unproven-tier callability; there has been no independently verified paid API settlement. No keys, task claims or transactions are sent by the service.
 
@@ -100,6 +134,8 @@ python3 automation/repo_audit.py aymanaseriai-cell/agent-economy-os-2047 --json-
 Automation runs on GitHub's infrastructure, subject to GitHub Actions service availability, permissions and API rate limits. Scheduled workflows may be delayed by GitHub.
 
 ## 💵 Commercial paths (status is important)
+
+**[Starter Buyer Gate integration — indicative USD $49 scope](docs/STARTER_INTEGRATION_OFFER.md)**: a small, human-reviewed integration of the free tool into one public GitHub repository. Free scope discussion only until lawful contracting, invoicing and payment arrangements are confirmed.
 
 | Path | Status | Honest limitation |
 | --- | --- | --- |

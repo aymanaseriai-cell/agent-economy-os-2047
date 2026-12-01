@@ -1,0 +1,102 @@
+name: Buyer-pinned evidence gate tests
+on:
+  push:
+    paths:
+      - 'buyer-gate/**'
+      - 'action.yml'
+      - 'tests/test_buyer_gate*.py'
+      - 'examples/buyer-gate/**'
+      - 'examples/matrix-demo/**'
+      - '.github/workflows/buyer-gate-ci.yml'
+  pull_request:
+    paths:
+      - 'buyer-gate/**'
+      - 'action.yml'
+      - 'tests/test_buyer_gate*.py'
+      - 'examples/buyer-gate/**'
+      - 'examples/matrix-demo/**'
+      - '.github/workflows/buyer-gate-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  buyer-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Adversarial local gate tests
+        run: python3 -m unittest discover -s tests -p 'test_buyer_gate.py' -v
+      - name: Verify offline demo pass and fail
+        shell: bash
+        run: |
+          python3 buyer-gate/check.py examples/matrix-demo/policy.json --root examples/matrix-demo/pass --policy-sha256 ae7d7d0a4f151cd4e6751b035e945ea0559917aa5afa08413dad1fc3bc992b38
+          rc=0
+          python3 buyer-gate/check.py examples/matrix-demo/policy.json --root examples/matrix-demo/fail --policy-sha256 ae7d7d0a4f151cd4e6751b035e945ea0559917aa5afa08413dad1fc3bc992b38 || rc=$?
+          test "$rc" -eq 1
+      - name: Smoke-only policy hash calculation
+        id: sample-pin
+        shell: bash
+        run: echo "sha=$(sha256sum examples/buyer-gate/policy.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Smoke-test packaged subdirectory action
+        uses: ./buyer-gate
+        with:
+          policy: examples/buyer-gate/policy.json
+          policy-sha256: ${{ steps.sample-pin.outputs.sha }}
+          root: examples/buyer-gate
+          report: buyer-gate-example-report.json
+      - name: Smoke-test root action backward compatibility
+        uses: ./
+        with:
+          manifest: evidence-manifest.json
+          root: .
+          report: buyer-gate-legacy-report.json
+      - name: Smoke-test root action new policy mode
+        uses: ./
+        with:
+          policy: examples/buyer-gate/policy.json
+          policy-sha256: ${{ steps.sample-pin.outputs.sha }}
+          root: examples/buyer-gate
+          report: buyer-gate-root-report.json
+      - name: Reject pin without policy (must not fall back to legacy)
+        id: missing_policy
+        continue-on-error: true
+        uses: ./
+        with:
+          manifest: evidence-manifest.json
+          policy-sha256: ${{ steps.sample-pin.outputs.sha }}
+          root: .
+          report: incomplete-missing-policy-report.json
+      - name: Reject policy without pin
+        id: missing_pin
+        continue-on-error: true
+        uses: ./
+        with:
+          policy: examples/buyer-gate/policy.json
+          root: examples/buyer-gate
+          report: incomplete-missing-pin-report.json
+      - name: Assert both incomplete configurations failed without a report
+        shell: bash
+        env:
+          MISSING_POLICY: ${{ steps.missing_policy.outcome }}
+          MISSING_PIN: ${{ steps.missing_pin.outcome }}
+        run: |
+          test "$MISSING_POLICY" = failure
+          test "$MISSING_PIN" = failure
+          test ! -e incomplete-missing-policy-report.json
+          test ! -e incomplete-missing-pin-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buyer-gate-smoke-report
+          path: |
+            buyer-gate-example-report.json
+            buyer-gate-legacy-report.json
+            buyer-gate-root-report.json
+          if-no-files-found: ignore
+          retention-days: 7

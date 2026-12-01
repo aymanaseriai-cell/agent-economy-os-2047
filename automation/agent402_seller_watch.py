@@ -44,8 +44,10 @@ def http(url, body=None):
             raise ValueError("oversized_response")
         return res.status, {k.lower(): v for k, v in res.headers.items()}, data
 
-def check_quote(status, headers, expected_amount):
+def check_quote(status, headers, expected_amount, expected_payee=PAYEE):
     """Check the actual 402 challenge, never perform its requested payment."""
+    if not isinstance(expected_payee, str) or not re.fullmatch(r"0x[0-9a-fA-F]{40}", expected_payee) or int(expected_payee, 16) == 0:
+        return {"ok": False, "reason": "invalid_expected_payee", "http": status}
     if status != 402 or "payment-required" not in headers:
         return {"ok": False, "reason": "missing_payment_challenge", "http": status}
     encoded = headers["payment-required"]
@@ -54,6 +56,8 @@ def check_quote(status, headers, expected_amount):
     try:
         challenge = json.loads(base64.urlsafe_b64decode(encoded + "=" * (-len(encoded) % 4)))
     except (ValueError, TypeError):
+        return {"ok": False, "reason": "invalid_challenge", "http": status}
+    if not isinstance(challenge, dict):
         return {"ok": False, "reason": "invalid_challenge", "http": status}
     accepts = challenge.get("accepts", [])
     if challenge.get("x402Version") != 2 or not isinstance(accepts, list) or len(accepts) != 1:
@@ -64,7 +68,7 @@ def check_quote(status, headers, expected_amount):
     assertions = {
         "network": data.get("network") == CHAIN,
         "asset": str(data.get("asset", "")).lower() == USDC.lower(),
-        "payee": str(data.get("payTo", "")).lower() == PAYEE.lower(),
+        "payee": str(data.get("payTo", "")).lower() == expected_payee.lower(),
         "amount": str(data.get("amount")) == str(expected_amount),
         "scheme": data.get("scheme") == "exact",
     }
@@ -124,11 +128,13 @@ def find_rank(route_result, origin, route="/api/v1/receipt"):
                  if isinstance(x, dict) and x.get("seller") == origin
                  and x.get("route") == route), None)
 
-def inspect():
+def inspect(expected_payee=None):
     report = {"schema": "agent-economy.agent402-seller-watch.v1",
               "observed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
               "mode": "read_only", "buyer_purchases_performed": 0,
               "sales_verified": False,
+              "independent_receiving_wallet_supplied": expected_payee is not None,
+              "payment_release_authorized": False,
               "sales_verification_scope": "NOT_CHECKED",
               "notes": "Tool callable via unproven lane may coexist with origin-level settlement_required. A ready tool is not a sale.",
               "routes": []}
@@ -143,7 +149,7 @@ def inspect():
             row["index"] = check_index(json.loads(body), origin, amount, route)
             quote_url = origin + (route + "?tx=0x" + "0" * 64 if route == "/api/v1/receipt" else route)
             status, headers, _ = http(quote_url)
-            row["quote"] = check_quote(status, headers, amount)
+            row["quote"] = check_quote(status, headers, amount, PAYEE if expected_payee is None else expected_payee)
         except (OSError, ValueError, urllib.error.URLError, UnicodeError) as exc:
             row["probe_error_type"] = type(exc).__name__
         row["ready_for_unproven_route"] = (
@@ -181,13 +187,20 @@ def inspect():
     except (OSError, ValueError, urllib.error.URLError, UnicodeError) as exc:
         report["bounty_router_error_type"] = type(exc).__name__
     report["all_ready"] = all(row["ready_for_unproven_route"] for row in report["routes"])
+    report["independent_receiving_wallet_quotes_match"] = (
+        all(row.get("quote", {}).get("checks", {}).get("payee") is True for row in report["routes"])
+        if expected_payee is not None else None
+    )
     return report
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="agent402-seller-status.json")
+    parser.add_argument("--expected-payee", help="Independently approved receiving address; no private key or signing")
     args = parser.parse_args()
-    report = inspect()
+    if args.expected_payee is not None and (not re.fullmatch(r"0x[0-9a-fA-F]{40}", args.expected_payee) or int(args.expected_payee, 16) == 0):
+        parser.error("expected payee must be a nonzero 20-byte hexadecimal address")
+    report = inspect(args.expected_payee)
     Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"ready": report["all_ready"], "ranks": report.get("free_router_discovery", {}).get("ranks_among_returned"),
                       "report": args.output}))

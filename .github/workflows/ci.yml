@@ -33,3 +33,17 @@ jobs:
             reports/titan_quantum_ci_gate.json
           if-no-files-found: ignore
           retention-days: 14
+  enterprise-api-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test enterprise inquiry handler without network or secrets
+        run: node --experimental-strip-types --test supabase/functions/enterprise-inquiry-preview/index.test.mjs
+      - name: Verify browser synthetic demo against shipped fixtures
+        run: node --test tests/browser_evidence_demo.test.mjs
