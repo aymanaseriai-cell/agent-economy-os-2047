@@ -24,7 +24,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: node --test tests/work_covenant/test_core.mjs tests/work_covenant/test_http.mjs tests/work_covenant/test_challenge_guard.mjs tests/work_covenant/test_replay_ledger.mjs tests/work_covenant/test_postgres_replay_store.mjs
+      - run: node --test tests/work_covenant/test_core.mjs tests/work_covenant/test_http.mjs tests/work_covenant/test_challenge_guard.mjs tests/work_covenant/test_replay_ledger.mjs tests/work_covenant/test_postgres_replay_store.mjs tests/work_covenant/test_rebuild_preview.mjs
   postgres-review:
     runs-on: ubuntu-latest
     timeout-minutes: 5
