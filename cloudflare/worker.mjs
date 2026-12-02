@@ -8,7 +8,7 @@ const FUNCTION_NAME="agent-work-covenant-2047";
 const MAX_BODY=16_384;
 const HEADERS={
   "access-control-allow-origin":"*",
-  "access-control-allow-methods":"GET,POST,OPTIONS",
+  "access-control-allow-methods":"GET,HEAD,POST,OPTIONS",
   "access-control-allow-headers":"content-type",
   "cache-control":"no-store",
   "x-content-type-options":"nosniff",
@@ -231,6 +231,9 @@ async function boundedBody(request) {
 function cloneResult(r, label, head=false) {
   const h=new Headers(r.headers);
   for(const x of ["content-length","transfer-encoding","connection","content-encoding"]) h.delete(x);
+  // Public stateless routes must not create browser sessions or grant credentialed CORS.
+  for(const name of ["set-cookie","set-cookie2","access-control-allow-credentials"]) h.delete(name);
+  h.set("access-control-allow-origin","*");
   h.set("cache-control","no-store");
   h.set("x-agent-economy-upstream",label);
   return new Response(head?null:r.body,{status:r.status,statusText:r.statusText,headers:h});

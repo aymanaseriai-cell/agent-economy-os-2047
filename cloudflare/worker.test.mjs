@@ -110,3 +110,17 @@ test("HEAD discovery is bodyless, POST discovery cannot be used for writes",asyn
   const p=await workerFetch(post("/openapi.json",{}),{},async()=>{throw Error("unexpected");});
   assert.equal(p.status,405);
 });
+
+
+test("public stateless gateway never forwards upstream session cookies or credentialed CORS", async()=>{
+  const r=await workerFetch(new Request(base+"/health"),{},async()=>new Response("ok",{headers:{"set-cookie":"synthetic=1; Path=/","set-cookie2":"synthetic=2","access-control-allow-credentials":"true","access-control-allow-origin":"https://other.invalid"}}));
+  assert.equal(r.status,200);
+  for(const h of ["set-cookie","set-cookie2","access-control-allow-credentials"]) assert.equal(r.headers.has(h),false);
+  assert.equal(r.headers.get("access-control-allow-origin"),"*");
+  assert.equal(r.headers.get("cache-control"),"no-store");
+});
+test("public preflight explicitly advertises HEAD",async()=>{
+  const r=await workerFetch(new Request(base+"/health",{method:"OPTIONS"}),{},async()=>{throw Error("unexpected upstream")});
+  assert.equal(r.status,204);
+  assert.ok(r.headers.get("access-control-allow-methods").split(",").map(x=>x.trim()).includes("HEAD"));
+});
