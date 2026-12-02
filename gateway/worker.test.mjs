@@ -90,3 +90,13 @@ test("no backup and unreachable primary returns 503", async () => {
   );
   assert.equal(response.status, 503);
 });
+
+
+test("absolute-looking paths cannot select an unconfigured upstream", async () => {
+  for (const method of ["GET", "HEAD"]) {
+    let calls = 0;
+    const response = await routeRequest(new Request("https://router.example/https://invalid.example/functions/v1/agent-work-covenant-2047/health", {method}), env, async () => { calls++; return new Response("unexpected"); });
+    assert.equal(calls, 0);
+    assert.equal(response.status, 503);
+  }
+});

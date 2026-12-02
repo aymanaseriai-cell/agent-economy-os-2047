@@ -15,7 +15,8 @@ function makeTarget(base, requestUrl) {
   const incoming = new URL(requestUrl);
   const path = incoming.pathname.replace(/^\/+/, "");
   const target = new URL(path, base);
-  if (!target.pathname.startsWith(base.pathname)) {
+  if (target.origin !== base.origin || target.username || target.password ||
+      !target.pathname.startsWith(base.pathname)) {
     throw new Error("Path escapes configured upstream");
   }
   target.search = incoming.search;
