@@ -1,0 +1,2 @@
+# The sample evidence manifest hashes the exact committed bytes.
+examples/output.txt -text
