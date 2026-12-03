@@ -61,6 +61,15 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         self.assertIn("GitHub sign-in required", pilot)
         self.assertNotIn("supabase.co/functions/v1/", pilot)
 
+    def test_cutover_fit_route_does_not_collect_or_send_data(self):
+        self.assertIn("evidence-demo.html", self.parser.links)
+        self.assertTrue((PAGE.parent / "evidence-demo.html").is_file())
+        self.assertIn("This page does not send or store answers.", self.html)
+        self.assertIn("trusted private conversation", self.html)
+        self.assertIn("stop here rather than posting private details publicly", self.html)
+        self.assertIn("Who owns the go/no-go decision (role only)", self.html)
+        self.assertFalse(any(link.startswith("mailto:") for link in self.parser.links))
+
     def test_home_links_bounded_starter_offer_and_rehearsal(self):
         home = (PAGE.parent / "index.html").read_text(encoding="utf-8")
         for filename in ("STARTER_INTEGRATION_OFFER.md", "STARTER_DELIVERY_REHEARSAL.md"):
