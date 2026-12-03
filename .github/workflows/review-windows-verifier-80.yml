@@ -1,0 +1,26 @@
+name: Isolated verifier compatibility (Windows)
+on:
+  push:
+    branches:
+      - review/windows-verifier-80
+    paths:
+      - '.github/workflows/review-windows-verifier-80.yml'
+permissions:
+  contents: read
+jobs:
+  verifier-windows:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm native Windows and print runtime
+        run: python -c "import os, platform; assert os.name == 'nt'; print(platform.platform())"
+      - name: Verify the bundled sample via the CLI
+        run: python verifier.py evidence-manifest.json --root .
+      - name: Run verifier regression tests and report skips
+        run: python -m unittest discover -s tests -p "test_verifier*.py" -v
