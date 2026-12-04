@@ -28,17 +28,23 @@ function inspectTransfer(receipt,escrowWallet,minimumMicro,head){
     !/^0x[0-9a-f]+$/i.test(head||""))return null;
  const confirmations=BigInt(head)-BigInt(receipt.blockNumber)+1n;
  if(confirmations<12n)return null;
- let total=0n;const matches=[];
+ let total=0n;const matches=[];const seenIndexes=new Set();
  for(const log of receipt.logs){
   if(!log||String(log.address).toLowerCase()!==TOKEN||
     String(log.topics?.[0]).toLowerCase()!==TOPIC||
     !Array.isArray(log.topics)||log.topics.length!==3||
     String(log.topics[2]).toLowerCase()!=="0x"+escrowWallet.toLowerCase().slice(2).padStart(64,"0"))continue;
-  if(!/^0x[0-9a-f]{64}$/i.test(log.data||""))continue;
+  if(log.removed===true||!/^0x[0-9a-f]{24}[0-9a-f]{40}$/i.test(log.topics[1]||"")||
+     !/^0x0{24}[0-9a-f]{40}$/i.test(log.topics[1]||"")||
+     !/^0x(?:0|[1-9a-f][0-9a-f]*)$/i.test(log.logIndex||"")||
+     !/^0x[0-9a-f]{64}$/i.test(log.data||""))return null;
+  const index=BigInt(log.logIndex).toString(16);
+  if(seenIndexes.has(index))return null;
+  seenIndexes.add(index);
   const amount=BigInt(log.data);
   if(amount===0n)continue;
   total+=amount;
-  matches.push({log_index:String(log.logIndex||"0x0").toLowerCase(),amount_micro:amount.toString()});
+  matches.push({log_index:"0x"+index,amount_micro:amount.toString()});
  }
  if(total<BigInt(minimumMicro))return null;
  const fingerprint=JSON.stringify({
@@ -54,7 +60,7 @@ function inspectTransfer(receipt,escrowWallet,minimumMicro,head){
 }
 export async function checkUsdcTransfer(params, options={}){
  const providers=options.providers||BASE_PROVIDERS,fetcher=options.fetcher||fetch,timeoutMs=options.timeoutMs||7000;
- if(!Array.isArray(providers)||providers.length<2||providers.length>4)throw new ChainError("invalid_provider_configuration");
+ if(!Array.isArray(providers)||providers.length<2||providers.length>4||providers.some(p=>typeof p!=="string"||!p.trim()||p!==p.trim())||new Set(providers.map(p=>p.toLowerCase().replace(/\/+$/,""))).size!==providers.length)throw new ChainError("invalid_provider_configuration");
  const responses=await Promise.all(providers.map(async provider=>{
   try{
    const [chain,receipt,head]=await Promise.all([
