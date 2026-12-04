@@ -10,11 +10,14 @@ export function createPostgresReplayStore(pool) {
     const client=await pool.connect();
     let reusable=false;
     try {
-      await client.query('BEGIN');
-      await client.query("SET LOCAL statement_timeout = '5s'");
-      await client.query("SET LOCAL synchronous_commit = 'on'");
+      const started=await client.query('BEGIN');
+      if (started?.command!=='BEGIN') throw Error('replay_begin_unconfirmed');
+      const timeout=await client.query("SET LOCAL statement_timeout = '5s'");
+      if (timeout?.command!=='SET') throw Error('replay_timeout_unconfirmed');
+      const durability=await client.query("SET LOCAL synchronous_commit = 'on'");
+      if (durability?.command!=='SET') throw Error('replay_durability_unconfirmed');
       const result=await client.query('SELECT ae_replay_private.reserve($1::text,$2::timestamptz) AS reserved',[key,expiry]);
-      if (result?.rows?.length!==1 || typeof result.rows[0]?.reserved!=='boolean') throw Error('invalid_replay_store_response');
+      if (result?.command!=='SELECT' || !Array.isArray(result.rows) || result.rows.length!==1 || typeof result.rows[0]?.reserved!=='boolean') throw Error('invalid_replay_store_response');
       const committed=await client.query('COMMIT');
       if (committed?.command!=='COMMIT') throw Error('replay_commit_unconfirmed');
       reusable=true;
