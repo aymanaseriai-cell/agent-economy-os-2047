@@ -38,6 +38,7 @@
     "outcome_key": "local_checks_passed",
     "not_verified_keys": [
       "buyer_identity_verified",
+      "buyer_authority_verified",
       "agent_execution_verified",
       "source_freshness_verified",
       "independent_provenance_verified",
