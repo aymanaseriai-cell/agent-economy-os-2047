@@ -12,8 +12,6 @@ import urllib.request
 from pathlib import Path
 
 AGENT402 = "https://agent402.tools"
-SUPABASE = "https://jzallxzbbdtelcpabfgr.supabase.co/functions/v1"
-PAYEE = "0x935ad91b70c6d0769871416c5904d06fbf9ef586"
 USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
 CHAIN = "eip155:8453"
 QUERY = "Verify a native USDC transfer on Base using 2 of 3 independent RPC providers with transaction hash"
@@ -44,7 +42,7 @@ def http(url, body=None):
             raise ValueError("oversized_response")
         return res.status, {k.lower(): v for k, v in res.headers.items()}, data
 
-def check_quote(status, headers, expected_amount, expected_payee=PAYEE):
+def check_quote(status, headers, expected_amount, expected_payee=None):
     """Check the actual 402 challenge, never perform its requested payment."""
     if not isinstance(expected_payee, str) or not re.fullmatch(r"0x[0-9a-fA-F]{40}", expected_payee) or int(expected_payee, 16) == 0:
         return {"ok": False, "reason": "invalid_expected_payee", "http": status}
@@ -128,7 +126,7 @@ def find_rank(route_result, origin, route="/api/v1/receipt"):
                  if isinstance(x, dict) and x.get("seller") == origin
                  and x.get("route") == route), None)
 
-def inspect(expected_payee=None):
+def inspect(expected_payee=None, expected_project_ref=None):
     report = {"schema": "agent-economy.agent402-seller-watch.v1",
               "observed_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
               "mode": "read_only", "buyer_purchases_performed": 0,
@@ -144,8 +142,14 @@ def inspect(expected_payee=None):
         report["all_ready"] = False
         report["blocked_reason"] = "missing_or_invalid_independent_payee"
         return report
+    if not isinstance(expected_project_ref, str) or not re.fullmatch(r"[a-z]{20}", expected_project_ref):
+        report["independent_receiving_wallet_quotes_match"] = None
+        report["all_ready"] = False
+        report["blocked_reason"] = "missing_or_invalid_independent_project_ref"
+        return report
+    origin_base = f"https://{expected_project_ref}.supabase.co/functions/v1"
     for slug, amount, route in ROUTES:
-        origin = SUPABASE + "/" + slug
+        origin = origin_base + "/" + slug
         row = {"slug": slug, "route": route, "origin": origin, "expected_price_usdc": amount / 1_000_000}
         try:
             indexed_url = AGENT402 + "/api/index?" + urllib.parse.urlencode({"seller": origin})
@@ -183,7 +187,7 @@ def inspect(expected_payee=None):
         if status != 200:
             raise ValueError("bounty_route_not_200")
         routed = json.loads(raw)
-        bounty_origin = SUPABASE + "/agent-bounty-truth-gate"
+        bounty_origin = origin_base + "/agent-bounty-truth-gate"
         report["bounty_router_discovery"] = {
             "query": BOUNTY_QUERY,
             "rank_among_returned": find_rank(routed, bounty_origin, "/api/v1/audit"),
@@ -203,10 +207,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="agent402-seller-status.json")
     parser.add_argument("--expected-payee", help="Independently approved receiving address; no private key or signing")
+    parser.add_argument("--expected-project-ref", help="Independently verified public Supabase project reference")
     args = parser.parse_args()
     if args.expected_payee is not None and (not re.fullmatch(r"0x[0-9a-fA-F]{40}", args.expected_payee) or int(args.expected_payee, 16) == 0):
         parser.error("expected payee must be a nonzero 20-byte hexadecimal address")
-    report = inspect(args.expected_payee)
+    report = inspect(args.expected_payee, args.expected_project_ref)
     Path(args.output).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"ready": report["all_ready"], "ranks": report.get("free_router_discovery", {}).get("ranks_among_returned"),
                       "report": args.output}))
