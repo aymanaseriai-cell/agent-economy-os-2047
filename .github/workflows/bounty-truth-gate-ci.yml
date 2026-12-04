@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: "24"
       - name: Verify BountyTruth checks and read-only RPC quorum logic
-        run: node --test tests/bounty_truth_gate/test_core.mjs tests/bounty_truth_gate/test_onchain.mjs tests/bounty_truth_gate/test_receiving_config.mjs tests/bounty_truth_gate/test_receiving_config_store.mjs
+        run: node --test tests/bounty_truth_gate/test_core.mjs tests/bounty_truth_gate/test_onchain.mjs tests/bounty_truth_gate/test_receiving_config.mjs tests/bounty_truth_gate/test_receiving_config_store.mjs tests/bounty_truth_gate/test_held_handler.mjs
