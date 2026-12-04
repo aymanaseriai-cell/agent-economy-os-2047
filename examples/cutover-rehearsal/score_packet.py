@@ -60,6 +60,9 @@ def compare(packet_root, baseline, gate):
         payload = (root / "partner-packet" / (row["case_id"] + ".json")).read_bytes()
         if hashlib.sha256(payload).hexdigest() != row["sha256"]:
             raise ValueError("fixture bytes changed")
+    criteria = (root / "partner-packet/criteria.json").read_bytes()
+    if hashlib.sha256(criteria).hexdigest() != key.get("criteria_sha256"):
+        raise ValueError("criteria bytes changed or digest missing")
     policy = (root / "facilitator-only/policy.json").read_bytes()
     if hashlib.sha256(policy).hexdigest() != key["policy_sha256"]:
         raise ValueError("policy bytes changed")
