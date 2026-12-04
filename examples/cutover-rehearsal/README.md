@@ -30,6 +30,16 @@ From the reviewed checkout, run `python3 -I examples/cutover-rehearsal/blind_pac
 4. Reveal expected outcomes and compare false accepts and false rejects for each method. Note any real decision-relevant difference and explain whether the discrepancy can be verified from evidence or would require independent collection.
 5. If there is value, repeat on a second distinct synthetic workflow. Use a separately pinned buyer policy. Do not publish customer information or ask for real data, access, or secrets.
 
+### Generate the Buyer Gate decision sheet automatically
+
+For the trusted, fictional packet only, retain the independently pinned policy digest before evaluating the cases. Supply that digest (not one obtained from the candidate evidence), and the actual measured setup time in whole seconds:
+
+```sh
+python3 -I examples/cutover-rehearsal/evaluate_packet.py ./new-evaluation/partner-packet ./new-evaluation/facilitator-only/policy.json --policy-sha256 YOUR_PIN --preparation-seconds YOUR_MEASURED_SECONDS > buyer-gate.json
+```
+
+Choose a fresh local output filename: shell redirection can overwrite an existing file. The evaluator invokes the local checker for each of the nine cases and measures elapsed evaluation time. It does not read the answer key. Setup time is supplied by the operator and must include preparation effort; it is not verified automatically. Use only the generated synthetic packet in a trusted local directory. This is a local prototype, not a hosted service or real cutover authorization.
+
 ### Score the complete decision sheets locally
 
 Copy the blank decision sheet separately for each method. Record actual preparation and review seconds and nine Boolean decisions before revealing the answer key. Then the facilitator can run:
