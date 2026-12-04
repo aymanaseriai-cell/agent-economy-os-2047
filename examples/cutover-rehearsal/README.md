@@ -30,6 +30,16 @@ From the reviewed checkout, run `python3 -I examples/cutover-rehearsal/blind_pac
 4. Reveal expected outcomes and compare false accepts and false rejects for each method. Note any real decision-relevant difference and explain whether the discrepancy can be verified from evidence or would require independent collection.
 5. If there is value, repeat on a second distinct synthetic workflow. Use a separately pinned buyer policy. Do not publish customer information or ask for real data, access, or secrets.
 
+### Score the complete decision sheets locally
+
+Copy the blank decision sheet separately for each method. Record actual preparation and review seconds and nine Boolean decisions before revealing the answer key. Then the facilitator can run:
+
+```sh
+python3 -I examples/cutover-rehearsal/score_packet.py ./new-evaluation existing.json buyer-gate.json
+```
+
+The scorer verifies local fixture and policy digests, rejects incomplete or duplicate decisions, and compares false accepts, false rejects and total time including preparation. It reports a preliminary pilot signal only for fewer unsafe accepts without additional false rejects, or equal error counts with lower total time. Timings and decisions are self-reported, and the local answer key is trusted, not externally authenticated. No verified customer savings, revenue, production authorization or external collection is implied.
+
 ### Comparison record (blank; no measured customer results)
 
 | Metric | Existing procedure | Buyer Gate |
