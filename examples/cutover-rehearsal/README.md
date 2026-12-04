@@ -1,0 +1,43 @@
+# Buyer Gate — cutover evaluation (review candidate)
+
+**Status:** free, synthetic, review-only. Not an approved production release, independent audit, paid offer, or assurance that a cutover is safe.
+
+## Question for a migration partner
+
+Before retiring a previous automation, does a buyer-controlled evidence check detect a material discrepancy that your existing sign-off procedure misses, or save enough repeat review time to justify integration? If neither is true, do not adopt this approach.
+
+## Reproduce the fixed example
+
+Use a trusted checkout of the exact reviewed candidate on a POSIX system with Python 3.12 or later. Inspect the source before running it. No package install, API key, account, network access, upload, or customer data is needed after obtaining the checkout.
+
+```sh
+python3 -I examples/cutover-rehearsal/run.py
+```
+
+The script generates nine synthetic cases in a temporary directory, pins a buyer-defined policy before evaluation, runs the local checker, validates results, and prints a JSON summary. Only the matching case should pass. The scenario includes missing and duplicated events, incorrect output, version or environment, missing rollback rehearsal, and hidden extra events despite a matching declared count.
+
+The full-file hash is specific to the canonical synthetic fixture. It deliberately rejects alternate serialization; it is not general-purpose semantic reconciliation. All results concern submitted bytes, not independent execution or real rollback capability.
+
+## Run a fair partner comparison
+
+1. Agree on the intended decision and acceptance criteria before either method sees the producer's evidence. Use only fictional data.
+2. Have the partner apply their normal checklist to the same nine cases without seeing expected verdicts. Record decisions and active review time. The built-in count-only comparison is a toy control, not a substitute for the partner's actual method.
+3. Separately run Buyer Gate on identical fixture bytes; record setup time and per-case review time. Do not count policy preparation as free.
+4. Reveal expected outcomes and compare false accepts and false rejects for each method. Note any real decision-relevant difference and explain whether the discrepancy can be verified from evidence or would require independent collection.
+5. If there is value, repeat on a second distinct synthetic workflow. Use a separately pinned buyer policy. Do not publish customer information or ask for real data, access, or secrets.
+
+### Comparison record (blank; no measured customer results)
+
+| Metric | Existing procedure | Buyer Gate |
+| --- | --- | --- |
+| Preparation minutes | Not measured | Not measured |
+| Review minutes (all cases) | Not measured | Not measured |
+| Unsafe fixture decisions accepted | Not measured | Not measured |
+| Valid fixture decisions rejected | Not measured | Not measured |
+| Can partner repeat without our help? | Not measured | Not measured |
+
+A meaningful pilot outcome would be fewer unsafe accepts without introducing unjustified rejections, or lower total review effort at comparable accuracy. For a second independent workflow, assess whether setup effort falls and the partner can rerun the checks without our help. A synthetic result is only a reason to investigate further, not proof of savings or willingness to pay.
+
+## Scope and stop conditions
+
+No production cutover advice, certification, access to client systems, financial transaction, confidential evidence collection, or purchase request. Do not treat a local PASS as approval to disable a real workflow. The partner's authorized decision owner retains responsibility. If there is no incremental value, stop the experiment rather than adding features. Any commercial engagement needs separate scope agreement and applicable legal, security and payment clearance under the repository's commercial release gate.
