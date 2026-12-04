@@ -61,14 +61,26 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         self.assertIn("GitHub sign-in required", pilot)
         self.assertNotIn("supabase.co/functions/v1/", pilot)
 
-    def test_home_links_bounded_starter_offer_and_rehearsal(self):
+    def test_home_routes_buyer_gate_to_the_free_local_trial(self):
         home = (PAGE.parent / "index.html").read_text(encoding="utf-8")
-        for filename in ("STARTER_INTEGRATION_OFFER.md", "STARTER_DELIVERY_REHEARSAL.md"):
-            self.assertIn('href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/main/docs/' + filename + '"', home)
-            self.assertTrue((PAGE.parent / filename).is_file())
-        self.assertIn("$49 indicative", home)
+        parser = IntakeParser()
+        parser.feed(home)
+        repo = "https://github.com/aymanaseriai-cell/agent-economy-os-2047"
+        self.assertIn(repo + "/releases/tag/v0.1.0", parser.links)
+        self.assertIn(repo + "/issues/112", parser.links)
+        self.assertIn("./evidence-demo.html", parser.links)
+        self.assertIn("Run Buyer Gate locally (free)", home)
         self.assertIn("open-source tool remains free", home)
-        self.assertIn("lawful contracting, invoicing and payment arrangements", home)
+        self.assertIn("Do not send cryptocurrency or make any payment now.", home)
+        self.assertIn("Public GitHub requests must not contain personal or confidential data.", home)
+        for link in parser.links:
+            self.assertNotIn("template=service-request.yml", link or "")
+            self.assertNotIn("STARTER_INTEGRATION_OFFER.md", link or "")
+        for tag in ("form", "input", "iframe", "script"):
+            self.assertNotIn(tag, parser.tags)
+        self.assertNotRegex(home, r"\$[\d,.]+\s+indicative")
+        for filename in ("STARTER_INTEGRATION_OFFER.md", "STARTER_DELIVERY_REHEARSAL.md"):
+            self.assertTrue((PAGE.parent / filename).is_file())
 
     def test_home_exposes_free_synthetic_evidence_challenge(self):
         home = (PAGE.parent / "index.html").read_text(encoding="utf-8")
