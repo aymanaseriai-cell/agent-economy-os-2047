@@ -8,6 +8,7 @@ import sqlite3
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 from pathlib import Path
 
 SCHEMA = """
@@ -42,7 +43,7 @@ def reconcile(path, quote_id, receipt):
         return "invalid_event"
     if not isinstance(receipt.get("tx"), str) or not receipt["tx"].startswith("fixture-tx-"):
         return "invalid_event"
-    with sqlite3.connect(path, timeout=10) as db:
+    with closing(sqlite3.connect(path, timeout=10)) as db, db:
         db.execute("PRAGMA foreign_keys=ON")
         db.execute("BEGIN IMMEDIATE")
         q = db.execute("SELECT chain, asset, payer, payee, amount, issued_at, expires_at "
@@ -70,7 +71,7 @@ class ReconciliationRehearsal(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.path = Path(self.tmp.name) / "rehearsal.sqlite"
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             db.executescript(SCHEMA)
             db.executemany("INSERT INTO quotes VALUES (?,?,?,?,?,?,?,?)",
                            [QUOTE, ("quote-b", *QUOTE[1:])])
@@ -79,7 +80,7 @@ class ReconciliationRehearsal(unittest.TestCase):
         return reconcile(self.path, quote, {**RECEIPT, **overrides})
 
     def count(self):
-        with sqlite3.connect(self.path) as db:
+        with closing(sqlite3.connect(self.path)) as db, db:
             return db.execute("SELECT count(*) FROM reconciliations").fetchone()[0]
 
     def test_exact_terms_only(self):
