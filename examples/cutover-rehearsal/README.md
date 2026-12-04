@@ -18,6 +18,10 @@ The script generates nine synthetic cases in a temporary directory, pins a buyer
 
 The full-file hash is specific to the canonical synthetic fixture. It deliberately rejects alternate serialization; it is not general-purpose semantic reconciliation. All results concern submitted bytes, not independent execution or real rollback capability.
 
+## Prepare a blinded partner packet
+
+From the reviewed checkout, run `python3 -I examples/cutover-rehearsal/blind_packet.py ./new-evaluation` in a trusted local directory. The destination must not exist. Share only `new-evaluation/partner-packet`, which contains shuffled, neutrally numbered synthetic cases, fixed criteria and a blank decision sheet. Retain `facilitator-only` locally: it contains the answer key, evidence hashes and pinned policy. Do not share the full repository or rehearsal output before the partner records decisions if you want the comparison to be blinded. This is procedural blinding, not secrecy: the synthetic fixtures and generator are public. Record actual preparation and review time separately; no automated collection or uploads occur.
+
 ## Run a fair partner comparison
 
 1. Agree on the intended decision and acceptance criteria before either method sees the producer's evidence. Use only fictional data.
