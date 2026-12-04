@@ -48,7 +48,7 @@ Copy the blank decision sheet separately for each method. Record actual preparat
 python3 -I examples/cutover-rehearsal/score_packet.py ./new-evaluation existing.json buyer-gate.json
 ```
 
-The scorer verifies local fixture and policy digests, rejects incomplete or duplicate decisions, and compares false accepts, false rejects and total time including preparation. It reports a preliminary pilot signal only for fewer unsafe accepts without additional false rejects, or equal error counts with lower total time. Timings and decisions are self-reported, and the local answer key is trusted, not externally authenticated. No verified customer savings, revenue, production authorization or external collection is implied.
+The scorer verifies local fixture, policy and partner criteria digests, rejects incomplete or duplicate decisions, and compares false accepts, false rejects and total time including preparation. It reports a preliminary pilot signal only for fewer unsafe accepts without additional false rejects, or equal error counts with lower total time. Timings and decisions are self-reported, and the local answer key is trusted, not externally authenticated. Generate a fresh packet with this revision; older packets without the criteria digest are rejected. The answer key must remain trusted; these checks do not prove that a partner actually used the original criteria. No verified customer savings, revenue, production authorization or external collection is implied.
 
 ### Comparison record (blank; no measured customer results)
 
