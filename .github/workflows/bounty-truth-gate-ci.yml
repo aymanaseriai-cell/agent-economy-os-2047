@@ -41,3 +41,31 @@ jobs:
         run: deno check --no-config services/agent-bounty-truth-gate/testnet_entry.ts
       - name: Test real x402 middleware with synthetic facilitator (network denied)
         run: deno test --no-config --deny-net tests/bounty_truth_gate/test_testnet_http.ts
+  testnet-capability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read only public facilitator capability metadata
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import urllib.request
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  raise ValueError("Unexpected redirect")
+          url = "https://x402.org/facilitator/supported"
+          req = urllib.request.Request(url, headers={"Accept": "application/json"}, method="GET")
+          with urllib.request.build_opener(NoRedirect()).open(req, timeout=15) as response:
+              raw = response.read(65537)
+              if len(raw) > 65536:
+                  raise ValueError("Oversized capability response")
+          doc = json.loads(raw)
+          kinds = doc.get("kinds")
+          if not isinstance(kinds, list):
+              raise ValueError("Missing facilitator capability list")
+          match = any(isinstance(k, dict) and k.get("x402Version") == 2 and k.get("scheme") == "exact" and k.get("network") == "eip155:84532" for k in kinds)
+          print(json.dumps({"base_sepolia_exact_v2_supported": match, "read_only": True, "payment_attempted": False, "settlement_verified": False}))
+          if not match:
+              raise SystemExit("Required testnet capability unavailable")
+          PY
