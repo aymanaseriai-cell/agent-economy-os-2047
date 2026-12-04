@@ -1,0 +1,15 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {assessReceivingConfig as assess} from "../../services/agent-bounty-truth-gate/receiving_config.mjs";
+const p="0x"+"ab".repeat(20), other="0x"+"12".repeat(20), ref="abcdefghijklmnopqrst";
+const row={id:"primary",enabled:true,chain_id:8453,asset:"USDC",address:p};
+const check=(r=row,a=p,b=ref,c=ref)=>assess(r,a,b,c);
+const blocked=(r,reason)=>{assert.equal(r.ready,false);assert.equal(r.payment_release_authorized,false);assert.equal(r.reason,reason);};
+test("matching configuration is not authorization",()=>{assert.deepEqual(check(),{ready:true,payment_release_authorized:false,reason:"configuration_match_only"});});
+test("case insensitive address comparison",()=>assert.equal(check({...row,address:"0x"+"AB".repeat(20)}).ready,true));
+test("missing or malformed independent payee",()=>{for(const a of [null,"","0x"+"0".repeat(40),"bad"])blocked(check(row,a),"unverified_payee");});
+test("incorrect or missing project reference",()=>{for(const b of [null,"","bad","abcdefghijklmnopqrsa"])blocked(check(row,p,b),"unverified_project");});
+test("unknown independent project reference",()=>blocked(check(row,p,ref,null),"unverified_project"));
+test("disabled or absent row",()=>{for(const r of [null,{...row,enabled:false},{...row,enabled:"true"},{...row,id:"other"}])blocked(check(r),"disabled_or_missing_config");});
+test("wrong chain or currency",()=>{for(const r of [{...row,chain_id:1},{...row,chain_id:"8453"},{...row,asset:"USDT"}])blocked(check(r),"wrong_asset_or_network");});
+test("wrong or invalid recipient",()=>{for(const a of [other,null,"0x"+"0".repeat(40)])blocked(check({...row,address:a}),"payee_mismatch");});
