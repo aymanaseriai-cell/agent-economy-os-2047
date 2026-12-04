@@ -35,6 +35,13 @@ class ScorePacketTests(unittest.TestCase):
                 compare(dest, good, dict(good, decisions=good["decisions"] + good["decisions"][:1]))
             with self.assertRaises(ValueError):
                 compare(dest, good, dict(good, review_seconds=True))
+            criteria = dest / "partner-packet/criteria.json"
+            original = criteria.read_bytes()
+            criteria.write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "criteria bytes changed"):
+                compare(dest, good, good)
+            criteria.write_bytes(original)
+            self.assertIs(compare(dest, good, good)["pilot_signal"], False)
             (dest / "partner-packet/case-01.json").write_text("{}")
             with self.assertRaises(ValueError):
                 compare(dest, good, good)
