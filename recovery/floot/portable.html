@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Agent Economy OS 2047 — offline recovery preview</title>
+<meta name="description" content="Free local evidence checks for AI-agent handoffs. Portable recovery preview.">
+<style>:root {
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+}
+:root {
+  color-scheme: dark;
+  --background:#07101f;--foreground:#f4f8ff;
+  --surface:#0d1b2f;--surface-foreground:#f4f8ff;
+  --sidebar:#0d1b2f;--sidebar-foreground:#f4f8ff;
+  --card:#102038;--card-foreground:#f4f8ff;
+  --popup:#102038;--popup-foreground:#f4f8ff;
+  --primary:#4ce7c3;--primary-foreground:#041a19;
+  --secondary:#173451;--secondary-foreground:#f4f8ff;
+  --accent:#4ce7c3;--accent-foreground:#041a19;
+  --muted:#173451;--muted-foreground:#b8c8d9;
+  --success:#4ce7c3;--success-foreground:#041a19;
+  --error:#ffb4a2;--error-foreground:#32110b;
+  --warning:#f1ca80;--warning-foreground:#2a1c06;
+  --info:#77a7ff;--info-foreground:#07101f;
+  --info-hover:#9ebeff;--info-active:#6698f0;
+  --border:#27415c;
+  --font-family-base:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-family-display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-family-monospace:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --font-family-cursive:cursive;
+  --shadow:0 1px 3px #0003;--shadow-md:0 8px 24px #0003;--shadow-lg:0 16px 48px #0005;
+  --shadow-focus:0 0 0 3px #77a7ff;
+  --radius-sm:4px;--radius:8px;--radius-md:12px;--radius-lg:18px;--radius-full:9999px;
+  --animation-duration-fast:100ms;--animation-duration-normal:180ms;--animation-duration-slow:300ms;
+  --chart-color-1:#4ce7c3;--chart-color-2:#77a7ff;--chart-color-3:#a8bbce;--chart-color-4:#f1ca80;--chart-color-5:#ffb4a2;
+}
+.dark {}
+.shell{min-height:100vh;color:var(--foreground);background:radial-gradient(ellipse at 85% 2%,#1a345d 0%,transparent 35%),var(--background);font:16px/1.65 var(--font-family-base);padding:0 max(20px,calc((100vw - 1100px)/2))}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid var(--border);font-size:14px;letter-spacing:.04em}
+.shell a{color:var(--primary)}.nav span,.hero h1 span{color:var(--primary)}
+.hero{padding:76px 0 56px;max-width:850px}
+.eyebrow,.grid small{font:600 12px var(--font-family-monospace);letter-spacing:.12em;color:var(--primary)}
+.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.08;letter-spacing:-.045em;margin:20px 0}
+.lead{font-size:clamp(18px,3vw,22px);max-width:690px;color:var(--muted-foreground)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.actions a{text-decoration:none}.actions a:first-child{color:inherit}
+.small{font-size:13px;color:var(--muted-foreground)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:50px}
+.grid article,.demo{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--surface);padding:24px}
+.grid h2{font-size:21px;line-height:1.25;margin:14px 0}.grid p,.demo p,.footer p{color:var(--muted-foreground)}
+.demo{scroll-margin-top:20px}.demo h2{font-size:clamp(26px,4vw,36px);line-height:1.2;letter-spacing:-.025em;margin:14px 0}
+.table{border-collapse:collapse;width:100%;font-size:14px}.table th,.table td{padding:12px 4px;text-align:left;border-bottom:1px solid var(--border)}
+.demo .pass,.pass{color:var(--success);font-weight:700}.demo .fail,.fail{color:var(--error);font-weight:700}
+.footer{border-top:1px solid var(--border);padding:32px 0 48px;margin-top:48px}.shell a:focus-visible,.shell button:focus-visible{outline:3px solid var(--info);outline-offset:3px}
+@media(max-width:480px){.hero{padding:48px 0 36px}.nav{font-size:12px}.grid article,.demo{padding:18px}.table{font-size:12px}}
+
+*{box-sizing:border-box}body{margin:0} .actions .action{background:var(--surface);color:var(--primary);border:1px solid var(--primary);border-radius:8px;font:600 14px/1.4 var(--font-family-base);padding:10px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}.actions .action.primary,.actions button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground)}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))} @media(max-width:340px){.table{overflow-wrap:anywhere}.nav{flex-wrap:wrap}}</style>
+</head>
+<body><main class="shell">
+ <nav class="nav"><strong>AGENT ECONOMY <span>OS 2047</span></strong><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047" target="_blank" rel="noreferrer">GitHub ↗</a></nav>
+ <section class="hero"><p class="eyebrow">OFFLINE RECOVERY PREVIEW</p><h1>Make agent output <span>verifiable.</span></h1><p class="lead">Buyer-controlled evidence checks for AI-agent handoffs. Test declared requirements before making a release or migration decision.</p><div class="actions"><a class="action primary" href="#demo">Try the synthetic demo</a><a class="action" href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/tag/v0.1.0#run-the-free-local-example" target="_blank" rel="noreferrer">Run the free v0.1.0 trial ↗</a></div><p class="small">The v0.1.0 trial runs locally with Python on bundled synthetic files only. Do not use customer files or treat a pass as release approval. No payment, API key or uploads required. This standalone recovery page opens without Floot or a server. It is not a live paid service. <a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112" target="_blank" rel="noreferrer">Trial instructions and limitations ↗</a></p></section>
+ <section class="grid"><article><small>01 / BUYER GATE</small><h2>Define acceptance</h2><p>Pin a buyer-defined policy and check submitted files offline.</p><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/main/buyer-gate" target="_blank" rel="noreferrer">Read the integration guide ↗</a></article><article><small>02 / EVIDENCE</small><h2>Check integrity</h2><p>Verify artifact consistency with explicit limits, not invented proof.</p><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047" target="_blank" rel="noreferrer">Inspect the source ↗</a></article><article><small>03 / CUTOVER</small><h2>Review the handoff</h2><p>Explore a fixed synthetic trial before relying on a production workflow.</p><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/pull/170" target="_blank" rel="noreferrer">Review candidate ↗</a></article></section>
+<section id="demo" class="demo">
+<p class="eyebrow">LOCAL SYNTHETIC EXAMPLE</p><h2>Would you accept this handoff?</h2>
+<p>Compare declared results against three fixed requirements. This is a browser illustration, not the full Buyer Gate.</p>
+<div class="actions"><button class="action" type="button" aria-pressed="false" data-case="complete">Complete delivery</button><button class="action" type="button" aria-pressed="false" data-case="skipped">Skipped repair test</button></div>
+<p id="result" role="status" aria-live="polite" class="small">Choose a scenario.</p>
+<table id="checks" class="table" hidden aria-label="Synthetic checks"><thead><tr><th scope="col">Requirement</th><th scope="col">Declared result</th><th scope="col">Check</th></tr></thead><tbody></tbody></table>
+<noscript><p>JavaScript is needed for the synthetic example. The local Python trial is linked above.</p></noscript>
+<p class="small">No independent execution, buyer identity, provenance, freshness, payment or production acceptance is verified.</p>
+</section>
+ <footer class="footer"><strong>Agent Economy OS 2047</strong><p>Recovery preview. GitHub is the durable source of truth. Financial routes remain unavailable.</p><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/98" target="_blank" rel="noreferrer">Release status ↗</a></footer>
+</main>
+<script>
+"use strict";
+const scenarios = {
+  complete: ["passed", "passed", "passed"],
+  skipped: ["passed", "skipped", "passed"],
+};
+const requirements = ["Required output", "Repair regression", "Evidence consistency"];
+const controls = [...document.querySelectorAll("[data-case]")];
+const result = document.getElementById("result");
+const checks = document.getElementById("checks");
+for (const control of controls) {
+  control.addEventListener("click", () => {
+    const values = scenarios[control.dataset.case];
+    const passed = values.every(value => value === "passed");
+    for (const other of controls) other.setAttribute("aria-pressed", String(other === control));
+    result.className = passed ? "pass" : "fail";
+    result.textContent = passed ? "PASS — declared checks match" : "FAIL — a required test was skipped";
+    const rows = requirements.map((requirement, index) => {
+      const row = document.createElement("tr");
+      const verdict = values[index] === "passed";
+      row.insertCell().textContent = requirement;
+      row.insertCell().textContent = values[index];
+      const cell = row.insertCell();
+      cell.className = verdict ? "pass" : "fail";
+      cell.textContent = verdict ? "PASS" : "FAIL";
+      return row;
+    });
+    checks.tBodies[0].replaceChildren(...rows);
+    checks.hidden = false;
+  });
+}
+</script>
+</body>
+</html>
