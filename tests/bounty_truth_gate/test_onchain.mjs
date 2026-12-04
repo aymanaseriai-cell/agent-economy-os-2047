@@ -13,7 +13,7 @@ function mock({amount=5000000n,confirmations=15,correct=true,wrongChain=false}={
    else if(method==="eth_blockNumber")result="0x"+(1000+confirmations-1).toString(16);
    else if(method==="eth_getTransactionReceipt")result={
      status:"0x1",transactionHash:tx,blockHash:correct?"0x"+"d".repeat(64):"0x"+"c".repeat(64),blockNumber:"0x3e8",
-     logs:[{address:tok,logIndex:"0x1",topics:[topic,"0x"+"1".repeat(64),"0x"+wallet.slice(2).padStart(64,"0")],data:"0x"+amount.toString(16).padStart(64,"0")}]
+     logs:[{address:tok,logIndex:"0x1",topics:[topic,"0x"+"0".repeat(24)+"1".repeat(40),"0x"+wallet.slice(2).padStart(64,"0")],data:"0x"+amount.toString(16).padStart(64,"0")}]
    };
    return new Response(JSON.stringify({jsonrpc:"2.0",id:1,result}),{status:200,headers:{"content-type":"application/json"}});
  }
@@ -49,4 +49,42 @@ test("provider network failures never become false proof",async()=>{
  const f=async()=>{throw Error("offline")};
  const r=await checkUsdcTransfer(opts,{providers:["p1","p2"],fetcher:f});
  assert.equal(r.transfer_observed,false);
+});
+
+// Regression fixtures deliberately contain no real wallet, RPC requests or transactions.
+test("duplicate provider identifiers cannot manufacture quorum",async()=>{
+ await assert.rejects(checkUsdcTransfer(opts,{providers:["p1","p1"],fetcher:mock()}),/invalid_provider_configuration/);
+});
+test("duplicate transfer log cannot inflate the amount received",async()=>{
+ const f=async(url,request)=>{
+  const res=await mock({amount:2500000n})(url,request), obj=await res.json();
+  if(JSON.parse(request.body).method==="eth_getTransactionReceipt")obj.result.logs.push({...obj.result.logs[0]});
+  return new Response(JSON.stringify(obj));
+ };
+ const result=await checkUsdcTransfer(opts,{providers:["p1","p2"],fetcher:f});
+ assert.equal(result.transfer_observed,false);
+});
+test("missing log index cannot corroborate a transfer",async()=>{
+ const f=async(url,request)=>{
+  const obj=await (await mock()(url,request)).json();
+  if(JSON.parse(request.body).method==="eth_getTransactionReceipt")delete obj.result.logs[0].logIndex;
+  return new Response(JSON.stringify(obj));
+ };
+ assert.equal((await checkUsdcTransfer(opts,{providers:["p1","p2"],fetcher:f})).transfer_observed,false);
+});
+test("removed transfer log cannot corroborate a transfer",async()=>{
+ const f=async(url,request)=>{
+  const obj=await (await mock()(url,request)).json();
+  if(JSON.parse(request.body).method==="eth_getTransactionReceipt")obj.result.logs[0].removed=true;
+  return new Response(JSON.stringify(obj));
+ };
+ assert.equal((await checkUsdcTransfer(opts,{providers:["p1","p2"],fetcher:f})).transfer_observed,false);
+});
+test("malformed sender topic cannot corroborate a transfer",async()=>{
+ const f=async(url,request)=>{
+  const obj=await (await mock()(url,request)).json();
+  if(JSON.parse(request.body).method==="eth_getTransactionReceipt")obj.result.logs[0].topics[1]="0x1234";
+  return new Response(JSON.stringify(obj));
+ };
+ assert.equal((await checkUsdcTransfer(opts,{providers:["p1","p2"],fetcher:f})).transfer_observed,false);
 });

@@ -3,10 +3,13 @@ import json
 import unittest
 from unittest.mock import patch
 from automation.agent402_seller_watch import (
-    PAYEE, CHAIN, USDC, QUERY, ROUTES, check_index, check_quote, find_rank, inspect, micro_usdc_price
+    CHAIN, USDC, QUERY, ROUTES, check_index, check_quote, find_rank, inspect, micro_usdc_price
 )
 
-def header(payee=PAYEE, amount="5000", network=CHAIN, asset=USDC):
+TEST_PAYEE = "0x" + "12" * 20
+TEST_REF = "abcdefghijklmnopqrst"
+
+def header(payee=TEST_PAYEE, amount="5000", network=CHAIN, asset=USDC):
     quote = {"x402Version": 2, "accepts": [{
         "scheme": "exact", "network": network, "asset": asset,
         "payTo": payee, "amount": amount
@@ -44,19 +47,50 @@ class SellerWatchTests(unittest.TestCase):
             return 402, header(), ""
         with patch("automation.agent402_seller_watch.http", side_effect=fixture_http):
             with patch("automation.agent402_seller_watch.check_index", return_value={"ok": True}):
-                report = inspect(approved)
+                report = inspect(approved, TEST_REF)
         self.assertTrue(report["independent_receiving_wallet_supplied"])
         self.assertFalse(report["all_ready"])
         self.assertFalse(report["independent_receiving_wallet_quotes_match"])
         self.assertFalse(report["payment_release_authorized"])
 
+    def test_missing_payee_argument_fails_closed(self):
+        self.assertEqual(check_quote(402, header(), 5000)["reason"], "invalid_expected_payee")
+
+    def test_invalid_project_ref_never_probes(self):
+        for ref in (None, "", "bad", "A" * 20, "a" * 19, "a" * 21, "a" * 19 + "/"):
+            with self.subTest(ref=ref), patch("automation.agent402_seller_watch.http") as http:
+                report = inspect(TEST_PAYEE, ref)
+                http.assert_not_called()
+                self.assertFalse(report["all_ready"])
+                self.assertFalse(report["payment_release_authorized"])
+                self.assertEqual(report["blocked_reason"], "missing_or_invalid_independent_project_ref")
+
+    def test_explicit_origin_used_for_all_quotes(self):
+        import urllib.parse
+        base = f"https://{TEST_REF}.supabase.co/functions/v1"
+        def response(url, body=None):
+            if url.endswith("/api/route"):
+                return 200, {}, "{}"
+            if "/api/index?" in url:
+                origin = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["seller"][0]
+                self.assertTrue(origin.startswith(base + "/"))
+                return 200, {}, "{}"
+            self.assertTrue(url.startswith(base + "/"))
+            return 402, header(amount="10000" if "/agent-usdc-receipt/" in url else "5000"), ""
+        with patch("automation.agent402_seller_watch.http", side_effect=response) as http:
+            with patch("automation.agent402_seller_watch.check_index", return_value={"ok": True}):
+                report = inspect(TEST_PAYEE, TEST_REF)
+        self.assertEqual(http.call_count, 8)
+        self.assertTrue(report["all_ready"])
+        self.assertFalse(report["payment_release_authorized"])
+
     def test_challenge_true_and_no_payment(self):
-        v = check_quote(402, header(), 5000)
+        v = check_quote(402, header(), 5000, TEST_PAYEE)
         self.assertTrue(v["ok"])
         self.assertFalse(v["payment_submitted"])
 
     def test_bad_payee_rejected(self):
-        self.assertFalse(check_quote(402, header(payee="0x" + "0" * 40), 5000)["ok"])
+        self.assertFalse(check_quote(402, header(payee="0x" + "0" * 40), 5000, TEST_PAYEE)["ok"])
 
     def test_independently_pinned_payee_overrides_legacy_expectation(self):
         approved = "0x" + "aB" * 20
@@ -70,18 +104,18 @@ class SellerWatchTests(unittest.TestCase):
     def test_non_object_quote_fails_closed(self):
         for value in (None, [], "not an object"):
             encoded = base64.urlsafe_b64encode(json.dumps(value).encode()).decode()
-            self.assertFalse(check_quote(402, {"payment-required": encoded}, 5000)["ok"])
+            self.assertFalse(check_quote(402, {"payment-required": encoded}, 5000, TEST_PAYEE)["ok"])
 
     def test_wrong_price_rejected(self):
-        self.assertFalse(check_quote(402, header(amount="9000"), 5000)["ok"])
+        self.assertFalse(check_quote(402, header(amount="9000"), 5000, TEST_PAYEE)["ok"])
 
     def test_wrong_chain_and_token_rejected(self):
-        self.assertFalse(check_quote(402, header(network="eip155:1"), 5000)["ok"])
-        self.assertFalse(check_quote(402, header(asset="0x" + "0" * 40), 5000)["ok"])
+        self.assertFalse(check_quote(402, header(network="eip155:1"), 5000, TEST_PAYEE)["ok"])
+        self.assertFalse(check_quote(402, header(asset="0x" + "0" * 40), 5000, TEST_PAYEE)["ok"])
 
     def test_missing_quote_rejected(self):
-        self.assertFalse(check_quote(200, {}, 5000)["ok"])
-        self.assertFalse(check_quote(402, {"payment-required": "garbage"}, 5000)["ok"])
+        self.assertFalse(check_quote(200, {}, 5000, TEST_PAYEE)["ok"])
+        self.assertFalse(check_quote(402, {"payment-required": "garbage"}, 5000, TEST_PAYEE)["ok"])
 
     def test_tool_unproven_is_callable_even_when_origin_flag_false(self):
         origin = "https://example.supabase.co/receipt"
