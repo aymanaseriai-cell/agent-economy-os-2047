@@ -37,13 +37,15 @@ def export_packet(destination):
         "rule": "Exactly the three expected ordered events; no additional or missing events. "
                 "The fixed fixture also requires canonical JSON bytes.",
     }
-    (packet / "criteria.json").write_bytes(encode(criteria))
+    criteria_bytes = encode(criteria)
+    (packet / "criteria.json").write_bytes(criteria_bytes)
     (packet / "decisions.blank.json").write_bytes(encode({
         "preparation_seconds": None, "review_seconds": None,
         "decisions": [{"case_id": row["case_id"], "accept": None} for row in key],
     }))
     (private / "answer-key.json").write_bytes(encode({
         "synthetic_only": True, "policy_sha256": hashlib.sha256(policy_bytes).hexdigest(),
+        "criteria_sha256": hashlib.sha256(criteria_bytes).hexdigest(),
         "cases": key,
     }))
     return packet
