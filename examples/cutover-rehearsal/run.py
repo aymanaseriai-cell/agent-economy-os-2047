@@ -57,8 +57,8 @@ def evidence(events, **overrides):
             "event_count": len(events), "events": events, **overrides}
 
 
-def main():
-    cases = [
+def synthetic_cases():
+    return [
         ("matching", evidence(EXPECTED), True, True),
         ("duplicate_missing_equal_count", evidence([EXPECTED[0], EXPECTED[0], EXPECTED[2]]), True, False),
         ("wrong_output_equal_count", evidence([EXPECTED[0], {"id": "order-B", "units": 21}, EXPECTED[2]]), True, False),
@@ -69,6 +69,8 @@ def main():
         ("extra_duplicate_false_count", evidence(EXPECTED + [EXPECTED[0]], event_count=3), True, False),
         ("wrong_target_environment", evidence(EXPECTED, target_environment="other"), True, False),
     ]
+def main():
+    cases = synthetic_cases()
     results = []
     policy_bytes = encode(policy())
     # Pin the fixed synthetic policy before writing any case output.
