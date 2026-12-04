@@ -8,6 +8,8 @@ The buyer's expected results are fixed before the synthetic producer results.
 A count-only check misses duplicate/missing events with unchanged total count.
 The gate checks declared evidence bytes against the fixed buyer policy; it
 does not independently collect logs or prove execution, provenance or payment.
+The exact-byte requirement is appropriate only for this fixed canonical fixture;
+semantically equivalent but differently serialized JSON is intentionally rejected.
 No real data, network, credentials, customer access, or payment is involved.
 """
 import hashlib
@@ -41,6 +43,11 @@ def policy():
             requirements.append({"id": f"event_{i}_{key}", "type": "json_pointer_equals",
                                  "path": "evidence.json", "pointer": f"/events/{i}/{key}",
                                  "expected": value})
+    # Scalar pointers alone cannot prove that no additional events exist.
+    # For this fixed fixture the buyer can also pin all expected canonical bytes.
+    requirements.append({"id": "exact_fixture_bytes", "type": "file_sha256",
+                         "path": "evidence.json",
+                         "expected_sha256": hashlib.sha256(encode(evidence(EXPECTED))).hexdigest()})
     return {"schema": "agent-economy.buyer-gate/1", "requirements": requirements}
 
 
@@ -58,6 +65,9 @@ def main():
         ("wrong_target_version", evidence(EXPECTED, target_version="old-1"), True, False),
         ("rollback_not_rehearsed", evidence(EXPECTED, rollback_rehearsed=False), True, False),
         ("missing_event", evidence(EXPECTED[:2]), False, False),
+        ("extra_event_false_count", evidence(EXPECTED + [{"id": "order-D", "units": 40}], event_count=3), True, False),
+        ("extra_duplicate_false_count", evidence(EXPECTED + [EXPECTED[0]], event_count=3), True, False),
+        ("wrong_target_environment", evidence(EXPECTED, target_environment="other"), True, False),
     ]
     results = []
     policy_bytes = encode(policy())
