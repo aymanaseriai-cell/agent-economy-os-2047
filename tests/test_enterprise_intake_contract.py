@@ -67,6 +67,10 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         parser.feed(home)
         repo = "https://github.com/aymanaseriai-cell/agent-economy-os-2047"
         self.assertIn(repo + "/releases/tag/v0.1.0", parser.links)
+        self.assertIn(repo + "/releases/tag/v0.1.0#run-the-free-local-example", parser.links)
+        self.assertIn("published v0.1.0 beta is for bundled synthetic files only", home)
+        self.assertIn("new, unused report filename", home)
+        self.assertIn("do not substitute customer or untrusted artifacts", home)
         self.assertIn(repo + "/issues/112", parser.links)
         self.assertIn("./evidence-demo.html", parser.links)
         self.assertIn("Run Buyer Gate locally (free)", home)
