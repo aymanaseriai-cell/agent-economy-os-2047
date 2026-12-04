@@ -39,3 +39,5 @@ jobs:
           cache: false
       - name: Type-check isolated review candidate (no execution, credentials or settlement)
         run: deno check --no-config services/agent-bounty-truth-gate/testnet_entry.ts
+      - name: Test real x402 middleware with synthetic facilitator (network denied)
+        run: deno test --no-config --deny-net tests/bounty_truth_gate/test_testnet_http.ts
