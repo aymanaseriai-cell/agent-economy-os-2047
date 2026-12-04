@@ -1,8 +1,9 @@
 import base64
 import json
 import unittest
+from unittest.mock import patch
 from automation.agent402_seller_watch import (
-    PAYEE, CHAIN, USDC, QUERY, ROUTES, check_index, check_quote, find_rank, micro_usdc_price
+    PAYEE, CHAIN, USDC, QUERY, ROUTES, check_index, check_quote, find_rank, inspect, micro_usdc_price
 )
 
 def header(payee=PAYEE, amount="5000", network=CHAIN, asset=USDC):
@@ -23,6 +24,32 @@ def sample_index(origin):
             "tools": [sample_tool()]}
 
 class SellerWatchTests(unittest.TestCase):
+    def test_monitor_without_approved_payee_does_not_probe(self):
+        for candidate in (None, "", "0x" + "0" * 40, "not-an-address"):
+            with self.subTest(candidate=candidate):
+                with patch("automation.agent402_seller_watch.http") as http:
+                    report = inspect(candidate)
+                http.assert_not_called()
+                self.assertFalse(report["all_ready"])
+                self.assertFalse(report["payment_release_authorized"])
+                self.assertFalse(report["independent_receiving_wallet_supplied"])
+                self.assertEqual(report["blocked_reason"], "missing_or_invalid_independent_payee")
+                self.assertEqual(report["buyer_purchases_performed"], 0)
+
+    def test_monitor_rejects_old_quote_even_when_index_is_ready(self):
+        approved = "0x" + "aB" * 20
+        def fixture_http(url, payload=None):
+            if "/api/index?" in url or url.endswith("/api/route"):
+                return 200, {}, "{}"
+            return 402, header(), ""
+        with patch("automation.agent402_seller_watch.http", side_effect=fixture_http):
+            with patch("automation.agent402_seller_watch.check_index", return_value={"ok": True}):
+                report = inspect(approved)
+        self.assertTrue(report["independent_receiving_wallet_supplied"])
+        self.assertFalse(report["all_ready"])
+        self.assertFalse(report["independent_receiving_wallet_quotes_match"])
+        self.assertFalse(report["payment_release_authorized"])
+
     def test_challenge_true_and_no_payment(self):
         v = check_quote(402, header(), 5000)
         self.assertTrue(v["ok"])
