@@ -36,3 +36,56 @@ Deno.test("invalid mainnet config cannot construct middleware",()=>{
  try{makeTestnetApp({...env,AE_X402_NETWORK:"eip155:8453"});}catch{rejected=true;}
  assert(rejected,"mainnet config accepted");
 });
+
+// Deliberately invalid fixture signature: this is NOT a real payment authorization.
+// All facilitator methods are replaced with in-memory mocks and CI denies network access.
+// These tests exercise middleware response handling, not cryptographic or chain verification.
+const fixturePayer="0x"+"c".repeat(40);
+const fixtureTx="0x"+"d".repeat(64);
+async function rehearseSettlement(mode:"success"|"verify_rejected"|"settle_rejected"){
+ const client=new HTTPFacilitatorClient({url:env.AE_X402_FACILITATOR});
+ let verified=0,settled=0;
+ client.getSupported=async()=>({kinds:[{x402Version:2,scheme:"exact",network:"eip155:84532"}],extensions:[],signers:{}});
+ client.verify=async()=>{
+  verified++;
+  return mode==="verify_rejected"
+   ?{isValid:false,invalidReason:"fixture_verification_rejected",payer:fixturePayer}
+   :{isValid:true,payer:fixturePayer};
+ };
+ client.settle=async()=>{
+  settled++;
+  return {success:mode==="success",transaction:mode==="success"?fixtureTx:"",network:"eip155:84532",payer:fixturePayer,...(mode==="settle_rejected"?{errorReason:"fixture_settlement_rejected"}:{})};
+ };
+ const app=makeTestnetApp(env,client);
+ const url="https://example.invalid/testnet/sample";
+ const challenge=await app.request(url);
+ assert(challenge.status===402,"fixture must begin with unsigned challenge");
+ const encoded=challenge.headers.get("payment-required");
+ assert(encoded,"fixture challenge missing");
+ const q=JSON.parse(atob(encoded));
+ const accepted=q.accepts[0];
+ const payload={x402Version:2,resource:q.resource,accepted,payload:{signature:"0x"+"0".repeat(130),authorization:{from:fixturePayer,to:accepted.payTo,value:accepted.amount,validAfter:"0",validBefore:"1",nonce:"0x"+"0".repeat(64)}}};
+ const response=await app.request(url,{headers:{"PAYMENT-SIGNATURE":btoa(JSON.stringify(payload))}});
+ return {response,verified,settled};
+}
+Deno.test("mock successful settlement returns only synthetic service and no commercial revenue",async()=>{
+ const {response,verified,settled}=await rehearseSettlement("success");
+ assert(response.status===200,"mock settlement should return success");
+ assert(verified===1&&settled===1,"expected exactly one mock verify and settle");
+ const receipt=response.headers.get("payment-response");
+ assert(receipt,"missing mock settlement response");
+ const r=JSON.parse(atob(receipt));
+ assert(r.success===true&&r.transaction===fixtureTx&&r.network==="eip155:84532","unexpected mock receipt");
+ const body=await response.json();
+ assert(body.synthetic===true&&body.testnet_only===true&&body.commercial_revenue===false&&body.payment_release_authorized===false,"synthetic result must never authorize release");
+});
+Deno.test("mock verification rejection cannot invoke settlement",async()=>{
+ const {response,verified,settled}=await rehearseSettlement("verify_rejected");
+ assert(response.status===402,"verification rejection must not return paid service");
+ assert(verified===1&&settled===0,"rejected verification reached settlement");
+});
+Deno.test("mock settlement rejection cannot deliver a successful paid response",async()=>{
+ const {response,verified,settled}=await rehearseSettlement("settle_rejected");
+ assert(response.status>=400,"settlement rejection returned successful service");
+ assert(verified===1&&settled===1,"expected one mocked settlement attempt");
+});
