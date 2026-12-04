@@ -53,6 +53,8 @@ Replace both placeholders with a code commit SHA you reviewed and a buyer-contro
 
 The JSON report always keeps `buyer_identity_verified=false`, `agent_execution_verified=false`, `source_freshness_verified=false`, `independent_provenance_verified=false`, and `payment_verified=false` even if `local_checks_passed=true`. Race-free filesystem attestation or author identity is outside this beta.
 
-## 4. Business relevance
+## 4. Try the free technical beta
 
-This is **a free technical pilot primitive**, not evidence of adoption or monetization. A team that needs an independently scoped, human-approved evidence audit can review the [enterprise pilot concept](../docs/ENTERPRISE_EVIDENCE_PILOT.md) and [submit an opt-in service inquiry](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml). Any USD $750 proposal is indicative and conditional on lawful contracting and invoicing; do not request USDC payment.
+Use the [free local trial in #112](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112#try-buyer-gate-locally-with-a-coding-agent-free) to evaluate the bundled synthetic example with a coding agent. The trial runs locally and does not require payment, API keys, or uploading files. This beta does not offer checkout or a paid API.
+
+If you choose to give feedback in the public issue, share only a non-sensitive summary. Do not post buyer policies, customer artifacts, credentials, or raw logs. A passing technical check is not buyer acceptance, independent verification, or evidence of adoption.
