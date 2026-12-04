@@ -30,5 +30,7 @@ class BlindPacketTests(unittest.TestCase):
             self.assertTrue(all(row["accept"] is None for row in blank["decisions"]))
             self.assertEqual(hashlib.sha256((private / "policy.json").read_bytes()).hexdigest(),
                              answer["policy_sha256"])
+            self.assertEqual(hashlib.sha256((packet / "criteria.json").read_bytes()).hexdigest(),
+                             answer["criteria_sha256"])
             with self.assertRaises(FileExistsError):
                 EXPORT["export_packet"](dest)
