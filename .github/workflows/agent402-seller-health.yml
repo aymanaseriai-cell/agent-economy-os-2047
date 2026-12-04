@@ -9,6 +9,11 @@ on:
         required: false
         type: string
         default: ''
+      expected_project_ref:
+        description: 'Independently verified public Supabase project reference; never an API key'
+        required: false
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -30,11 +35,15 @@ jobs:
       - name: Inspect public index and project x402 challenges without payment
         env:
           EXPECTED_PAYEE: ${{ inputs.expected_payee }}
+          EXPECTED_PROJECT_REF: ${{ inputs.expected_project_ref }}
         shell: bash
         run: |
           args=(--output agent402-seller-status.json)
           if [ -n "$EXPECTED_PAYEE" ]; then
             args+=(--expected-payee "$EXPECTED_PAYEE")
+          fi
+          if [ -n "$EXPECTED_PROJECT_REF" ]; then
+            args+=(--expected-project-ref "$EXPECTED_PROJECT_REF")
           fi
           python automation/agent402_seller_watch.py "${args[@]}"
       - name: Summarize unsigned quote checks (no payment)
@@ -51,6 +60,7 @@ jobs:
               print(json.dumps({
                   "independent_receiving_wallet_supplied": r["independent_receiving_wallet_supplied"],
                   "independent_receiving_wallet_quotes_match": r["independent_receiving_wallet_quotes_match"],
+                  "blocked_reason": r.get("blocked_reason"),
                   "payment_release_authorized": r["payment_release_authorized"],
                   "buyer_purchases_performed": r["buyer_purchases_performed"],
                   "routes": [{"slug": row["slug"], "quote_ok": row.get("quote", {}).get("ok", False),
