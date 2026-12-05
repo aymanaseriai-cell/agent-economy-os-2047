@@ -1,0 +1,73 @@
+{
+  "format": "agent-economy-os.tool-discovery.v1",
+  "id": "buyer-gate",
+  "name": "Buyer Gate",
+  "distribution_status": "review_draft",
+  "description": "Checks local agent deliverables against a buyer-approved, independently pinned policy. Returns a deterministic technical result and evidence gaps.",
+  "release": {
+    "type": "public_technical_beta",
+    "tag": "v0.1.0",
+    "source_commit": "9fea44ad5b3a213a2a3f0ee1de688e2411d3cf0f",
+    "source": "https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/9fea44ad5b3a213a2a3f0ee1de688e2411d3cf0f",
+    "instructions": "https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/9fea44ad5b3a213a2a3f0ee1de688e2411d3cf0f/buyer-gate/README.md",
+    "source_archive": "https://codeload.github.com/aymanaseriai-cell/agent-economy-os-2047/zip/9fea44ad5b3a213a2a3f0ee1de688e2411d3cf0f",
+    "trial_guide": "https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/tag/v0.1.0#run-the-free-local-example"
+  },
+  "interfaces": [
+    {
+      "type": "local_cli",
+      "runtime": "Python 3",
+      "entrypoint": "buyer-gate/check.py",
+      "arguments": [
+        "POLICY_FILE",
+        "--policy-sha256",
+        "BUYER_APPROVED_SHA256",
+        "--root",
+        "ARTIFACT_ROOT",
+        "--json-out",
+        "REPORT_FILE"
+      ],
+      "authorization": "Use files permitted by the owner; obtain the approved policy hash separately from the delivering agent."
+    }
+  ],
+  "example": {
+    "input": "https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/9fea44ad5b3a213a2a3f0ee1de688e2411d3cf0f/examples/buyer-gate/policy.json",
+    "synthetic": true,
+    "scope": "smoke_test_only",
+    "policy_path": "examples/buyer-gate/policy.json",
+    "artifact_root": "examples/buyer-gate",
+    "policy_sha256": "c5975a5a7d21fc9cfa78412e43452abd8c8c5012c2c36bdd996843a0569d675b",
+    "pin_scope": "Pinned only for this bundled synthetic policy. Do not reuse for buyer inputs or compute a buyer-approved pin from producer-provided files."
+  },
+  "result": {
+    "format": "json",
+    "outcome_key": "local_checks_passed",
+    "not_verified_keys": [
+      "buyer_identity_verified",
+      "buyer_authority_verified",
+      "agent_execution_verified",
+      "source_freshness_verified",
+      "independent_provenance_verified",
+      "payment_verified"
+    ],
+    "schema": "agent-economy.buyer-gate-report/1",
+    "policy_pin_key": "policy_pin_matched",
+    "exit_codes": {
+      "0": "Reported local checks passed; not independent acceptance.",
+      "1": "Local checks did not pass. Inspect policy_pin_matched and errors to distinguish invalid setup from an unmet requirement.",
+      "other": "CLI or process error; never infer acceptance."
+    },
+    "acceptance_rule": "Require exit 0, a readable report with the declared schema, both policy_pin_matched and local_checks_passed true, and all not_verified_keys present and false. Treat missing or inconsistent reports as indeterminate, never as a pass."
+  },
+  "commercial": {
+    "price_model": "free",
+    "amount": 0,
+    "checkout_available": false,
+    "payment_state": "disabled",
+    "no_paid_api": true
+  },
+  "data_handling": {
+    "mode": "local",
+    "external_api_calls": false
+  }
+}
