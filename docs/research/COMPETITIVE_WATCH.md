@@ -49,3 +49,15 @@
 Use the existing [free Buyer Gate test](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112) or [fixed synthetic comparison](https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/5419354151eba85aea84a071840a71b0dc0d1bfe/examples/cutover-rehearsal/README.md) only with a relevant, willing receiver. In the same session, record decisions and setup plus review time for the receiver’s current check or a simple local baseline first, then Buyer Gate on the same synthetic evidence. Count a held incomplete handoff as useful only if the existing process would have accepted it. Stop on any new false rejection; if the current tool matches both outcomes within 15 minutes, drop that segment. Do not build a converter before the same recurring, material gap is independently confirmed by two teams. Record opt-in, first local run, later separate run, approved terms and actual receipt separately. A demo click, GitHub star, submission or forum comment is not a customer.
 
 Research branch only; no release, changes to main, spend, contacting competitors, private information, or copying code. Weekly scan in the existing operating report; escalate only a material change confirmed in primary evidence. Review the next experiment in the existing 72-hour decision cycle and supersede a row only with a dated source and decision.
+
+## Actual Conftest baseline · 2026-12-05 UTC
+
+Ran [Conftest 0.71.1](https://github.com/open-policy-agent/conftest/releases/tag/v0.71.1) (OPA 1.21.1; release archive SHA-256 checked) and the [pinned Buyer Gate v0.1.0 trial](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112) locally against the same report bytes per case. Buyer Gate checker, policy and fixture matched their public Git blobs. The Rego comparison used two local assertions: expected `status` and existence of `reviewer_notes`. Buyer Gate also used its unchanged synthetic fixture policy and independently supplied pin. Downloaded binaries and synthetic files were isolated in a disposable directory; no accounts, customer data, or payments.
+
+| Synthetic case | Conftest exit | Buyer Gate exit |
+|---|---:|---:|
+| Complete bundled report | 0 | 0 |
+| Required review notes absent | 1 | 1 |
+| Status changed to draft | 1 | 1 |
+
+**Decision:** Don't market rule checking as unique, and don't build more checks to win this benchmark. These three cases are equivalent only on this fixture; no general policy equivalence, security assurance, integration time, or external customer value was measured. The next valid test is an opt-in recipient who compares their setup and review effort for two producer formats in a recurring handoff. If their existing check reaches the same decisions within 15 minutes, stop in that segment. Do not build an adapter or request payment without independent repeated demand and the existing approvals.
