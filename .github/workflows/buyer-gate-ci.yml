@@ -90,7 +90,7 @@ jobs:
           test "$MISSING_PIN" = failure
           test ! -e incomplete-missing-policy-report.json
           test ! -e incomplete-missing-pin-report.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: buyer-gate-smoke-report
