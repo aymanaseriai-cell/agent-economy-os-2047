@@ -1,5 +1,5 @@
 """Disposable CI PostgreSQL only: never run against a hosted/customer database."""
-import concurrent.futures, os, subprocess, unittest
+import concurrent.futures, os, re, subprocess, unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 KEY='a'*64
@@ -12,6 +12,17 @@ def query(sql, expect=True):
     return p.stdout.strip()
 def reserve(key=KEY,expiry=EXP):
     return query("SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('%s','%s');"%(key,expiry))
+MANIFEST_QUERY="SELECT claim_count, digest_hex FROM ae_replay_private.review_manifest_v1();"
+def resume_settings(checkpoint, manifest, script):
+    manifest=manifest.decode() if isinstance(manifest,bytes) else manifest
+    count,digest=manifest.strip().split('|')
+    if not (re.fullmatch(r'[1-9][0-9]{0,5}',count)
+            and re.fullmatch(r'[0-9a-f]{64}',digest)
+            and re.fullmatch(r'[0-9a-f]{64}',checkpoint)):
+        raise AssertionError('invalid disposable trusted manifest framing')
+    return (f"SET ae_replay_review.expected_checkpoint = '{checkpoint}';\n"
+            f"SET ae_replay_review.expected_count = '{count}';\n"
+            f"SET ae_replay_review.expected_digest = '{digest}';\n"+script)
 class LedgerTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -47,7 +58,10 @@ class LedgerTest(unittest.TestCase):
         query(f"SET ae_replay_review.expected_checkpoint = '{stale_checkpoint}';\n" + resume,False)
         query("SET ROLE ae_replay_writer; SELECT replay_key FROM ae_replay_private.claims;",False)
         query("SET ROLE ae_replay_writer; INSERT INTO ae_replay_private.claims(replay_key,expires_at) VALUES ('%s','%s');"%('d'*64,EXP),False)
-        query(f"SET ae_replay_review.expected_checkpoint = '{KEY}';\n" + resume)
+        query(f"SET ae_replay_review.expected_checkpoint = '{KEY}';\n" + resume,False)
+        query("SET ROLE ae_replay_writer; SELECT replay_key FROM ae_replay_private.claims;",False)
+        query(resume_settings(KEY,query(MANIFEST_QUERY),resume))
+        query('SET ROLE ae_replay_writer; ' + MANIFEST_QUERY,False)
         self.assertEqual(reserve(),'f'); self.assertEqual(reserve('c'*64),'t')
         self.assertEqual(reserve('d'*64),'t')
     def test_07_invalid_key_rejected(self):
@@ -126,11 +140,22 @@ ROLLBACK;
                 run(target,import_rows,snapshot)
                 self.assertEqual(run(target,export),snapshot)
                 run(target,"SET ROLE ae_replay_writer; SELECT replay_key FROM ae_replay_private.claims;",expected_error='permission denied')
-            resume_with_checkpoint=f"SET ae_replay_review.expected_checkpoint = '{b}';\n"+resume
+            trusted_manifest=run(primary,MANIFEST_QUERY)
+            resume_with_checkpoint=resume_settings(b,trusted_manifest,resume)
             run(stale,resume_with_checkpoint,expected_error='replay_continuity_not_confirmed')
             run(stale,f"SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('{c}','{EXP}');",expected_error='permission denied')
             self.assertEqual(run(stale,export),earlier)
             self.assertEqual(run(current,export),authoritative)  # reconcile every fixture tuple before resume
+            run(current,f"DELETE FROM ae_replay_private.claims WHERE replay_key = '{a}';")
+            self.assertEqual(run(current,f"SELECT EXISTS (SELECT 1 FROM ae_replay_private.claims WHERE replay_key = '{b}');").strip(),b't')
+            run(current,resume_with_checkpoint,expected_error='replay_manifest_not_confirmed')
+            run(current,"SET ROLE ae_replay_writer; SELECT replay_key FROM ae_replay_private.claims;",expected_error='permission denied')
+            older_row=run(primary,f"COPY (SELECT {cols} FROM ae_replay_private.claims WHERE replay_key = '{a}') TO STDOUT WITH (FORMAT csv);")
+            run(current,import_rows,older_row)
+            run(current,f"UPDATE ae_replay_private.claims SET claimed_at = claimed_at + interval '1 second' WHERE replay_key = '{a}';")
+            run(current,resume_with_checkpoint,expected_error='replay_manifest_not_confirmed')
+            run(current,f"UPDATE ae_replay_private.claims SET claimed_at = claimed_at - interval '1 second' WHERE replay_key = '{a}';")
+            self.assertEqual(run(current,export),authoritative)
             run(current,resume_with_checkpoint)
             self.assertEqual(run(current,f"SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('{b}','{EXP}');").strip(),b'f')
             self.assertEqual(run(current,f"SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('{c}','{EXP}');").strip(),b't')

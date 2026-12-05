@@ -24,10 +24,18 @@ async function fixture(task,content='{"ok":true}'){
   const sign=async e=>b64(await crypto.subtle.sign('Ed25519',pair.privateKey,new TextEncoder().encode(signingMessage(e))));
   return {sign,input:{contract:compiled.contract,contract_id:compiled.contract_id,submission,envelope,signature_b64url:await sign(envelope),trusted_public_key_b64url:b64(await crypto.subtle.exportKey('raw',pair.publicKey)),expected_audience:envelope.audience,expected_task_id:task,expected_nonce:envelope.nonce,now_ms:Date.parse('2026-11-19T12:01:00Z')}};
 }
-function adminScript(name, checkpoint){
+const manifestAnchor=()=>execFileSync('psql',['-X','-qAt','-v','ON_ERROR_STOP=1','-c',
+  'SELECT claim_count,digest_hex FROM ae_replay_private.review_manifest_v1()'],{timeout:10000,encoding:'utf8'}).trim();
+function adminScript(name, checkpoint, manifest){
   const sql=readFileSync(new URL('../../services/agent-work-covenant-2047/'+name,import.meta.url),'utf8');
   if (checkpoint!==undefined) assert.match(checkpoint,/^[0-9a-f]{64}$/);
-  const prefix=checkpoint===undefined?'':`SET ae_replay_review.expected_checkpoint = '${checkpoint}';\n`;
+  let prefix=checkpoint===undefined?'':"SET ae_replay_review.expected_checkpoint = '"+checkpoint+"';\n";
+  if (manifest!==undefined) {
+    assert.match(manifest,/^[1-9][0-9]{0,5}\|[0-9a-f]{64}$/);
+    const [count,digest]=manifest.split('|');
+    prefix+="SET ae_replay_review.expected_count = '"+count+"';\n";
+    prefix+="SET ae_replay_review.expected_digest = '"+digest+"';\n";
+  }
   execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1'],{input:prefix+sql,timeout:10000,stdio:'pipe'});
 }
 test('real restricted pools: signed proof race, reconnect and re-sign replay',async()=>{
@@ -62,13 +70,14 @@ test('pause denies real pool, resume preserves old claim and allows new',async()
   const pool=makePool(),reserve=createPostgresReplayStore(pool);
   try{
     const oldReceipt=await verifyChallengeBoundWork({...old.input,reserveReplayKey:reserve});
+    const trustedManifest=manifestAnchor();
     adminScript('postgres-replay-pause-review.sql');
     try{
       await assert.rejects(verifyChallengeBoundWork({...fresh.input,reserveReplayKey:reserve}),/replay_store_unavailable/);
       await assert.rejects(pool.query("SELECT replay_key FROM ae_replay_private.claims"),/permission denied/);
       assert.throws(()=>adminScript('postgres-replay-resume-review.sql','0'.repeat(64)),/replay_continuity_not_confirmed/);
       await assert.rejects(verifyChallengeBoundWork({...fresh.input,reserveReplayKey:reserve}),/replay_store_unavailable/);
-    }finally{adminScript('postgres-replay-resume-review.sql',oldReceipt.replay_key);}
+    }finally{adminScript('postgres-replay-resume-review.sql',oldReceipt.replay_key,trustedManifest);}
     await assert.rejects(verifyChallengeBoundWork({...old.input,reserveReplayKey:reserve}),/replay_detected_or_store_unavailable/);
     const receipt=await verifyChallengeBoundWork({...fresh.input,reserveReplayKey:reserve});
     assert.equal(receipt.status,'single_use_proof_reference_accepted');
