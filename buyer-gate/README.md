@@ -65,7 +65,9 @@ The JSON report always keeps `buyer_identity_verified=false`, `agent_execution_v
 
 ## 4. Business relevance
 
-This is **a free technical pilot primitive**, not evidence of adoption or monetization. A team that needs an independently scoped, human-approved evidence audit can review the [enterprise pilot concept](../docs/ENTERPRISE_EVIDENCE_PILOT.md) and [submit an opt-in service inquiry](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml). Any USD $750 proposal is indicative and conditional on lawful contracting and invoicing; do not request USDC payment.
+This is **a free technical pilot primitive**, not evidence of adoption or monetization. For a first evaluation, use the [pinned v0.1.0 synthetic trial and feedback instructions](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112). That released beta is separate from this review candidate: use only its bundled synthetic files, a new report filename, and its documented limits. Do not post confidential artifacts or send payment. A local result does not establish independent approval, a commercial agreement, or production readiness.
+
+The bare CLI example above describes this review candidate. The separate offline marketplace package requires Python 3.12+ on POSIX; do not infer package compatibility or publication from a bare CLI smoke test. No purchase or account is required for the pinned local trial.
 
 ### JSON resource budget (review candidate)
 
