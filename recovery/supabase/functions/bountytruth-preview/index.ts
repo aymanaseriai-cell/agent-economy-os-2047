@@ -1,0 +1,2 @@
+import {analyzeGithubIssue,syntheticExample} from './core.mjs';
+Deno.serve(()=>Response.json({ok:true,synthetic:true,paid_route_enabled:false,recipient:null,chain_id:8453,...analyzeGithubIssue(syntheticExample())}));
