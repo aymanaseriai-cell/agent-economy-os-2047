@@ -36,6 +36,20 @@ The Pages deployment and repository automation can serve the verified free audit
 
 Recovery inventory as of 29 November 2026: the accessible Supabase project contains two RLS-enabled public tables (enterprise inquiries, with zero rows at review; and payment receiving configuration) and two active preview Edge Functions (bountytruth-preview and enterprise-inquiry-preview). The repository contains source for the enterprise preview and the historical Bounty Truth and Work Covenant services. Do not assume those files represent every legacy deployed function or any historical database data. Before recreating other functions, verify licensing, data ownership, dependencies, deployment configuration, tests and permitted cost. Do not copy or activate historical payment routes. The dedicated temporary environment secret was removed after successful verification. Any new authorized smoke run needs a securely supplied current key. Never expose a secret value in a public workflow or repository.
 
+## Payment evidence: configuration is not settlement
+
+Read-only recheck, 4 December 2026: the accessible recovery project lists three preview functions and no deployed payment handler in that inventory. A receiving configuration row exists in the recovery project; its enabled flag and a matching configured recipient are configuration evidence only. Neither proves that a public quote uses that configuration or that the legacy service has stopped. The historical unsigned audit linked above is evidence of a mismatch at the time of that run, not a current settlement test.
+
+| Stage | Evidence required | Status |
+| --- | --- | --- |
+| Configuration | Expected network, token and separately confirmed receiving destination match configuration; never publish receiving account details in this checklist. | Configured only |
+| Route | Authorized inventory ties the exact checkout handler and discovery URL to reviewed source and the approved configuration. | Not verified |
+| Quote | Authorized signature-free check of the candidate route verifies network, token, recipient and quoted amount; no credentials or payment are sent. | Not verified on an approved candidate |
+| Settlement | Authorized non-production end-to-end evidence shows reconciliation of an actual test receipt to its order without double-crediting; test receipts are not revenue. | Not verified |
+| Release | Lawful contracting and receipt path confirmed, required reviews complete, rollback and a verified server-side hold in place. | Hold |
+
+Do not route buyers to legacy URLs or send funds to prove a stage. Candidate test activity, an enabled database flag, a successful monitoring check and money actually settled are different events.
+
 ## Before issuing any binding quote or payment instructions
 
 - [ ] Confirm business registration/status, tax and invoicing obligations with a qualified Moroccan adviser.
