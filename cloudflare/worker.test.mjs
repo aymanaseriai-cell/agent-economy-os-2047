@@ -124,3 +124,52 @@ test("public preflight explicitly advertises HEAD",async()=>{
   assert.equal(r.status,204);
   assert.ok(r.headers.get("access-control-allow-methods").split(",").map(x=>x.trim()).includes("HEAD"));
 });
+
+const root = "https://worker.invalid";
+const failFetch = async () => { throw new Error("stub upstream unavailable"); };
+
+test("Worker liveness is distinct from primary or fallback, without fetching either", async () => {
+  let calls = 0;
+  const r = await workerFetch(new Request(root + "/worker-health"), {}, async () => {
+    calls++;
+    return failFetch();
+  });
+  assert.equal(r.status, 200);
+  assert.equal(calls, 0);
+  assert.deepEqual(await r.json(), { ok: true, scope: "worker-only", upstream_checked: false });
+  assert.equal(r.headers.get("x-agent-economy-upstream"), null);
+  assert.equal(r.headers.get("cache-control"), "no-store");
+  assert.equal(r.headers.get("set-cookie"), null);
+});
+
+test("HEAD liveness has no body and performs no upstream operation", async () => {
+  let calls = 0;
+  const r = await workerFetch(new Request(root + "/worker-health", { method: "HEAD" }), {}, async () => {
+    calls++;
+    return failFetch();
+  });
+  assert.equal(r.status, 200);
+  assert.equal(await r.text(), "");
+  assert.equal(calls, 0);
+});
+
+test("liveness is an exact route that rejects writes without forwarding", async () => {
+  let calls = 0;
+  const fake = async () => { calls++; return failFetch(); };
+  const r = await workerFetch(new Request(root + "/worker-health", { method: "POST" }), {}, fake);
+  assert.equal(r.status, 405);
+  assert.equal(r.headers.get("allow"), "GET, HEAD");
+  assert.equal((await workerFetch(new Request(root + "/worker-health/extra"), {}, fake)).status, 404);
+  assert.equal(calls, 0);
+});
+
+test("existing service health remains separate and reports fallback attribution", async () => {
+  let calls = 0;
+  const r = await workerFetch(new Request(root + "/health"), {}, async () => {
+    calls++;
+    return new Response("synthetic unavailable", { status: 503 });
+  });
+  assert.equal(calls, 1);
+  assert.equal(r.status, 200);
+  assert.equal(r.headers.get("x-agent-economy-upstream"), "cloudflare-local-v4");
+});

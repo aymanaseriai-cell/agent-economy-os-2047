@@ -265,6 +265,17 @@ async function gatewayDiscovery(path, isHead) {
 export async function workerFetch(request, env={}, upstreamFetch=globalThis.fetch) {
   const path=new URL(request.url).pathname;
   const method=request.method.toUpperCase();
+  // Liveness of this Worker only, never of an upstream or the fallback.
+  if(path==="/worker-health") {
+    if(method!=="GET" && method!=="HEAD") return rejectHTTP("method_not_allowed",405,"GET, HEAD");
+    return new Response(method==="HEAD"?null:JSON.stringify({ok:true,scope:"worker-only",upstream_checked:false}),{
+      status:200,headers:{
+        "content-type":"application/json; charset=utf-8",
+        "cache-control":"no-store",
+        "x-content-type-options":"nosniff"
+      }
+    });
+  }
   if(method==="OPTIONS") {
     if(!READ.has(path) && !COMPUTE.has(path)) return rejectHTTP("not_found",404);
     return handler(new Request(PRIMARY_ORIGIN+PREFIX+path,{method:"OPTIONS"}));
