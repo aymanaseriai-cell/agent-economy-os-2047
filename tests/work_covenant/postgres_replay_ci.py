@@ -38,7 +38,16 @@ class LedgerTest(unittest.TestCase):
         query("SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('%s','%s');"%(KEY,EXP),False)
         query("SET ROLE ae_replay_writer; INSERT INTO ae_replay_private.claims(replay_key,expires_at) VALUES ('%s','%s');"%('d'*64,EXP),False)
         query("SET ROLE ae_replay_writer; SELECT replay_key FROM ae_replay_private.claims;",False)
-        query((ROOT/'services/agent-work-covenant-2047/postgres-replay-resume-review.sql').read_text())
+        resume = (ROOT/'services/agent-work-covenant-2047/postgres-replay-resume-review.sql').read_text()
+        query(resume,False)
+        query("SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('%s','%s');"%(KEY,EXP),False)
+        stale_checkpoint = '0'*64
+        self.assertEqual(query(
+            f"SELECT EXISTS (SELECT 1 FROM ae_replay_private.claims WHERE replay_key = '{stale_checkpoint}');"),'f')
+        query(f"SET ae_replay_review.expected_checkpoint = '{stale_checkpoint}';\n" + resume,False)
+        query("SET ROLE ae_replay_writer; SELECT replay_key FROM ae_replay_private.claims;",False)
+        query("SET ROLE ae_replay_writer; INSERT INTO ae_replay_private.claims(replay_key,expires_at) VALUES ('%s','%s');"%('d'*64,EXP),False)
+        query(f"SET ae_replay_review.expected_checkpoint = '{KEY}';\n" + resume)
         self.assertEqual(reserve(),'f'); self.assertEqual(reserve('c'*64),'t')
         self.assertEqual(reserve('d'*64),'t')
     def test_07_invalid_key_rejected(self):
