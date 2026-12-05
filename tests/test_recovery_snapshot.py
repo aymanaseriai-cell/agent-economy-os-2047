@@ -5,13 +5,17 @@ deployed byte parity, historical database backup, or release authorization.
 Intentional archive edits require a reviewed manifest update.
 """
 import hashlib
+from html.parser import HTMLParser
 from pathlib import Path
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED = {
-    "recovery/floot/README.md": "34614176f0a5175e49bf9c1dd54ed355001ad683",
+    "recovery/floot/README.md": "57bbf3c80429607b509e120d551d76aaad918d51",
+    "recovery/floot/helpers/recoveryDemo.spec.tsx": "cca9fbd2908260d3dfefeb53d6e238375315f1e1",
+    "recovery/floot/helpers/useDebounce.spec.tsx": "c20dc5bfe98cd8fa67cf2be5a4dd5c3393e86c36",
+    "recovery/floot/helpers/useDebounce.tsx": "489e75c6afa828d145388682bca8f0f54519fb31",
     "recovery/floot/base.css": "a44b6e9e740cb1529f9e9b85d2382422dc550fe7",
     "recovery/floot/pages/_index.module.css": "715735386abebed3250b3cf5ffe8ea2e08687aa3",
     "recovery/floot/pages/_index.tsx": "0fb22dd2fd8d73787096d60e9b86152876ed56a4",
@@ -44,11 +48,46 @@ def read_regular_file(root, relative):
     return path.read_bytes()
 
 
+class PortableShape(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.csp = []
+        self.external_loads = []
+        self.forms = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a":
+            self.links.append(attrs.get("href", ""))
+        if tag == "meta" and attrs.get("http-equiv", "").lower() == "content-security-policy":
+            self.csp.append(attrs.get("content", ""))
+        if tag in {"form", "input", "textarea", "iframe", "object", "embed"}:
+            self.forms.append(tag)
+        if any(name in attrs for name in ("src", "srcset", "action", "ping")) or tag == "link":
+            self.external_loads.append(tag)
+
+
 class RecoverySnapshotTests(unittest.TestCase):
     def test_reviewed_archive_bytes(self):
         for relative, expected in sorted(EXPECTED.items()):
             with self.subTest(path=relative):
                 self.assertEqual(git_blob_id(read_regular_file(ROOT, relative)), expected)
+
+    def test_portable_recovery_keeps_free_offline_entry_contract(self):
+        html = read_regular_file(ROOT, "recovery/floot/portable.html").decode("utf-8")
+        shape = PortableShape()
+        shape.feed(html)
+        prefix = "https://github.com/aymanaseriai-cell/agent-economy-os-2047"
+        self.assertIn(prefix + "/releases/tag/v0.1.0#run-the-free-local-example", shape.links)
+        self.assertIn(prefix + "/issues/112", shape.links)
+        self.assertTrue(all(x == "#demo" or x == prefix or x.startswith(prefix + "/") for x in shape.links))
+        self.assertFalse(any("service-request" in x or "checkout" in x or "payment" in x for x in shape.links))
+        self.assertEqual(shape.forms, [])
+        self.assertEqual(shape.external_loads, [])
+        self.assertEqual(len(shape.csp), 1)
+        directives = {part.strip() for part in shape.csp[0].split(";")}
+        self.assertTrue({"default-src 'none'", "form-action 'none'", "base-uri 'none'"} <= directives)
 
     def test_digest_detects_changes(self):
         self.assertEqual(git_blob_id(b""), "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391")
