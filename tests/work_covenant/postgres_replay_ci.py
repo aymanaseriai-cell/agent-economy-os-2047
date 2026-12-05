@@ -77,4 +77,65 @@ ROLLBACK;
         self.assertEqual(query(
             f"SELECT EXISTS (SELECT 1 FROM ae_replay_private.claims WHERE replay_key IN ('{before}','{after}'));"),
             'f')  # The fixture never persists.
+    def test_09_logical_restore_into_separate_disposable_databases(self):
+        assert (os.environ.get('PGHOST'), os.environ.get('PGPORT'), os.environ.get('PGUSER'),
+                os.environ.get('PGDATABASE'), os.environ.get('PGPASSWORD')) == (
+                '127.0.0.1','5432','replay_ci','replay91_ci','disposable_ci_only'), 'disposable service required'
+        primary, stale, current = 'replay91_ci','replay91_restore_stale_ci','replay91_restore_current_ci'
+        a,b,c = '1'*64,'2'*64,'3'*64
+        db_root=ROOT/'services/agent-work-covenant-2047'
+        cols='replay_key, expires_at, claimed_at'
+        export=f'COPY (SELECT {cols} FROM ae_replay_private.claims ORDER BY replay_key) TO STDOUT WITH (FORMAT csv);'
+        import_rows=f'COPY ae_replay_private.claims ({cols}) FROM STDIN WITH (FORMAT csv);'
+        role_bootstrap='CREATE ROLE ae_replay_writer NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT NOBYPASSRLS;'
+        bootstrap=(db_root/'postgres-replay-review.sql').read_text()
+        self.assertEqual(bootstrap.count(role_bootstrap),1)
+        pause=(db_root/'postgres-replay-pause-review.sql').read_text()
+        resume=(db_root/'postgres-replay-resume-review.sql').read_text()
+
+        def run(db, sql, content=None, expected_error=None):
+            assert db in (primary,stale,current)
+            env={k:v for k,v in os.environ.items() if not k.startswith('PG')}
+            env.update(PGPASSWORD='disposable_ci_only',PGCONNECT_TIMEOUT='4')
+            cmd=['psql','-X','-qAt','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p','5432','-U','replay_ci','-d',db,'-c',sql]
+            result=subprocess.run(cmd,input=content,capture_output=True,timeout=15,env=env)
+            if expected_error:
+                self.assertNotEqual(result.returncode,0)
+                self.assertIn(expected_error.encode(),result.stderr)
+            elif result.returncode:
+                self.fail('disposable restore command failed: '+result.stderr.decode(errors='replace'))
+            return result.stdout
+
+        self.assertEqual(run(primary,'SELECT current_database();').strip(),primary.encode())
+        self.assertEqual(reserve(a),'t')
+        earlier=run(primary,export)
+        self.assertIn(a.encode(),earlier)
+        self.assertNotIn(b.encode(),earlier)
+        self.assertEqual(reserve(b),'t')
+        authoritative=run(primary,export)
+        self.assertIn(b.encode(),authoritative)
+        self.assertNotEqual(earlier,authoritative)
+        made=[]
+        try:
+            for target,snapshot in ((stale,earlier),(current,authoritative)):
+                run(primary,f'CREATE DATABASE {target} TEMPLATE template0')
+                made.append(target)
+                self.assertEqual(run(target,'SELECT current_database();').strip(),target.encode())
+                run(target,bootstrap.replace(role_bootstrap,'',1))
+                run(target,pause)
+                run(target,import_rows,snapshot)
+                self.assertEqual(run(target,export),snapshot)
+                run(target,"SET ROLE ae_replay_writer; SELECT replay_key FROM ae_replay_private.claims;",expected_error='permission denied')
+            resume_with_checkpoint=f"SET ae_replay_review.expected_checkpoint = '{b}';\n"+resume
+            run(stale,resume_with_checkpoint,expected_error='replay_continuity_not_confirmed')
+            run(stale,f"SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('{c}','{EXP}');",expected_error='permission denied')
+            self.assertEqual(run(stale,export),earlier)
+            self.assertEqual(run(current,export),authoritative)  # reconcile every fixture tuple before resume
+            run(current,resume_with_checkpoint)
+            self.assertEqual(run(current,f"SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('{b}','{EXP}');").strip(),b'f')
+            self.assertEqual(run(current,f"SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('{c}','{EXP}');").strip(),b't')
+            self.assertEqual(run(primary,export),authoritative)  # the restore never changes the source
+        finally:
+            for target in reversed(made):
+                run(primary,f'DROP DATABASE {target}')
 if __name__=='__main__': unittest.main(verbosity=2)
