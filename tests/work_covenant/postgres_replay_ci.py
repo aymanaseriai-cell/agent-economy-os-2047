@@ -43,4 +43,29 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(reserve('d'*64),'t')
     def test_07_invalid_key_rejected(self):
         query("SET ROLE ae_replay_writer; SELECT ae_replay_private.reserve('bad','%s');"%EXP,False)
+    def test_08_stale_snapshot_fails_checkpoint_gate(self):
+        # Synthetic snapshots in the disposable database only; never restore
+        # or route requests to a real ledger in this test.
+        before, after = 'e' * 64, 'f' * 64
+        rows = query(f"""
+BEGIN;
+SET LOCAL ROLE ae_replay_writer;
+SELECT ae_replay_private.reserve('{before}', '{EXP}');
+RESET ROLE;
+CREATE TEMP TABLE review_stale_keys ON COMMIT DROP AS
+  SELECT replay_key FROM ae_replay_private.claims;
+SET LOCAL ROLE ae_replay_writer;
+SELECT ae_replay_private.reserve('{after}', '{EXP}');
+RESET ROLE;
+SELECT EXISTS (SELECT 1 FROM review_stale_keys WHERE replay_key = '{before}');
+SELECT EXISTS (SELECT 1 FROM review_stale_keys WHERE replay_key = '{after}');
+SELECT EXISTS (SELECT 1 FROM ae_replay_private.claims WHERE replay_key = '{after}');
+ROLLBACK;
+""").splitlines()
+        # Both writes succeeded in the fixture. The stale copy looks populated,
+        # but a required checkpoint obtained independently is absent.
+        self.assertEqual(rows, ['t', 't', 't', 'f', 't'])
+        self.assertEqual(query(
+            f"SELECT EXISTS (SELECT 1 FROM ae_replay_private.claims WHERE replay_key IN ('{before}','{after}'));"),
+            'f')  # The fixture never persists.
 if __name__=='__main__': unittest.main(verbosity=2)
