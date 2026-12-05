@@ -163,4 +163,29 @@ ROLLBACK;
         finally:
             for target in reversed(made):
                 run(primary,f'DROP DATABASE {target}')
+    def test_10_manifest_independent_reference_and_timezone(self):
+        # Independent Python calculation from the authoritative disposable fixture.
+        # Do not obtain the expected digest from the same SQL manifest function.
+        import hashlib
+        from datetime import datetime
+        epoch = datetime(1970,1,1)
+        def micros(value):
+            delta = datetime.fromisoformat(value) - epoch
+            return delta.days*86400000000 + delta.seconds*1000000 + delta.microseconds
+        rows = query("""
+SET TIME ZONE 'UTC';
+SET DateStyle TO 'ISO, YMD';
+SELECT replay_key, expires_at AT TIME ZONE 'UTC', claimed_at AT TIME ZONE 'UTC'
+FROM ae_replay_private.claims ORDER BY replay_key COLLATE "C";
+""").splitlines()
+        self.assertGreater(len(rows),0)
+        chain = hashlib.sha256(b'agent-economy.replay-ledger.manifest.v1').digest()
+        for row in rows:
+            key, expiry, claimed = row.split('|')
+            framed = f"{key}|{micros(expiry)}|{micros(claimed)}\n".encode('utf-8')
+            chain = hashlib.sha256(chain + framed).digest()
+        expected = f"{len(rows)}|{chain.hex()}"
+        self.assertEqual(query(MANIFEST_QUERY), expected)
+        self.assertEqual(query("SET TIME ZONE 'Pacific/Honolulu'; " + MANIFEST_QUERY), expected)
+        self.assertEqual(query("SET TIME ZONE 'Asia/Kathmandu'; " + MANIFEST_QUERY), expected)
 if __name__=='__main__': unittest.main(verbosity=2)
