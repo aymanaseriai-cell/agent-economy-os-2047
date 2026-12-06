@@ -79,3 +79,15 @@ The [Dec 1 n8n announcement](https://community.n8n.io/t/new-in-n8n-self-healing-
 The author's [n8n Community post of Nov 30, updated by a participant Dec 6](https://community.n8n.io/t/pipedream-n8n-migration-gotchas-what-s-omitted-from-the-export-how-to-catch-silent-behavioral-drift/331940) advertises a free client-side export analyzer and an open-source local CLI for replaying redacted HTTP/webhook runs and comparing business side effects. These are author-described capabilities, not independently reproduced results. This is a competing supplier's offer, not a buyer request; the Dec 6 reply is technical advice, not willingness to pay.
 
 **Capital allocation decision:** No investment in a Pipedream export analyzer, migration converter or generic replay-diff product on this evidence. The existing Buyer Gate experiment must establish incremental recipient-controlled acceptance value over the operator's chosen comparison tooling, not merely detect duplicates or missing outputs. Keep the Dec 9 decision and outreach pause; no broad Pipedream search reopened, no new build, pricing or payment. If the buyer's current method reaches the same decisions within the existing time threshold, stop that segment. No independent customer acceptance or revenue established.
+
+## Recurring support-cost gate · 2026-12-06 UTC
+
+Illustrative sensitivity, not a price, forecast, target guarantee or observed margin. Normalize one hypothetical paid month to 100 revenue units, and use 1 unit per minute of provider delivery/support labor only to expose the sensitivity. Non-labor direct costs include payment and hosting overhead in this model. Max provider minutes = (revenue × (1 − required contribution fraction) − non-labor direct cost) ÷ labor units/minute. A negative result means unattainable even with zero minutes. Setup must be included on the first month, or shown separately with an explicit and evidenced amortization horizon. Acquisition time and fixed overhead are tracked separately; contribution is not net profit.
+
+| Direct non-labor units | Max minutes at 50% | Max minutes at 75% | Contribution at 20 minutes | Contribution at 40 minutes |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 50 | 25 | 80% | 60% |
+| 15 | 35 | 10 | 65% | 45% |
+| 30 | 20 | Unattainable | 50% | 30% |
+
+At the first consensual blinded trial, measure buyer setup/review time and provider setup/support time separately; measure exception work if it occurs. No observation of paying customers, support cost, price or recurring demand yet. Keep the existing independent-value stop condition; do not treat a useful but support-heavy one-off as a scalable subscription. Do not build subscription or automated acquisition before a paid, lawful offer and repeat use with measured delivery costs. No new outreach or spend.
