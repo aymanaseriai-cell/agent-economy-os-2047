@@ -213,8 +213,8 @@ BEGIN
     FROM generate_series(1, 100000 - n) AS g(i);
   SELECT m.claim_count, m.digest_hex INTO STRICT n, digest
     FROM ae_replay_private.review_manifest_v1() AS m;
-  IF n <> 100000 OR digest IS NULL OR digest !~ '^[0-9a-f]{64}
- THEN
+  IF n <> 100000 OR digest IS NULL OR length(digest) <> 64
+     OR digest ~ '[^0-9a-f]' THEN
     RAISE EXCEPTION 'manifest boundary failed';
   END IF;
   BEGIN
