@@ -188,4 +188,54 @@ FROM ae_replay_private.claims ORDER BY replay_key COLLATE "C";
         self.assertEqual(query(MANIFEST_QUERY), expected)
         self.assertEqual(query("SET TIME ZONE 'Pacific/Honolulu'; " + MANIFEST_QUERY), expected)
         self.assertEqual(query("SET TIME ZONE 'Asia/Kathmandu'; " + MANIFEST_QUERY), expected)
+    def test_11_manifest_capacity_boundary_and_nonfinite_claimed_at(self):
+        # Synthetic rows only, in the exact disposable CI service. Roll back
+        # the entire exercise; never truncate or reset the existing ledger.
+        assert (os.environ.get('PGHOST'), os.environ.get('PGPORT'), os.environ.get('PGUSER'),
+                os.environ.get('PGDATABASE'), os.environ.get('PGPASSWORD')) == (
+                '127.0.0.1','5432','replay_ci','replay91_ci','disposable_ci_only'), 'disposable service required'
+        baseline = query(MANIFEST_QUERY)
+        query("""
+BEGIN;
+SET LOCAL statement_timeout = '15s';
+DO $test$
+DECLARE
+  n bigint;
+  digest text;
+BEGIN
+  SELECT count(*) INTO n FROM ae_replay_private.claims;
+  IF n < 1 OR n >= 100000 THEN
+    RAISE EXCEPTION 'unexpected synthetic fixture size';
+  END IF;
+  INSERT INTO ae_replay_private.claims(replay_key, expires_at, claimed_at)
+    SELECT lpad(to_hex(i), 64, '0'), '2026-11-19T12:05:00Z'::timestamptz,
+           '2026-11-19T12:00:00Z'::timestamptz
+    FROM generate_series(1, 100000 - n) AS g(i);
+  SELECT m.claim_count, m.digest_hex INTO STRICT n, digest
+    FROM ae_replay_private.review_manifest_v1() AS m;
+  IF n <> 100000 OR digest IS NULL OR length(digest) <> 64
+     OR digest ~ '[^0-9a-f]' THEN
+    RAISE EXCEPTION 'manifest boundary failed';
+  END IF;
+  BEGIN
+    INSERT INTO ae_replay_private.claims(replay_key, expires_at)
+      VALUES (repeat('9',64), '2026-11-19T12:05:00Z');
+    PERFORM * FROM ae_replay_private.review_manifest_v1();
+    RAISE EXCEPTION 'unexpected manifest success above cap';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'replay_manifest_limit_or_invalid_time' THEN RAISE; END IF;
+  END;
+  BEGIN
+    UPDATE ae_replay_private.claims SET claimed_at = 'infinity'::timestamptz
+      WHERE replay_key = lpad(to_hex(1),64,'0');
+    PERFORM * FROM ae_replay_private.review_manifest_v1();
+    RAISE EXCEPTION 'unexpected nonfinite timestamp success';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'replay_manifest_limit_or_invalid_time' THEN RAISE; END IF;
+  END;
+END;
+$test$;
+ROLLBACK;
+""")
+        self.assertEqual(query(MANIFEST_QUERY), baseline)
 if __name__=='__main__': unittest.main(verbosity=2)
