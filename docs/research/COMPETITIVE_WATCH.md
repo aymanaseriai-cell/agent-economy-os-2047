@@ -91,3 +91,18 @@ Illustrative sensitivity, not a price, forecast, target guarantee or observed ma
 | 30 | 20 | Unattainable | 50% | 30% |
 
 At the first consensual blinded trial, measure buyer setup/review time and provider setup/support time separately; measure exception work if it occurs. No observation of paying customers, support cost, price or recurring demand yet. Keep the existing independent-value stop condition; do not treat a useful but support-heavy one-off as a scalable subscription. Do not build subscription or automated acquisition before a paid, lawful offer and repeat use with measured delivery costs. No new outreach or spend.
+
+## Cash collection feasibility gate · 2026-12-06 UTC
+
+Founder stretch target: more than USD 10,000 actually collected by Jan 6. Using the existing unvalidated internal $600 scenario (not an offer), 17 fully paid engagements would collect $10200. Illustrative funnel sensitivity below is required opportunity volume at assumed realized paid-conversion fractions, not a probability forecast, contact quota or existing pipeline. A qualified opportunity must meet the existing decision-owner, workflow, timing and unmet-need criteria; conversion here means cash received by the deadline, not a reply, opt-in or signed invoice.
+
+| Assumed qualified-to-collected fraction | Minimum qualified opportunities at that fraction |
+| ---: | ---: |
+| 10% | 170 |
+| 20% | 85 |
+| 30% | 57 |
+| 50% | 34 |
+
+At hypothetical 4–6 provider hours per engagement, delivery alone requires 68–102 hours, excluding acquisition, approvals, onboarding, rework and collection. After Dec 9 02:00 UTC, there are approximately 28 calendar days until Jan 6 02:00 UTC (illustrative comparison cutoff), implying about 2.4–3.6 delivery hours/day even before those other costs. Available autonomous delivery hours, close time and payment lag are not established. Even a high-value engagement cannot count if payment arrives after the deadline. No evidence supports the necessary opportunity volume, conversion, capacity or clearance today.
+
+**Decision:** Do not scale acquisition or change pricing to satisfy arithmetic. At the existing Dec 9 checkpoint apply the documented stop rule; if an alternative is justified, compare evidenced demand, budget, collection lead time and actual delivery capacity, one alternative at a time. Measure these on the first permitted independent evaluation before extrapolation. Preserve #98, founder approval, zero additional spend and no automatic outreach. This is a research-only feasibility bound, not a revenue prediction or new sales motion.
