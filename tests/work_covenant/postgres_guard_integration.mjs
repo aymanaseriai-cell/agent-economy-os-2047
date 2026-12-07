@@ -101,3 +101,33 @@ test('configured server context and real restricted PostgreSQL adapter compose e
   await assert.rejects(verify(c.user_id,body),/replay_detected_or_store_unavailable/);
  }finally{await pool.end();}
 });
+
+import {createPostgresChallengeResolver} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('persistent registry: independent reader, signed proof, repeat and revocation',async()=>{
+ // This file is guarded above against any non-disposable host/database/login.
+ const sql=readFileSync(new URL('../../services/agent-work-covenant-2047/postgres-challenge-registry-review.sql',import.meta.url),'utf8');
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1'],{input:sql,timeout:10000,stdio:'pipe'});
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1','-c',"CREATE ROLE registry_app_ci LOGIN PASSWORD 'disposable_registry_ci_only' NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT NOBYPASSRLS; GRANT ae_challenge_reader TO registry_app_ci;"],{timeout:10000,stdio:'pipe'});
+ const registry=new pg.Pool({...config,user:'registry_app_ci',password:'disposable_registry_ci_only'});
+ const owner=new pg.Pool({...config,user:'replay_ci',password:'disposable_ci_only'});
+ const replay=makePool();
+ try{
+  const {input,sign}=await fixture('pg-persistent-registry');
+  const now=Math.floor(Date.now()/1000)*1000,iso=t=>new Date(t).toISOString().replace('.000Z','Z');
+  const e={...input.envelope,issued_at:iso(now-1000),expires_at:iso(now+120000)};
+  const id='synthetic-persistent-ci';
+  await owner.query('INSERT INTO ae_challenge_private.registered_challenges(nonce,user_id,contract_id,audience,task_id,public_key_b64url,issued_at,expires_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[e.nonce,id,e.contract_id,e.audience,e.task_id,input.trusted_public_key_b64url,e.issued_at,e.expires_at]);
+  await assert.rejects(replay.query('SELECT nonce FROM ae_challenge_private.registered_challenges'),/permission denied/);
+  await assert.rejects(registry.query('UPDATE ae_challenge_private.registered_challenges SET revoked_at=now()'),/permission denied/);
+  await assert.rejects(registry.query('SELECT ae_replay_private.reserve($1,$2)', ['a'.repeat(64),e.expires_at]),/permission denied/);
+  const resolveContext=createPostgresChallengeResolver(registry);
+  const verify=createServerBoundWorkVerifier({pool:replay,resolveContext});
+  const body={contract:input.contract,contract_id:input.contract_id,submission:input.submission,envelope:e,signature_b64url:await sign(e)};
+  await assert.rejects(verify('wrong-user',body),/registered_challenge_required/);
+  const receipt=await verify(id,body);assert.equal(receipt.status,'single_use_proof_reference_accepted');
+  await assert.rejects(verify(id,body),/replay_detected_or_store_unavailable/);
+  await owner.query('UPDATE ae_challenge_private.registered_challenges SET revoked_at=now() WHERE nonce=$1',[e.nonce]);
+  assert.equal(await resolveContext(id,e.nonce),null);
+  await assert.rejects(verify(id,body),/registered_challenge_required/);
+ }finally{await Promise.all([registry.end(),owner.end(),replay.end()]);}
+});
