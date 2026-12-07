@@ -1,0 +1,25 @@
+// Review-only application boundary. No endpoint, network setup or credentials.
+// authenticatedUserId MUST come from verified server authentication, never request JSON.
+// resolveContext MUST read an independently registered, authorized challenge for that
+// principal and nonce, not derive it from the submitted envelope or client metadata.
+// The caller owns a dedicated restricted pool; never substitute an admin connection.
+import {normalizeEnvelope,verifyChallengeBoundWork} from './challenge_guard.mjs';
+import {createPostgresReplayStore} from './postgres-replay-store.mjs';
+const fields=['contract','contract_id','submission','envelope','signature_b64url'];
+export function createServerBoundWorkVerifier({pool,resolveContext}={}){
+ if(typeof resolveContext!=='function')throw Error('trusted_context_resolver_required');
+ const reserveReplayKey=createPostgresReplayStore(pool);
+ return async function verify(authenticatedUserId,body){
+  if(typeof authenticatedUserId!=='string'||!authenticatedUserId.trim())throw Error('authenticated_principal_required');
+  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==fields.length||!fields.every(k=>Object.hasOwn(body,k)))throw Error('invalid_work_request');
+  const envelope=normalizeEnvelope(body.envelope);
+  // Take a snapshot before the asynchronous lookup. HTTP JSON inputs only.
+  const input=structuredClone({contract:body.contract,contract_id:body.contract_id,submission:body.submission,envelope,signature_b64url:body.signature_b64url});
+  const c=await resolveContext(authenticatedUserId,envelope.nonce);
+  if(!c||c.user_id!==authenticatedUserId||c.contract_id!==input.contract_id||
+    c.audience!==envelope.audience||c.task_id!==envelope.task_id||c.nonce!==envelope.nonce||
+    typeof c.public_key_b64url!=='string')throw Error('registered_challenge_required');
+  return verifyChallengeBoundWork({...input,trusted_public_key_b64url:c.public_key_b64url,
+    expected_audience:c.audience,expected_task_id:c.task_id,expected_nonce:c.nonce,reserveReplayKey});
+ };
+}
