@@ -143,3 +143,50 @@ export function createSupabaseAuthenticatedWorkVerifier({auth,pool,issuer,sessio
   return verifyAtomic(original.userId,body);
  };
 }
+
+// Requires a separately provisioned, trusted session-check pool. Never grant
+// the application broad access to the provider-managed auth schema.
+// The pool's role and RLS must be independently reviewed before activation.
+// No tokens, refresh tokens or row contents are returned.
+export function createPostgresSessionChecker(sessionPool){
+ if(!sessionPool||typeof sessionPool.query!=='function')throw Error('session_pool_required');
+ return async function sessionActive(identity){
+  if(!identity||typeof identity.userId!=='string'||typeof identity.sessionId!=='string'||
+     !uuid.test(identity.userId)||!uuid.test(identity.sessionId)||
+     !Number.isSafeInteger(identity.expiresAt)||identity.expiresAt<=Math.floor(Date.now()/1000))return false;
+  const r=await sessionPool.query(
+   `SELECT EXISTS (SELECT 1 FROM auth.sessions WHERE id=$1::uuid AND user_id=$2::uuid
+      AND (not_after IS NULL OR not_after>statement_timestamp())) AS active`,
+   [identity.sessionId,identity.userId]);
+  if(r?.command!=='SELECT'||r.rows?.length!==1||typeof r.rows[0].active!=='boolean')throw Error('invalid_session_check_response');
+  return r.rows[0].active;
+ };
+}
+// Administrative issuance boundary, never wire to arbitrary HTTP input.
+// Both identity and assignment must be independently approved by the server.
+// issuerPool is a dedicated INSERT-only registry role, not the verifier pool.
+// Does not create a user, sign a challenge, or grant permission by itself.
+export function createTrustedChallengeRegistrar({issuerPool,sessionActive}={}){
+ if(!issuerPool||typeof issuerPool.query!=='function'||typeof sessionActive!=='function')throw Error('trusted_issuer_required');
+ return async function register(identity,assignment){
+  if(!identity||typeof identity.userId!=='string'||!uuid.test(identity.userId)||
+    typeof identity.sessionId!=='string'||!uuid.test(identity.sessionId)||
+    !Number.isSafeInteger(identity.expiresAt)||identity.expiresAt<=Math.floor(Date.now()/1000))throw Error('verified_identity_required');
+  if(!assignment||typeof assignment!=='object'||Array.isArray(assignment)||
+    Object.keys(assignment).length!==contextFields.length||
+    !contextFields.every(k=>Object.hasOwn(assignment,k)&&typeof assignment[k]==='string')||
+    assignment.user_id!==identity.userId)throw Error('approved_assignment_required');
+  const c=Object.freeze({...assignment});
+  const identitySnapshot=Object.freeze({userId:identity.userId,sessionId:identity.sessionId,expiresAt:identity.expiresAt});
+  const resolver=createConfiguredChallengeResolver(JSON.stringify([c]));
+  if(!(await resolver(c.user_id,c.nonce))||Date.parse(c.expires_at)>identitySnapshot.expiresAt*1000)throw Error('invalid_assignment_window');
+  if(await sessionActive(identitySnapshot)!==true)throw Error('active_session_required');
+  if(Date.now()>=Date.parse(c.expires_at)||Math.floor(Date.now()/1000)>=identitySnapshot.expiresAt)throw Error('invalid_assignment_window');
+  const r=await issuerPool.query(
+   `INSERT INTO ae_challenge_private.registered_challenges
+    (user_id,contract_id,audience,task_id,nonce,public_key_b64url,issued_at,expires_at)
+    VALUES ($1,$2,$3,$4,$5,$6,$7::timestamptz,$8::timestamptz)`,contextFields.map(k=>c[k]));
+  if(r?.command!=='INSERT'||r.rowCount!==1)throw Error('registry_insert_unconfirmed');
+  return Object.freeze({registered:true,nonce:c.nonce,expires_at:c.expires_at});
+ };
+}
