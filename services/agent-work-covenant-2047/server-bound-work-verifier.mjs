@@ -80,7 +80,7 @@ export function createPostgresChallengeResolver(registryPool){
 // and replay-writer memberships, no registry mutation or ledger administration.
 // Every registry revocation must use the migration's nonce-locking trigger.
 // The initial lookup is a snapshot; the final lookup under the lock is decisive.
-export function createAtomicPostgresWorkVerifier(pool,{authorizeContext,requiredSessionId}={}){
+export function createAtomicPostgresWorkVerifier(pool,{authorizeContext,requiredSessionId,functionOnly=false}={}){
  if(requiredSessionId!==undefined&&(typeof requiredSessionId!=='string'||!uuid.test(requiredSessionId)))throw Error('invalid_required_session');
  if(authorizeContext!==undefined&&typeof authorizeContext!=='function')throw Error('invalid_context_authorizer');
  if(!pool||typeof pool.connect!=='function')throw Error('replay_pool_required');
@@ -105,7 +105,7 @@ export function createAtomicPostgresWorkVerifier(pool,{authorizeContext,required
    }
    if(authorizeContext!==undefined&&await authorizeContext(fresh)!==true)throw Error('session_context_not_authorized');
    if(expiry!==c.expires_at||Date.now()>=Date.parse(expiry))throw Error('registered_challenge_expired');
-   const r=await client.query('SELECT ae_replay_private.reserve($1::text,$2::timestamptz) AS reserved',[key,expiry]);
+   const r=await client.query(functionOnly?'SELECT ae_reservation_private.reserve($1::text,$2::timestamptz) AS reserved':'SELECT ae_replay_private.reserve($1::text,$2::timestamptz) AS reserved',[key,expiry]);
    if(r?.command!=='SELECT'||r.rows?.length!==1||typeof r.rows[0].reserved!=='boolean')throw Error('invalid_replay_store_response');
    await command('COMMIT','COMMIT');reusable=true;return r.rows[0].reserved;
   }catch(e){try{await client.query('ROLLBACK')}catch{}throw e}
@@ -144,7 +144,7 @@ export function createSupabaseAuthenticatedWorkVerifier({auth,pool,issuer,sessio
  const authenticate=createVerifiedSupabaseIdentityResolver({auth,issuer,sessionActive});
  return async function verify(accessToken,body){
   const original=await authenticate(accessToken);
-  const verifyAtomic=createAtomicPostgresWorkVerifier(pool,{requiredSessionId:original.sessionId,authorizeContext:async context=>{
+  const verifyAtomic=createAtomicPostgresWorkVerifier(pool,{functionOnly:true,requiredSessionId:original.sessionId,authorizeContext:async context=>{
    const fresh=await authenticate(accessToken);
    return fresh.userId===original.userId&&fresh.sessionId===original.sessionId&&context.user_id===fresh.userId;
   }});
