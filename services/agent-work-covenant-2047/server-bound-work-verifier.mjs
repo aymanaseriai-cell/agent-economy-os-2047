@@ -120,25 +120,28 @@ export function createAtomicPostgresWorkVerifier(pool,{authorizeContext,required
 // No token/metadata logging, no user-supplied signer or registration endpoint.
 // Recheck immediately before reservation; not a cross-system atomic Auth revoke.
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
-export function createSupabaseAuthenticatedWorkVerifier({auth,pool,issuer,sessionActive}={}){
+export function createVerifiedSupabaseIdentityResolver({auth,issuer,sessionActive}={}){
  if(!auth||typeof auth.getClaims!=='function'||typeof auth.getUser!=='function'||typeof sessionActive!=='function')
   throw Error('trusted_auth_and_session_checker_required');
  if(typeof issuer!=='string'||!/^https:\/\/[a-z0-9-]+\.supabase\.co\/auth\/v1$/.test(issuer))throw Error('invalid_pinned_issuer');
- async function authenticate(token){
+ return async function authenticate(token){
   if(typeof token!=='string'||token.length>16384||!(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)))throw Error('invalid_access_token');
   const claimsResult=await auth.getClaims(token);
   const c=claimsResult?.data?.claims;
   if(claimsResult?.error||!c||c.iss!==issuer||
    !(c.aud==='authenticated'||(Array.isArray(c.aud)&&c.aud.includes('authenticated')))||
-   c.role!=='authenticated'||!uuid.test(c.sub)||!uuid.test(c.session_id)||
+   c.role!=='authenticated'||typeof c.sub!=='string'||typeof c.session_id!=='string'||!uuid.test(c.sub)||!uuid.test(c.session_id)||
    !Number.isSafeInteger(c.exp)||c.exp<=Math.floor(Date.now()/1000))throw Error('invalid_verified_claims');
-  const result=await auth.getUser(token),u=result?.data?.user;
-  if(result?.error||!u||u.id!==c.sub||u.role!=='authenticated'||u.is_anonymous!==false||
-     u.app_metadata?.ae_rebuild_preview!==true)throw Error('server_grant_required');
   const identity=Object.freeze({userId:c.sub,sessionId:c.session_id,expiresAt:c.exp});
-  if(await sessionActive(identity)!==true)throw Error('active_session_required');
+  const result=await auth.getUser(token),u=result?.data?.user;
+  if(result?.error||!u||u.id!==identity.userId||u.role!=='authenticated'||u.is_anonymous!==false||
+     u.app_metadata?.ae_rebuild_preview!==true)throw Error('server_grant_required');
+  if(await sessionActive(identity)!==true||identity.expiresAt<=Math.floor(Date.now()/1000))throw Error('active_session_required');
   return identity;
- }
+ };
+}
+export function createSupabaseAuthenticatedWorkVerifier({auth,pool,issuer,sessionActive}={}){
+ const authenticate=createVerifiedSupabaseIdentityResolver({auth,issuer,sessionActive});
  return async function verify(accessToken,body){
   const original=await authenticate(accessToken);
   const verifyAtomic=createAtomicPostgresWorkVerifier(pool,{requiredSessionId:original.sessionId,authorizeContext:async context=>{
@@ -193,5 +196,35 @@ export function createTrustedChallengeRegistrar({issuerPool,sessionActive}={}){
     VALUES ($1,$2,$3,$4,$5,$6,$7::timestamptz,$8::timestamptz,$9::uuid)`,[...contextFields.map(k=>c[k]),identitySnapshot.sessionId]);
   if(r?.command!=='INSERT'||r.rowCount!==1)throw Error('registry_insert_unconfirmed');
   return Object.freeze({registered:true,nonce:c.nonce,expires_at:c.expires_at});
+ };
+}
+
+// Review-only issuance service. The only client-controlled selector is an
+// opaque assignment ID. A trusted server resolver must authorize that specific
+// assignment for the verified user/session; it must not echo client input or
+// invent signer keys. Never expose raw registrar or role credentials.
+// No provider writes occur until the current session and assignment are checked.
+export function createSupabaseChallengeIssuer({auth,issuer,sessionActive,issuerPool,resolveAssignment}={}){
+ if(typeof resolveAssignment!=='function')throw Error('trusted_assignment_resolver_required');
+ const authenticate=createVerifiedSupabaseIdentityResolver({auth,issuer,sessionActive});
+ const register=createTrustedChallengeRegistrar({issuerPool,sessionActive});
+ const keys=['contract_id','audience','task_id','public_key_b64url'];
+ return async function issue(accessToken,assignmentId){
+  if(typeof assignmentId!=='string'||!(/^[A-Za-z0-9_-]{1,128}$/.test(assignmentId)))throw Error('invalid_assignment_id');
+  const first=await authenticate(accessToken);
+  const a=await resolveAssignment(first,assignmentId);
+  if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).length!==keys.length||
+    !keys.every(k=>Object.hasOwn(a,k)&&typeof a[k]==='string'))throw Error('approved_assignment_required');
+  const approved=Object.freeze(Object.fromEntries(keys.map(k=>[k,a[k]])));
+  const fresh=await authenticate(accessToken);
+  if(fresh.userId!==first.userId||fresh.sessionId!==first.sessionId)throw Error('identity_changed');
+  const now=Math.floor(Date.now()/1000);
+  const expiry=Math.min(now+120,first.expiresAt,fresh.expiresAt);
+  if(expiry-now<10)throw Error('insufficient_session_lifetime');
+  const iso=s=>new Date(s*1000).toISOString().replace('.000Z','Z');
+  const c={...approved,user_id:fresh.userId,nonce:crypto.randomUUID().replace(/-/g,''),issued_at:iso(now),expires_at:iso(expiry)};
+  const receipt=await register(fresh,c);
+  // No session ID, token, or server credentials are returned.
+  return Object.freeze({...receipt,contract_id:c.contract_id,audience:c.audience,task_id:c.task_id,issued_at:c.issued_at});
  };
 }
