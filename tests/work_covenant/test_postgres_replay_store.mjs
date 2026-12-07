@@ -207,3 +207,28 @@ test('Supabase boundary requires trusted session checker and pinned issuer',asyn
  assert.throws(()=>createSupabaseAuthenticatedWorkVerifier({auth:f.auth,pool:f.pool,issuer:f.issuer}),/trusted_auth_and_session_checker_required/);
  assert.throws(()=>createSupabaseAuthenticatedWorkVerifier({auth:f.auth,pool:f.pool,issuer:'https://untrusted.example',sessionActive:f.sessionActive}),/invalid_pinned_issuer/);
 });
+
+import {createPostgresSessionChecker,createTrustedChallengeRegistrar} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('session checker uses only pinned user and session parameters',async()=>{
+ const userId='11111111-1111-4111-8111-111111111111',sessionId='22222222-2222-4222-8222-222222222222';
+ let calls=0;const check=createPostgresSessionChecker({async query(q,p){calls++;assert.match(q,/FROM auth.sessions/);assert.match(q,/not_after/);assert.deepEqual(p,[sessionId,userId]);return {command:'SELECT',rows:[{active:true}]}}});
+ const identity={userId,sessionId,expiresAt:Math.floor(Date.now()/1000)+120};
+ assert.equal(await check(identity),true);assert.equal(await check({...identity,sessionId:'bad'}),false);assert.equal(await check({...identity,expiresAt:1}),false);assert.equal(calls,1);
+ const absent=createPostgresSessionChecker({query:async()=>({command:'SELECT',rows:[{active:false}]})});
+ assert.equal(await absent(identity),false);
+ const bad=createPostgresSessionChecker({query:async()=>({command:'SELECT',rows:[{active:'true'}]})});
+ await assert.rejects(bad(identity),/invalid_session_check_response/);
+});
+test('trusted registrar denies wrong identity, revoked session and unconfirmed writes',async()=>{
+ const f=await boundaryFixture(),userId='11111111-1111-4111-8111-111111111111',sessionId='22222222-2222-4222-8222-222222222222';
+ const identity={userId,sessionId,expiresAt:Math.floor(Date.now()/1000)+180};
+ const c={...f.context,user_id:userId};let calls=0,active=true,confirmed=true;
+ const register=createTrustedChallengeRegistrar({sessionActive:async()=>active,issuerPool:{async query(q,p){
+  calls++;assert.match(q,/VALUES \(\$1,\$2,\$3,\$4,\$5,\$6,\$7::timestamptz,\$8::timestamptz\)/);
+  assert.deepEqual(p,[c.user_id,c.contract_id,c.audience,c.task_id,c.nonce,c.public_key_b64url,c.issued_at,c.expires_at]);return {command:'INSERT',rowCount:confirmed?1:0};
+ }}});
+ await assert.rejects(register(identity,{...c,user_id:'other'}),/approved_assignment_required/);
+ active=false;await assert.rejects(register(identity,c),/active_session_required/);assert.equal(calls,0);
+ active=true;assert.equal((await register(identity,c)).registered,true);
+ confirmed=false;await assert.rejects(register(identity,c),/registry_insert_unconfirmed/);
+});
