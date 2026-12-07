@@ -223,3 +223,44 @@ test('private boolean session oracle via restricted login, synthetic disposable 
   assert.equal(await active(identity),false);
  }finally{await Promise.all([checker.end(),owner.end(),replay.end()]);}
 });
+
+import {createClosedStagingWorkService} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('complete closed staging composition: real restricted DB pools with synthetic Auth SDK, reconnect and logout denial',async()=>{
+ // Only the disposable CI synthetic Auth-shaped table is used.
+ const owner=new pg.Pool({...config,user:'replay_ci',password:'disposable_ci_only'});
+ const checker=()=>new pg.Pool({...config,user:'session_app_ci',password:'disposable_session_ci_only'});
+ const issuerPool=()=>new pg.Pool({...config,user:'issuer_app_ci',password:'disposable_issuer_ci_only'});
+ const userId='44444444-4444-4444-8444-444444444444',sessionId='55555555-5555-4555-8555-555555555555',other='66666666-6666-4666-8666-666666666666';
+ const issuer='https://synthetic.supabase.co/auth/v1',token='synthetic.jwt.fixture',otherToken='synthetic.other.fixture';
+ const now=Math.floor(Date.now()/1000),iso=s=>new Date(s*1000).toISOString().replace('.000Z','Z');
+ const {input,sign}=await fixture('pg-composed-closed-staging');
+ const assignmentConfig=JSON.stringify([{assignment_id:'approved-composition',user_id:userId,session_id:sessionId,contract_id:input.contract_id,
+  audience:input.envelope.audience,task_id:input.envelope.task_id,public_key_b64url:input.trusted_public_key_b64url,issued_at:iso(now-1),expires_at:iso(now+300)}]);
+ const auth={async getClaims(t){return {data:{claims:{iss:issuer,aud:'authenticated',role:'authenticated',sub:userId,session_id:t===token?sessionId:other,exp:now+180}}}},
+ async getUser(){return {data:{user:{id:userId,role:'authenticated',is_anonymous:false,app_metadata:{ae_rebuild_preview:true}}}}}};
+ let pools=[];
+ const start=()=>{pools=[checker(),issuerPool(),makePool()];return createClosedStagingWorkService({auth,issuer,sessionPool:pools[0],issuerPool:pools[1],verifierPool:pools[2],assignmentConfig})};
+ const stop=async()=>{await Promise.all(pools.map(p=>p.end()));pools=[]};
+ try{
+  await owner.query("INSERT INTO auth.sessions(id,user_id,not_after) VALUES($1,$3,now()+interval '3 minutes'),($2,$3,now()+interval '3 minutes')",[sessionId,other,userId]);
+  let service=start();const before=manifestAnchor();
+  await assert.rejects(service.issue(otherToken,'approved-composition'),/approved_assignment_required/);
+  await assert.rejects(service.issue(token,'unknown'),/approved_assignment_required/);
+  const registered=await service.issue(token,'approved-composition');
+  assert.equal(registered.registered,true);
+  const e={...input.envelope,nonce:registered.nonce,issued_at:registered.issued_at,expires_at:registered.expires_at};
+  const body={contract:input.contract,contract_id:input.contract_id,submission:input.submission,envelope:e,signature_b64url:await sign(e)};
+  await assert.rejects(service.verify(otherToken,body),/replay_store_unavailable/);
+  assert.equal(manifestAnchor(),before);
+  await stop();service=start();
+  const receipt=await service.verify(token,body);
+  assert.equal(receipt.status,'single_use_proof_reference_accepted');assert.equal(receipt.payment_verified,false);
+  await stop();service=start();
+  await assert.rejects(service.verify(token,body),/replay_detected_or_store_unavailable/);
+  const after=manifestAnchor();assert.notEqual(after,before);
+  await owner.query('DELETE FROM auth.sessions WHERE id=$1',[sessionId]);
+  await assert.rejects(service.issue(token,'approved-composition'),/active_session_required/);
+  await assert.rejects(service.verify(token,body),/active_session_required/);
+  assert.equal(manifestAnchor(),after);
+ }finally{await stop();await owner.query('DELETE FROM auth.sessions WHERE id IN ($1,$2)',[sessionId,other]);await owner.end()}
+});
