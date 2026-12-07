@@ -164,10 +164,11 @@ async function authBoundaryFixture(){
  const context={...f.context,user_id:userId};
  const c={iss:issuer,aud:'authenticated',role:'authenticated',sub:userId,session_id:sessionId,exp:Math.floor(Date.now()/1000)+120};
  const u={id:userId,role:'authenticated',is_anonymous:false,app_metadata:{ae_rebuild_preview:true},user_metadata:{}};
- let active=true,reads=0,authCalls=0,commits=0,claims=0,released;
+ let active=true,bound=true,reads=0,authCalls=0,commits=0,claims=0,released;
  const auth={async getClaims(t){assert.equal(t,token);return {data:{claims:{...c}}}},async getUser(t){assert.equal(t,token);authCalls++;return {data:{user:structuredClone(u)}}}};
  const client={async query(q,p){
   if(q.includes('pg_advisory_xact_lock'))return {command:'SELECT',rows:[{locked:''}]};
+  if(q.includes('session_id=$3::uuid')){assert.deepEqual(p,[context.nonce,userId,sessionId]);return {command:'SELECT',rows:[{bound}]}}
   if(q.includes('registered_challenges'))return {command:'SELECT',rows:[context]};
   if(q.includes('ae_replay_private.reserve')){claims++;return {command:'SELECT',rows:[{reserved:true}]}}
   if(q==='COMMIT')commits++;
@@ -176,7 +177,7 @@ async function authBoundaryFixture(){
  const pool={async query(){reads++;return {command:'SELECT',rows:[context]}},connect:async()=>client};
  const sessionActive=async identity=>{assert.equal(identity.userId,userId);assert.equal(identity.sessionId,sessionId);return active};
  const verify=createSupabaseAuthenticatedWorkVerifier({auth,pool,issuer,sessionActive});
- return {verify,token,request:f.request,c,u,pool,auth,issuer,sessionActive,setActive:x=>{active=x},get reads(){return reads},get authCalls(){return authCalls},get claims(){return claims},get commits(){return commits},get released(){return released}};
+ return {verify,token,request:f.request,c,u,pool,auth,issuer,sessionActive,setActive:x=>{active=x},setBound:x=>{bound=x},get reads(){return reads},get authCalls(){return authCalls},get claims(){return claims},get commits(){return commits},get released(){return released}};
 }
 test('Supabase boundary gets verified identity and checks active session twice',async()=>{
  const f=await authBoundaryFixture();const receipt=await f.verify(f.token,f.request);
@@ -224,11 +225,17 @@ test('trusted registrar denies wrong identity, revoked session and unconfirmed w
  const identity={userId,sessionId,expiresAt:Math.floor(Date.now()/1000)+180};
  const c={...f.context,user_id:userId};let calls=0,active=true,confirmed=true;
  const register=createTrustedChallengeRegistrar({sessionActive:async()=>active,issuerPool:{async query(q,p){
-  calls++;assert.match(q,/VALUES \(\$1,\$2,\$3,\$4,\$5,\$6,\$7::timestamptz,\$8::timestamptz\)/);
-  assert.deepEqual(p,[c.user_id,c.contract_id,c.audience,c.task_id,c.nonce,c.public_key_b64url,c.issued_at,c.expires_at]);return {command:'INSERT',rowCount:confirmed?1:0};
+  calls++;assert.match(q,/VALUES \(\$1,\$2,\$3,\$4,\$5,\$6,\$7::timestamptz,\$8::timestamptz,\$9::uuid\)/);
+  assert.deepEqual(p,[c.user_id,c.contract_id,c.audience,c.task_id,c.nonce,c.public_key_b64url,c.issued_at,c.expires_at,sessionId]);return {command:'INSERT',rowCount:confirmed?1:0};
  }}});
  await assert.rejects(register(identity,{...c,user_id:'other'}),/approved_assignment_required/);
  active=false;await assert.rejects(register(identity,c),/active_session_required/);assert.equal(calls,0);
  active=true;assert.equal((await register(identity,c)).registered,true);
  confirmed=false;await assert.rejects(register(identity,c),/registry_insert_unconfirmed/);
+});
+
+test('Auth verifier refuses context registered to another session before reservation',async()=>{
+ const f=await authBoundaryFixture();f.setBound(false);
+ await assert.rejects(f.verify(f.token,f.request),/replay_store_unavailable/);
+ assert.equal(f.claims,0);assert.equal(f.commits,0);assert.equal(f.released,true);
 });
