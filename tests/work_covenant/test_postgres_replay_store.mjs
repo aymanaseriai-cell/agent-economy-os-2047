@@ -329,3 +329,20 @@ test('runtime startup verifies independently authenticated identities and scope 
  }
  await assert.rejects(assertClosedStagingRuntimePools({...options,expectedLogins:{...expectedLogins,issuer:expectedLogins.checker}}),/invalid_runtime_login_config/);
 });
+
+import {runClosedStagingAcceptance} from '../../services/agent-work-covenant-2047/closed-staging-acceptance.mjs';
+test('acceptance runner requires isolated scope and independently observes one claim across fresh service instances',async()=>{
+ let count=0,loggedOut=false,opens=0,closes=0;
+ const readManifest=async()=>({claim_count:count,digest_hex:String(count).repeat(64)});
+ const service={async issue(t){if(loggedOut)throw Error('active_session_required');if(t==='other')throw Error('approved_assignment_required');return {registered:true}},async verify(t){if(loggedOut)throw Error('active_session_required');if(t==='other')throw Error('replay_store_unavailable');if(count)throw Error('replay_detected_or_store_unavailable');count++;return {status:'single_use_proof_reference_accepted',payment_verified:false}}};
+ const o={scope:'isolated-rebuild-synthetic-only',openService:async()=>{opens++;return {service,close:async()=>{closes++}}},readManifest,primaryToken:'primary',otherToken:'other',assignmentId:'fixture',buildSignedBody:async()=>({}),signOutPrimary:async()=>{loggedOut=true;return true}};
+ await assert.rejects(runClosedStagingAcceptance({...o,scope:'production'}),/isolated_scope_required/);assert.equal(opens,0);
+ const r=await runClosedStagingAcceptance(o);assert.equal(r.claim_delta,1);assert.equal(opens,4);assert.equal(closes,4);assert.equal(r.dependency_provenance,'operator_must_verify');
+});
+test('acceptance runner fails closed on a missing denied assignment and closes its runtime',async()=>{
+ let closed=0;
+ await assert.rejects(runClosedStagingAcceptance({scope:'isolated-rebuild-synthetic-only',primaryToken:'a',otherToken:'b',assignmentId:'x',
+ openService:async()=>({service:{issue:async()=>({registered:true}),verify:async()=>({})},close:async()=>{closed++}}),
+ readManifest:async()=>({claim_count:0,digest_hex:'0'.repeat(64)}),buildSignedBody:async()=>({}),signOutPrimary:async()=>true}),/unexpected_acceptance/);
+ assert.equal(closed,1);
+});
