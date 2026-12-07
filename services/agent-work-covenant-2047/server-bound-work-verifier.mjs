@@ -9,6 +9,9 @@ const fields=['contract','contract_id','submission','envelope','signature_b64url
 export function createServerBoundWorkVerifier({pool,resolveContext}={}){
  if(typeof resolveContext!=='function')throw Error('trusted_context_resolver_required');
  const reserveReplayKey=createPostgresReplayStore(pool);
+ return bindVerifier(resolveContext,()=>reserveReplayKey);
+}
+function bindVerifier(resolveContext,reserveForContext){
  return async function verify(authenticatedUserId,body){
   if(typeof authenticatedUserId!=='string'||!authenticatedUserId.trim())throw Error('authenticated_principal_required');
   if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).length!==fields.length||!fields.every(k=>Object.hasOwn(body,k)))throw Error('invalid_work_request');
@@ -21,7 +24,7 @@ export function createServerBoundWorkVerifier({pool,resolveContext}={}){
     c.issued_at!==envelope.issued_at||c.expires_at!==envelope.expires_at||
     typeof c.public_key_b64url!=='string')throw Error('registered_challenge_required');
   return verifyChallengeBoundWork({...input,trusted_public_key_b64url:c.public_key_b64url,
-    expected_audience:c.audience,expected_task_id:c.task_id,expected_nonce:c.nonce,reserveReplayKey});
+    expected_audience:c.audience,expected_task_id:c.task_id,expected_nonce:c.nonce,reserveReplayKey:reserveForContext(Object.freeze({...c}))});
  };
 }
 
@@ -71,4 +74,34 @@ export function createPostgresChallengeResolver(registryPool){
   if(!c||c.user_id!==userId||c.nonce!==nonce||!contextFields.every(k=>typeof c[k]==='string'))throw Error('invalid_registry_response');
   return createConfiguredChallengeResolver(JSON.stringify([Object.fromEntries(contextFields.map(k=>[k,c[k]]))]))(userId,nonce);
  };
+}
+
+// Review-only atomic reservation. The trusted pool has both restricted reader
+// and replay-writer memberships, no registry mutation or ledger administration.
+// Every registry revocation must use the migration's nonce-locking trigger.
+// The initial lookup is a snapshot; the final lookup under the lock is decisive.
+export function createAtomicPostgresWorkVerifier(pool){
+ if(!pool||typeof pool.connect!=='function')throw Error('replay_pool_required');
+ const resolveContext=createPostgresChallengeResolver(pool);
+ return bindVerifier(resolveContext,c=>async(key,expiry)=>{
+  const client=await pool.connect();let reusable=false;
+  const command=async(q,tag)=>{const r=await client.query(q);if(r?.command!==tag)throw Error('atomic_transaction_unconfirmed')};
+  try{
+   await command('BEGIN ISOLATION LEVEL READ COMMITTED','BEGIN');
+   await command("SET LOCAL statement_timeout = '5s'",'SET');
+   await command("SET LOCAL lock_timeout = '3s'",'SET');
+   await command("SET LOCAL synchronous_commit = 'on'",'SET');
+   const lock=await client.query("SELECT pg_advisory_xact_lock(hashtextextended($1::text, 2047001)) AS locked",[c.nonce]);
+   if(lock?.command!=='SELECT'||lock.rows?.length!==1)throw Error('registry_lock_unconfirmed');
+   // Separate statement after obtaining the lock: READ COMMITTED sees the
+   // latest committed revocation, not the pre-lock snapshot.
+   const fresh=await createPostgresChallengeResolver(client)(c.user_id,c.nonce);
+   if(!fresh||!contextFields.every(k=>fresh[k]===c[k]))throw Error('registered_challenge_changed');
+   if(expiry!==c.expires_at||Date.now()>=Date.parse(expiry))throw Error('registered_challenge_expired');
+   const r=await client.query('SELECT ae_replay_private.reserve($1::text,$2::timestamptz) AS reserved',[key,expiry]);
+   if(r?.command!=='SELECT'||r.rows?.length!==1||typeof r.rows[0].reserved!=='boolean')throw Error('invalid_replay_store_response');
+   await command('COMMIT','COMMIT');reusable=true;return r.rows[0].reserved;
+  }catch(e){try{await client.query('ROLLBACK')}catch{}throw e}
+  finally{client.release(!reusable)}
+ });
 }
