@@ -80,7 +80,8 @@ export function createPostgresChallengeResolver(registryPool){
 // and replay-writer memberships, no registry mutation or ledger administration.
 // Every registry revocation must use the migration's nonce-locking trigger.
 // The initial lookup is a snapshot; the final lookup under the lock is decisive.
-export function createAtomicPostgresWorkVerifier(pool,{authorizeContext}={}){
+export function createAtomicPostgresWorkVerifier(pool,{authorizeContext,requiredSessionId}={}){
+ if(requiredSessionId!==undefined&&(typeof requiredSessionId!=='string'||!uuid.test(requiredSessionId)))throw Error('invalid_required_session');
  if(authorizeContext!==undefined&&typeof authorizeContext!=='function')throw Error('invalid_context_authorizer');
  if(!pool||typeof pool.connect!=='function')throw Error('replay_pool_required');
  const resolveContext=createPostgresChallengeResolver(pool);
@@ -98,6 +99,10 @@ export function createAtomicPostgresWorkVerifier(pool,{authorizeContext}={}){
    // latest committed revocation, not the pre-lock snapshot.
    const fresh=await createPostgresChallengeResolver(client)(c.user_id,c.nonce);
    if(!fresh||!contextFields.every(k=>fresh[k]===c[k]))throw Error('registered_challenge_changed');
+   if(requiredSessionId!==undefined){
+    const binding=await client.query('SELECT EXISTS (SELECT 1 FROM ae_challenge_private.registered_challenges WHERE nonce=$1 AND user_id=$2 AND session_id=$3::uuid AND revoked_at IS NULL) AS bound',[c.nonce,c.user_id,requiredSessionId]);
+    if(binding?.command!=='SELECT'||binding.rows?.length!==1||binding.rows[0].bound!==true)throw Error('session_binding_required');
+   }
    if(authorizeContext!==undefined&&await authorizeContext(fresh)!==true)throw Error('session_context_not_authorized');
    if(expiry!==c.expires_at||Date.now()>=Date.parse(expiry))throw Error('registered_challenge_expired');
    const r=await client.query('SELECT ae_replay_private.reserve($1::text,$2::timestamptz) AS reserved',[key,expiry]);
@@ -136,7 +141,7 @@ export function createSupabaseAuthenticatedWorkVerifier({auth,pool,issuer,sessio
  }
  return async function verify(accessToken,body){
   const original=await authenticate(accessToken);
-  const verifyAtomic=createAtomicPostgresWorkVerifier(pool,{authorizeContext:async context=>{
+  const verifyAtomic=createAtomicPostgresWorkVerifier(pool,{requiredSessionId:original.sessionId,authorizeContext:async context=>{
    const fresh=await authenticate(accessToken);
    return fresh.userId===original.userId&&fresh.sessionId===original.sessionId&&context.user_id===fresh.userId;
   }});
@@ -184,8 +189,8 @@ export function createTrustedChallengeRegistrar({issuerPool,sessionActive}={}){
   if(Date.now()>=Date.parse(c.expires_at)||Math.floor(Date.now()/1000)>=identitySnapshot.expiresAt)throw Error('invalid_assignment_window');
   const r=await issuerPool.query(
    `INSERT INTO ae_challenge_private.registered_challenges
-    (user_id,contract_id,audience,task_id,nonce,public_key_b64url,issued_at,expires_at)
-    VALUES ($1,$2,$3,$4,$5,$6,$7::timestamptz,$8::timestamptz)`,contextFields.map(k=>c[k]));
+    (user_id,contract_id,audience,task_id,nonce,public_key_b64url,issued_at,expires_at,session_id)
+    VALUES ($1,$2,$3,$4,$5,$6,$7::timestamptz,$8::timestamptz,$9::uuid)`,[...contextFields.map(k=>c[k]),identitySnapshot.sessionId]);
   if(r?.command!=='INSERT'||r.rowCount!==1)throw Error('registry_insert_unconfirmed');
   return Object.freeze({registered:true,nonce:c.nonce,expires_at:c.expires_at});
  };
