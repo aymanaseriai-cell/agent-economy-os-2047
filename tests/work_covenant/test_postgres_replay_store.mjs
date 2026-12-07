@@ -314,3 +314,18 @@ test('authenticated verifier never falls back to legacy ledger reserve when func
  await assert.rejects(f.verify(f.token,f.request),/replay_store_unavailable/);
  assert.equal(attempted,1);assert.equal(f.claims,0);assert.equal(f.commits,0);assert.equal(f.released,true);
 });
+
+import {assertClosedStagingRuntimePools} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('runtime startup verifies independently authenticated identities and scope before service construction',async()=>{
+ const expectedLogins={checker:'session_app_ci',issuer:'issuer_app_ci',verifier:'verifier_app_ci'};
+ const flags={identity_ok:true,groups_ok:true,sensitive_tables_denied:true,interface_ok:true};
+ const seen=[];
+ const pool=()=>({async query(q,p){assert.match(q,/current_user=session_user/);assert.match(q,/pg_catalog.pg_has_role/);seen.push(p);return {command:'SELECT',rows:[{...flags}]}}});
+ const options={sessionPool:pool(),issuerPool:pool(),verifierPool:pool(),expectedLogins};
+ assert.equal(await assertClosedStagingRuntimePools(options),true);
+ assert.deepEqual(seen,[[expectedLogins.checker,['ae_session_checker'],'checker'],[expectedLogins.issuer,['ae_challenge_issuer'],'issuer'],[expectedLogins.verifier,['ae_challenge_reader','ae_reservation_caller'],'verifier']]);
+ for(const flag of Object.keys(flags)){
+  await assert.rejects(assertClosedStagingRuntimePools({...options,issuerPool:{query:async()=>({command:'SELECT',rows:[{...flags,[flag]:false}]})}}),/runtime_privilege_check_failed:issuer/);
+ }
+ await assert.rejects(assertClosedStagingRuntimePools({...options,expectedLogins:{...expectedLogins,issuer:expectedLogins.checker}}),/invalid_runtime_login_config/);
+});
