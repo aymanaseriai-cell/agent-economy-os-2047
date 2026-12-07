@@ -119,3 +119,26 @@ test('registry rejects expired context and verifier binds exact registered valid
  await assert.rejects(f.verify('synthetic-user',f.request),/registered_challenge_required/);
  assert.equal(f.connects,0);
 });
+
+import {createPostgresChallengeResolver} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('persistent resolver uses parameters and rechecks identity and active context',async()=>{
+ const f=await boundaryFixture();let calls=0;
+ const resolver=createPostgresChallengeResolver({async query(q,p){
+  calls++;assert.match(q,/user_id=\$1 AND nonce=\$2/);assert.match(q,/revoked_at IS NULL/);
+  assert.deepEqual(p,[f.context.user_id,f.context.nonce]);return {command:'SELECT',rows:[f.context]};
+ }});
+ assert.equal(await resolver("wrong' OR 1=1",f.context.nonce),null);
+ assert.equal(calls,0);
+ assert.deepEqual(await resolver(f.context.user_id,f.context.nonce),f.context);
+ assert.equal(calls,1);
+});
+test('persistent resolver fails closed on malformed, mismatched or unavailable registry',async()=>{
+ const f=await boundaryFixture();
+ for(const result of [{command:'UPDATE',rows:[f.context]},{command:'SELECT',rows:[f.context,f.context]},{command:'SELECT',rows:[{...f.context,user_id:'other'}]}]){
+ const r=createPostgresChallengeResolver({query:async()=>result});
+ await assert.rejects(r(f.context.user_id,f.context.nonce),/invalid_registry_response/);}
+ const offline=createPostgresChallengeResolver({query:async()=>{throw Error('offline')}});
+ await assert.rejects(offline(f.context.user_id,f.context.nonce),/offline/);
+ const empty=createPostgresChallengeResolver({query:async()=>({command:'SELECT',rows:[]})});
+ assert.equal(await empty(f.context.user_id,f.context.nonce),null);
+});
