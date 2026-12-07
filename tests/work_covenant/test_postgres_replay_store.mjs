@@ -274,3 +274,30 @@ test('private session oracle failure does not fall back to direct Auth reads',as
  let calls=0;const check=createPostgresSessionChecker({async query(q){calls++;assert.match(q,/ae_session_private.session_active/);throw Error('oracle unavailable')}});
  await assert.rejects(check(identity),/oracle unavailable/);assert.equal(calls,1);
 });
+
+import {createConfiguredAssignmentResolver,createClosedStagingWorkService} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('trusted assignment config pins identity and session, bounded window and unique selector',async()=>{
+ const f=await authBoundaryFixture(),b=await boundaryFixture();
+ const now=Math.floor(Date.now()/1000)*1000,iso=x=>new Date(x).toISOString().replace('.000Z','Z');
+ const entry={assignment_id:'approved-ci',user_id:f.c.sub,session_id:f.c.session_id,
+  contract_id:b.context.contract_id,audience:b.context.audience,task_id:b.context.task_id,public_key_b64url:b.context.public_key_b64url,
+  issued_at:iso(now-1000),expires_at:iso(now+240000)};
+ const identity={userId:f.c.sub,sessionId:f.c.session_id,expiresAt:f.c.exp};
+ const resolve=createConfiguredAssignmentResolver(JSON.stringify([entry]));
+ assert.deepEqual(await resolve(identity,'approved-ci'),{contract_id:entry.contract_id,audience:entry.audience,task_id:entry.task_id,public_key_b64url:entry.public_key_b64url});
+ assert.equal(await resolve({...identity,sessionId:'33333333-3333-4333-8333-333333333333'},'approved-ci'),null);
+ assert.equal(await resolve({...identity,userId:'33333333-3333-4333-8333-333333333333'},'approved-ci'),null);
+ assert.equal(await resolve(identity,'unknown'),null);
+ assert.equal(await createConfiguredAssignmentResolver('[]')(identity,'approved-ci'),null);
+ assert.equal(await createConfiguredAssignmentResolver(JSON.stringify([{...entry,expires_at:iso(now+60000)}]))(identity,'approved-ci'),null);
+ for(const x of [[entry,entry],[{...entry,session_id:'invalid'}],[{...entry,unexpected:true}]])assert.throws(()=>createConfiguredAssignmentResolver(JSON.stringify(x)),/invalid_assignment_config/);
+ assert.throws(()=>createClosedStagingWorkService({sessionPool:f.pool,issuerPool:f.pool,verifierPool:f.pool}),/separate_runtime_pools_required/);
+});
+test('issuer refuses an assignment withdrawn during reauthentication',async()=>{
+ const f=await authBoundaryFixture(),b=await boundaryFixture();const {contract_id,audience,task_id,public_key_b64url}=b.context;
+ let reads=0,writes=0;
+ const issue=createSupabaseChallengeIssuer({auth:f.auth,issuer:f.issuer,sessionActive:f.sessionActive,
+ resolveAssignment:async()=>++reads===1?{contract_id,audience,task_id,public_key_b64url}:null,
+ issuerPool:{async query(){writes++;return {command:'INSERT',rowCount:1}}}});
+ await assert.rejects(issue(f.token,'approved'),/assignment_changed/);assert.equal(writes,0);
+});
