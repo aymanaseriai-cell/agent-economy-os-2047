@@ -218,6 +218,8 @@ export function createSupabaseChallengeIssuer({auth,issuer,sessionActive,issuerP
   const fresh=await authenticate(accessToken);
   if(fresh.userId!==first.userId||fresh.sessionId!==first.sessionId)throw Error('identity_changed');
   const now=Math.floor(Date.now()/1000);
+  const again=await resolveAssignment(fresh,assignmentId);
+  if(!again||Object.keys(again).length!==keys.length||!keys.every(k=>Object.hasOwn(again,k)&&again[k]===approved[k]))throw Error('assignment_changed');
   const expiry=Math.min(now+120,first.expiresAt,fresh.expiresAt);
   if(expiry-now<10)throw Error('insufficient_session_lifetime');
   const iso=s=>new Date(s*1000).toISOString().replace('.000Z','Z');
@@ -226,4 +228,45 @@ export function createSupabaseChallengeIssuer({auth,issuer,sessionActive,issuerP
   // No session ID, token, or server credentials are returned.
   return Object.freeze({...receipt,contract_id:c.contract_id,audience:c.audience,task_id:c.task_id,issued_at:c.issued_at});
  };
+}
+
+// Closed staging only. Load independently approved configuration from the
+// trusted server, never request JSON. Config replacement requires draining
+// the old instance; revoke existing challenges separately.
+export function createConfiguredAssignmentResolver(configJson){
+ if(typeof configJson!=='string'||configJson.length>65536)throw Error('invalid_assignment_config');
+ let list;try{list=JSON.parse(configJson)}catch{throw Error('invalid_assignment_config')}
+ if(!Array.isArray(list)||list.length>100)throw Error('invalid_assignment_config');
+ const keys=['assignment_id','user_id','session_id','contract_id','audience','task_id','public_key_b64url','issued_at','expires_at'];
+ const records=new Map();
+ for(const a of list){
+  if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).length!==keys.length||
+   !keys.every(k=>Object.hasOwn(a,k)&&typeof a[k]==='string')||
+   !/^[A-Za-z0-9_-]{1,128}$/.test(a.assignment_id)||!uuid.test(a.user_id)||!uuid.test(a.session_id)||
+   !/^[A-Za-z0-9_-]{43}$/.test(a.public_key_b64url)||records.has(a.assignment_id))throw Error('invalid_assignment_config');
+  normalizeEnvelope({schema:CHALLENGE_SCHEMA,contract_id:a.contract_id,proof_id:'0'.repeat(64),
+   audience:a.audience,task_id:a.task_id,nonce:'0'.repeat(32),issued_at:a.issued_at,expires_at:a.expires_at});
+  records.set(a.assignment_id,Object.freeze({...a}));
+ }
+ return async function resolveAssignment(identity,id){
+  if(typeof id!=='string'||!identity||typeof identity.userId!=='string'||typeof identity.sessionId!=='string'||
+    !Number.isSafeInteger(identity.expiresAt))return null;
+  const a=records.get(id),now=Date.now();
+  if(!a||a.user_id!==identity.userId||a.session_id!==identity.sessionId||
+    identity.expiresAt*1000<=now||Date.parse(a.issued_at)>now||Date.parse(a.expires_at)<now+120000)return null;
+  return {contract_id:a.contract_id,audience:a.audience,task_id:a.task_id,public_key_b64url:a.public_key_b64url};
+ };
+}
+// Distinct pool objects do not prove distinct authenticated DB roles.
+// Deployment operator must independently verify actual permissions.
+// No endpoint, credentials or network setup is created by this factory.
+export function createClosedStagingWorkService({auth,issuer,sessionPool,issuerPool,verifierPool,assignmentConfig}={}){
+ if(!sessionPool||!issuerPool||!verifierPool||new Set([sessionPool,issuerPool,verifierPool]).size!==3)
+  throw Error('separate_runtime_pools_required');
+ const sessionActive=createPostgresSessionChecker(sessionPool);
+ const resolveAssignment=createConfiguredAssignmentResolver(assignmentConfig);
+ return Object.freeze({
+  issue:createSupabaseChallengeIssuer({auth,issuer,sessionActive,issuerPool,resolveAssignment}),
+  verify:createSupabaseAuthenticatedWorkVerifier({auth,pool:verifierPool,issuer,sessionActive})
+ });
 }
