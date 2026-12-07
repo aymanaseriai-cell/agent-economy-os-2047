@@ -200,7 +200,7 @@ import {createPostgresSessionChecker} from '../../services/agent-work-covenant-2
 test('private boolean session oracle via restricted login, synthetic disposable Auth-shaped table only',async()=>{
  // The file's startup guards require the loopback CI database. Never run this
  // fixture against any Supabase project or create synthetic provider Auth rows.
- execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1','-c',"CREATE SCHEMA auth; REVOKE ALL ON SCHEMA auth FROM PUBLIC; CREATE TABLE auth.sessions(id uuid PRIMARY KEY,user_id uuid NOT NULL,not_after timestamptz); ALTER TABLE auth.sessions ENABLE ROW LEVEL SECURITY; REVOKE ALL ON auth.sessions FROM PUBLIC;"],{timeout:10000,stdio:'pipe'});
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1','-c',"CREATE SCHEMA auth; REVOKE ALL ON SCHEMA auth FROM PUBLIC; CREATE TABLE auth.sessions(id uuid PRIMARY KEY,user_id uuid NOT NULL,not_after timestamptz); CREATE TABLE auth.users(id uuid PRIMARY KEY); ALTER TABLE auth.sessions ENABLE ROW LEVEL SECURITY; ALTER TABLE auth.users ENABLE ROW LEVEL SECURITY; REVOKE ALL ON auth.sessions,auth.users FROM PUBLIC;"],{timeout:10000,stdio:'pipe'});
  const sql=readFileSync(new URL('../../services/agent-work-covenant-2047/postgres-session-oracle-review.sql',import.meta.url),'utf8');
  execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1'],{input:sql,timeout:10000,stdio:'pipe'});
  execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1','-c',"CREATE ROLE session_app_ci LOGIN PASSWORD 'disposable_session_ci_only' NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT NOBYPASSRLS; GRANT ae_session_checker TO session_app_ci;"],{timeout:10000,stdio:'pipe'});
