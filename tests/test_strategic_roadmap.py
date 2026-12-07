@@ -75,8 +75,14 @@ class StrategicRoadmapTests(unittest.TestCase):
         self.assertIn("not a financial forecast", self.html)
         self.assertIn("#strategic-roadmap", self.parser.links)
         repo = "https://github.com/aymanaseriai-cell/agent-economy-os-2047"
-        for path in ("/blob/main/docs/ROADMAP_2027_2029.md", "/issues/98", "/issues/99"):
+        for path in ("/blob/main/docs/ROADMAP_2027_2029.md", "/issues/98", "/releases/tag/v0.1.0", "/actions/runs/47550944443"):
             self.assertIn(repo + path, self.parser.links)
+        self.assertNotIn(repo + "/issues/99", self.parser.links)
+        self.assertNotIn("#99", self.source)
+        self.assertNotIn("#99", self.html)
+        baseline = self.html.split('class="panel roadmap-baseline"', 1)[1].split("</aside>", 1)[0]
+        self.assertIn("not completed roadmap quarters, paid adoption, or production readiness", baseline)
+        self.assertNotIn("<progress", baseline)
         for tag in ("script", "form", "iframe"):
             self.assertNotIn(tag, self.parser.tags)
         for directive in ("connect-src 'none'", "form-action 'none'", "default-src 'none'"):
