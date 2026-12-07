@@ -239,3 +239,32 @@ test('Auth verifier refuses context registered to another session before reserva
  await assert.rejects(f.verify(f.token,f.request),/replay_store_unavailable/);
  assert.equal(f.claims,0);assert.equal(f.commits,0);assert.equal(f.released,true);
 });
+
+import {createSupabaseChallengeIssuer} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('trusted issuance selects approved assignment by verified user/session and generates server nonce',async()=>{
+ const f=await authBoundaryFixture(),b=await boundaryFixture();
+ const {contract_id,audience,task_id,public_key_b64url}=b.context;
+ let writes=0;const seen=new Set();
+ const issue=createSupabaseChallengeIssuer({auth:f.auth,issuer:f.issuer,sessionActive:f.sessionActive,
+ resolveAssignment:async(identity,id)=>{assert.equal(identity.userId,f.c.sub);assert.equal(identity.sessionId,f.c.session_id);assert.equal(id,'approved-id');return {contract_id,audience,task_id,public_key_b64url}},
+ issuerPool:{async query(q,p){writes++;assert.equal(p[0],f.c.sub);assert.equal(p[8],f.c.session_id);assert.match(p[4],/^[a-f0-9]{32}$/);assert.ok(!seen.has(p[4]));seen.add(p[4]);assert.ok(Date.parse(p[7])<=f.c.exp*1000);return {command:'INSERT',rowCount:1}}}});
+ const a=await issue(f.token,'approved-id'),c=await issue(f.token,'approved-id');
+ assert.notEqual(a.nonce,c.nonce);assert.equal(a.registered,true);assert.equal(writes,2);assert.equal(Object.hasOwn(a,'session_id'),false);
+});
+test('trusted issuance rejects caller objects, missing assignment, changed grant and expired sessions without writes',async()=>{
+ const f=await authBoundaryFixture(),b=await boundaryFixture();const {contract_id,audience,task_id,public_key_b64url}=b.context;
+ let writes=0,resolve=0,mode='missing';
+ const issue=createSupabaseChallengeIssuer({auth:f.auth,issuer:f.issuer,sessionActive:f.sessionActive,
+ resolveAssignment:async()=>{resolve++;if(mode==='missing')return null;if(mode==='revoked')f.setActive(false);if(mode==='grant')f.u.app_metadata={};return {contract_id,audience,task_id,public_key_b64url}},
+ issuerPool:{async query(){writes++;return {command:'INSERT',rowCount:1}}}});
+ await assert.rejects(issue(f.token,{contract_id}),/invalid_assignment_id/);assert.equal(resolve,0);
+ await assert.rejects(issue(f.token,'missing'),/approved_assignment_required/);
+ mode='revoked';await assert.rejects(issue(f.token,'approved'),/active_session_required/);
+ f.setActive(true);mode='grant';await assert.rejects(issue(f.token,'approved'),/server_grant_required/);
+ f.u.app_metadata={ae_rebuild_preview:true};mode='ok';f.c.exp=Math.floor(Date.now()/1000)+5;
+ await assert.rejects(issue(f.token,'approved'),/insufficient_session_lifetime/);
+ assert.equal(writes,0);
+});
+test('verified identity rejects array-shaped UUID claims',async()=>{
+ const f=await authBoundaryFixture();f.c.sub=[f.c.sub];await assert.rejects(f.verify(f.token,f.request),/invalid_verified_claims/);assert.equal(f.reads,0);
+});
