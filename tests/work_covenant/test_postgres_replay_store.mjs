@@ -142,3 +142,16 @@ test('persistent resolver fails closed on malformed, mismatched or unavailable r
  const empty=createPostgresChallengeResolver({query:async()=>({command:'SELECT',rows:[]})});
  assert.equal(await empty(f.context.user_id,f.context.nonce),null);
 });
+
+import {createAtomicPostgresWorkVerifier} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('atomic verifier rechecks registered context after lock, denies revocation without reserving',async()=>{
+ const f=await boundaryFixture();const calls=[];let destroyed;
+ const client={async query(q,p){calls.push(q);if(q.includes('pg_advisory_xact_lock'))return {command:'SELECT',rows:[{locked:''}]};
+ if(q.includes('registered_challenges'))return {command:'SELECT',rows:[]};
+ return {command:q.startsWith('BEGIN')?'BEGIN':q.startsWith('SET')?'SET':q};},release(d){destroyed=d}};
+ const pool={query:async()=>({command:'SELECT',rows:[f.context]}),connect:async()=>client};
+ await assert.rejects(createAtomicPostgresWorkVerifier(pool)(f.context.user_id,f.request),/replay_store_unavailable/);
+ assert.ok(calls.findIndex(q=>q.includes('pg_advisory_xact_lock'))<calls.findIndex(q=>q.includes('registered_challenges')));
+ assert.equal(calls.some(q=>q.includes('ae_replay_private.reserve')),false);
+ assert.equal(calls.at(-1),'ROLLBACK');assert.equal(destroyed,true);
+});
