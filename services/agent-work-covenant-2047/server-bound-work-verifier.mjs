@@ -49,3 +49,26 @@ export function createConfiguredChallengeResolver(configJson){
   return c&&c.user_id===userId&&Date.parse(c.issued_at)<=now&&now<Date.parse(c.expires_at)?{...c}:null;
  };
 }
+
+// Persistent review resolver, using a separate trusted read-only registry pool.
+// A lookup is a snapshot, not atomic revocation with replay commit. Quiesce and
+// drain in-flight verification before an emergency revocation requiring that guarantee.
+export function createPostgresChallengeResolver(registryPool){
+ if(!registryPool||typeof registryPool.query!=='function')throw Error('registry_pool_required');
+ return async function resolveContext(userId,nonce){
+  if(typeof userId!=='string'||!(/^[A-Za-z0-9_-]{1,128}$/.test(userId))||
+     typeof nonce!=='string'||!(/^[A-Za-z0-9_-]{22,128}$/.test(nonce)))return null;
+  const r=await registryPool.query(
+    `SELECT user_id,contract_id,audience,task_id,nonce,public_key_b64url,
+      to_char(issued_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') AS issued_at,
+      to_char(expires_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS"Z"') AS expires_at
+      FROM ae_challenge_private.registered_challenges
+      WHERE user_id=$1 AND nonce=$2 AND revoked_at IS NULL
+        AND issued_at<=statement_timestamp() AND expires_at>statement_timestamp()`,[userId,nonce]);
+  if(r?.command!=='SELECT'||!Array.isArray(r.rows)||r.rows.length>1)throw Error('invalid_registry_response');
+  if(r.rows.length===0)return null;
+  const c=r.rows[0];
+  if(!c||c.user_id!==userId||c.nonce!==nonce||!contextFields.every(k=>typeof c[k]==='string'))throw Error('invalid_registry_response');
+  return createConfiguredChallengeResolver(JSON.stringify([Object.fromEntries(contextFields.map(k=>[k,c[k]]))]))(userId,nonce);
+ };
+}
