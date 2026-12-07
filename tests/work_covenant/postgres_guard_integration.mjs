@@ -131,3 +131,38 @@ test('persistent registry: independent reader, signed proof, repeat and revocati
   await assert.rejects(verify(id,body),/registered_challenge_required/);
  }finally{await Promise.all([registry.end(),owner.end(),replay.end()]);}
 });
+
+import {createAtomicPostgresWorkVerifier} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('revocation commits while signed claim waits: atomic recheck denies it',async()=>{
+ const owner=new pg.Pool({...config,user:'replay_ci',password:'disposable_ci_only'});
+ const {input,sign}=await fixture('pg-atomic-revocation');
+ const now=Math.floor(Date.now()/1000)*1000,iso=t=>new Date(t).toISOString().replace('.000Z','Z');
+ const e={...input.envelope,nonce:'AtomicRevocationFixture00000001',issued_at:iso(now-1000),expires_at:iso(now+120000)};
+ const id='synthetic-atomic-ci';
+ const body={contract:input.contract,contract_id:input.contract_id,submission:input.submission,envelope:e,signature_b64url:await sign(e)};
+ const combined=new pg.Pool({...config,user:'replay_app_ci',max:2});
+ let revoker;let pending;
+ try{
+  await owner.query('GRANT ae_challenge_reader TO replay_app_ci');
+  await owner.query('INSERT INTO ae_challenge_private.registered_challenges(nonce,user_id,contract_id,audience,task_id,public_key_b64url,issued_at,expires_at) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[e.nonce,id,e.contract_id,e.audience,e.task_id,input.trusted_public_key_b64url,e.issued_at,e.expires_at]);
+  const before=manifestAnchor();
+  revoker=await owner.connect();await revoker.query('BEGIN');
+  await revoker.query('UPDATE ae_challenge_private.registered_challenges SET revoked_at=now() WHERE nonce=$1',[e.nonce]);
+  pending=createAtomicPostgresWorkVerifier(combined)(id,body).then(value=>({value}),error=>({error}));
+  let waiting=false;
+  for(let i=0;i<40;i++){
+   const r=await owner.query("SELECT EXISTS (SELECT 1 FROM pg_locks l JOIN pg_stat_activity a USING(pid) WHERE l.locktype='advisory' AND NOT l.granted AND a.usename='replay_app_ci') AS waiting");
+   if(r.rows[0].waiting){waiting=true;break}
+   await new Promise(r=>setTimeout(r,25));
+  }
+  assert.equal(waiting,true,'expected actual overlapping advisory lock wait');
+  await revoker.query('COMMIT');
+  const result=await pending;assert.match(String(result.error),/replay_store_unavailable/);assert.equal(manifestAnchor(),before);
+  await assert.rejects(owner.query('UPDATE ae_challenge_private.registered_challenges SET revoked_at=NULL WHERE nonce=$1',[e.nonce]),/registered_challenge_immutable/);
+  await assert.rejects(combined.query('UPDATE ae_challenge_private.registered_challenges SET revoked_at=NULL WHERE nonce=$1',[e.nonce]),/permission denied/);
+ }finally{
+  if(revoker){await revoker.query('ROLLBACK').catch(()=>{});revoker.release()}
+  if(pending)await pending;
+  await Promise.all([owner.end(),combined.end()]);
+ }
+});
