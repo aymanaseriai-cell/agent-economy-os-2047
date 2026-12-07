@@ -34,3 +34,59 @@ test('ROLLBACK command tag on attempted COMMIT is never accepted',async()=>{
  await assert.rejects(f.reserve(key,expiry),/replay_commit_unconfirmed/);
  assert.equal(f.released,true);
 });
+
+import {createServerBoundWorkVerifier} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+import {compileContract,evaluateContract} from '../../services/agent-work-covenant-2047/core.mjs';
+import {CHALLENGE_SCHEMA,signingMessage} from '../../services/agent-work-covenant-2047/challenge_guard.mjs';
+async function boundaryFixture({failCommit=false}={}){
+ const compiled=await compileContract({task:{title:'Synthetic boundary',id:'task-1'},criteria:[{id:'exists',type:'artifact_exists',artifact:'report.txt'}]});
+ const submission={artifacts:[{name:'report.txt',content:'synthetic'}]};
+ const proof=await evaluateContract({...compiled,submission});
+ const pair=await crypto.subtle.generateKey({name:'Ed25519'},true,['sign','verify']);
+ const now=Math.floor(Date.now()/1000)*1000;
+ const iso=t=>new Date(t).toISOString().replace('.000Z','Z');
+ const envelope={schema:CHALLENGE_SCHEMA,audience:'synthetic.example',task_id:'task-1',contract_id:compiled.contract_id,proof_id:proof.proof_id,nonce:'AbCdEfGhIjKlMnOpQrStUv01234567',issued_at:iso(now-1000),expires_at:iso(now+120000)};
+ const sign=async e=>Buffer.from(await crypto.subtle.sign('Ed25519',pair.privateKey,new TextEncoder().encode(signingMessage(e)))).toString('base64url');
+ const body={...compiled,submission,envelope,signature_b64url:await sign(envelope)};
+ const request={contract:body.contract,contract_id:body.contract_id,submission,envelope,signature_b64url:body.signature_b64url};
+ const context={user_id:'synthetic-user',contract_id:compiled.contract_id,audience:envelope.audience,task_id:envelope.task_id,nonce:envelope.nonce,public_key_b64url:Buffer.from(await crypto.subtle.exportKey('raw',pair.publicKey)).toString('base64url')};
+ const claims=new Set();let connects=0;let destroyed=false;
+ const pool={async connect(){connects++;let pending;
+  return {async query(q,p){if(q.startsWith('SELECT')){if(claims.has(p[0]))return {command:'SELECT',rows:[{reserved:false}]};pending=p[0];return {command:'SELECT',rows:[{reserved:true}]};}
+   if(q==='COMMIT'){if(failCommit)throw Error('synthetic commit failure');if(pending)claims.add(pending);pending=undefined;}
+   if(q==='ROLLBACK')pending=undefined;return {command:q.startsWith('SET LOCAL')?'SET':q};},release(d){destroyed=d;}};
+ }};
+ const verify=createServerBoundWorkVerifier({pool,resolveContext:async()=>context});
+ return {verify,request,context,pool,claims,get connects(){return connects},get destroyed(){return destroyed}};
+}
+test('server boundary accepts registered proof and rejects repeat through adapter',async()=>{
+ const f=await boundaryFixture();const receipt=await f.verify('synthetic-user',f.request);
+ assert.equal(receipt.status,'single_use_proof_reference_accepted');assert.equal(receipt.payment_verified,false);
+ await assert.rejects(f.verify('synthetic-user',f.request),/replay_detected_or_store_unavailable/);assert.equal(f.claims.size,1);
+});
+test('server boundary rejects principal substitution before database access',async()=>{
+ const f=await boundaryFixture();await assert.rejects(f.verify('another-user',f.request),/registered_challenge_required/);assert.equal(f.connects,0);
+});
+test('server boundary rejects client trust overrides before database access',async()=>{
+ const f=await boundaryFixture();
+ for(const [key,value] of [['trusted_public_key_b64url','x'],['expected_nonce','x'],['now_ms',0],['reserveReplayKey',true],['authenticatedUserId','synthetic-user']]){
+ await assert.rejects(f.verify('synthetic-user',{...f.request,[key]:value}),/invalid_work_request/);}
+ assert.equal(f.connects,0);
+});
+test('server boundary requires independently registered contract and nonce',async()=>{
+ const f=await boundaryFixture();f.context.contract_id='f'.repeat(64);
+ await assert.rejects(f.verify('synthetic-user',f.request),/registered_challenge_required/);
+ f.context.contract_id=f.request.contract_id;f.context.nonce='z'.repeat(32);
+ await assert.rejects(f.verify('synthetic-user',f.request),/registered_challenge_required/);assert.equal(f.connects,0);
+});
+test('server boundary rejects forged signature before database access',async()=>{
+ const f=await boundaryFixture();await assert.rejects(f.verify('synthetic-user',{...f.request,signature_b64url:Buffer.alloc(64).toString('base64url')}),/invalid_challenge_signature/);assert.equal(f.connects,0);
+});
+test('server boundary fails closed on ambiguous database commit',async()=>{
+ const f=await boundaryFixture({failCommit:true});await assert.rejects(f.verify('synthetic-user',f.request),/replay_store_unavailable/);assert.equal(f.destroyed,true);assert.equal(f.claims.size,0);
+});
+test('server boundary requires both authentication and registry',async()=>{
+ const f=await boundaryFixture();await assert.rejects(f.verify('',f.request),/authenticated_principal_required/);
+ const v=createServerBoundWorkVerifier({pool:f.pool,resolveContext:async()=>null});
+ await assert.rejects(v('synthetic-user',f.request),/registered_challenge_required/);assert.equal(f.connects,0);
+});
