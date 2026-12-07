@@ -153,9 +153,9 @@ export function createSupabaseAuthenticatedWorkVerifier({auth,pool,issuer,sessio
 }
 
 // Requires a separately provisioned, trusted session-check pool. Never grant
-// the application broad access to the provider-managed auth schema.
+// the application any direct access to provider-managed Auth tables.
 // The pool's role and RLS must be independently reviewed before activation.
-// No tokens, refresh tokens or row contents are returned.
+// Calls only the private boolean oracle. Never fall back to direct Auth reads.
 export function createPostgresSessionChecker(sessionPool){
  if(!sessionPool||typeof sessionPool.query!=='function')throw Error('session_pool_required');
  return async function sessionActive(identity){
@@ -163,8 +163,7 @@ export function createPostgresSessionChecker(sessionPool){
      !uuid.test(identity.userId)||!uuid.test(identity.sessionId)||
      !Number.isSafeInteger(identity.expiresAt)||identity.expiresAt<=Math.floor(Date.now()/1000))return false;
   const r=await sessionPool.query(
-   `SELECT EXISTS (SELECT 1 FROM auth.sessions WHERE id=$1::uuid AND user_id=$2::uuid
-      AND (not_after IS NULL OR not_after>statement_timestamp())) AS active`,
+   'SELECT ae_session_private.session_active($1::uuid,$2::uuid) AS active',
    [identity.sessionId,identity.userId]);
   if(r?.command!=='SELECT'||r.rows?.length!==1||typeof r.rows[0].active!=='boolean')throw Error('invalid_session_check_response');
   return r.rows[0].active;
