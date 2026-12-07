@@ -35,7 +35,7 @@ test('ROLLBACK command tag on attempted COMMIT is never accepted',async()=>{
  assert.equal(f.released,true);
 });
 
-import {createServerBoundWorkVerifier} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+import {createServerBoundWorkVerifier,createConfiguredChallengeResolver} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
 import {compileContract,evaluateContract} from '../../services/agent-work-covenant-2047/core.mjs';
 import {CHALLENGE_SCHEMA,signingMessage} from '../../services/agent-work-covenant-2047/challenge_guard.mjs';
 async function boundaryFixture({failCommit=false}={}){
@@ -49,7 +49,7 @@ async function boundaryFixture({failCommit=false}={}){
  const sign=async e=>Buffer.from(await crypto.subtle.sign('Ed25519',pair.privateKey,new TextEncoder().encode(signingMessage(e)))).toString('base64url');
  const body={...compiled,submission,envelope,signature_b64url:await sign(envelope)};
  const request={contract:body.contract,contract_id:body.contract_id,submission,envelope,signature_b64url:body.signature_b64url};
- const context={user_id:'synthetic-user',contract_id:compiled.contract_id,audience:envelope.audience,task_id:envelope.task_id,nonce:envelope.nonce,public_key_b64url:Buffer.from(await crypto.subtle.exportKey('raw',pair.publicKey)).toString('base64url')};
+ const context={user_id:'synthetic-user',contract_id:compiled.contract_id,audience:envelope.audience,task_id:envelope.task_id,nonce:envelope.nonce,issued_at:envelope.issued_at,expires_at:envelope.expires_at,public_key_b64url:Buffer.from(await crypto.subtle.exportKey('raw',pair.publicKey)).toString('base64url')};
  const claims=new Set();let connects=0;let destroyed=false;
  const pool={async connect(){connects++;let pending;
   return {async query(q,p){if(q.startsWith('SELECT')){if(claims.has(p[0]))return {command:'SELECT',rows:[{reserved:false}]};pending=p[0];return {command:'SELECT',rows:[{reserved:true}]};}
@@ -89,4 +89,33 @@ test('server boundary requires both authentication and registry',async()=>{
  const f=await boundaryFixture();await assert.rejects(f.verify('',f.request),/authenticated_principal_required/);
  const v=createServerBoundWorkVerifier({pool:f.pool,resolveContext:async()=>null});
  await assert.rejects(v('synthetic-user',f.request),/registered_challenge_required/);assert.equal(f.connects,0);
+});
+
+test('configured server registry accepts registered signed request only for assigned principal',async()=>{
+ const f=await boundaryFixture();
+ const resolve=createConfiguredChallengeResolver(JSON.stringify([f.context]));
+ const verify=createServerBoundWorkVerifier({pool:f.pool,resolveContext:resolve});
+ await assert.rejects(verify('another-user',f.request),/registered_challenge_required/);
+ assert.equal(f.connects,0);
+ const receipt=await verify('synthetic-user',f.request);assert.equal(receipt.status,'single_use_proof_reference_accepted');
+ await assert.rejects(verify('synthetic-user',f.request),/replay_detected_or_store_unavailable/);
+});
+test('server registry is bounded, detached and rejects duplicate nonce',async()=>{
+ const f=await boundaryFixture();const c={...f.context};
+ const resolve=createConfiguredChallengeResolver(JSON.stringify([c]));
+ c.user_id='other';const returned=await resolve('synthetic-user',c.nonce);returned.user_id='other';
+ assert.equal((await resolve('synthetic-user',c.nonce)).user_id,'synthetic-user');
+ assert.equal(await resolve('other',c.nonce),null);
+ assert.throws(()=>createConfiguredChallengeResolver(JSON.stringify([f.context,{...f.context,user_id:'other'}])),/duplicate_trusted_nonce/);
+ for(const x of ['{}','[]','not-json',JSON.stringify([{...f.context,user_metadata:true}]),JSON.stringify(Array(101).fill(f.context))])
+  assert.throws(()=>createConfiguredChallengeResolver(x));
+});
+test('registry rejects expired context and verifier binds exact registered validity window',async()=>{
+ const f=await boundaryFixture();
+ const c={...f.context,issued_at:'2026-01-01T00:00:00Z',expires_at:'2026-01-01T00:05:00Z'};
+ const resolve=createConfiguredChallengeResolver(JSON.stringify([c]));
+ assert.equal(await resolve(c.user_id,c.nonce),null);
+ f.context.expires_at=new Date(Date.parse(f.context.expires_at)+1000).toISOString().replace('.000Z','Z');
+ await assert.rejects(f.verify('synthetic-user',f.request),/registered_challenge_required/);
+ assert.equal(f.connects,0);
 });
