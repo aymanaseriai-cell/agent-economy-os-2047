@@ -204,6 +204,19 @@ test('Supabase boundary denies revoked session before lookup and during final tr
  await assert.rejects(verify(g.token,g.request),/replay_store_unavailable/);
  assert.equal(checks,2);assert.equal(g.claims,0);assert.equal(g.commits,0);assert.equal(g.released,true);
 });
+test('Supabase boundary normalizes user endpoint rejection only for a confirmed inactive session',async()=>{
+ for(const kind of ['inactive','active','unknown','checker_unavailable']){
+  const f=await authBoundaryFixture();let checks=0;
+  const auth={...f.auth,async getUser(){return {data:{user:null},error:{code:'session_not_found'}}}};
+  const verify=createSupabaseAuthenticatedWorkVerifier({auth,pool:f.pool,issuer:f.issuer,sessionActive:async identity=>{
+   checks++;assert.equal(identity.sessionId,f.c.session_id);
+   if(kind==='checker_unavailable')throw Error('session_store_offline');
+   return kind==='unknown'?null:kind==='active';
+  }});
+  await assert.rejects(verify(f.token,f.request),{message:kind==='inactive'?'active_session_required':'server_grant_required'});
+  assert.equal(checks,1);assert.equal(f.reads,0);assert.equal(f.claims,0);
+ }
+});
 test('Supabase boundary requires trusted session checker and pinned issuer',async()=>{
  const f=await authBoundaryFixture();
  assert.throws(()=>createSupabaseAuthenticatedWorkVerifier({auth:f.auth,pool:f.pool,issuer:f.issuer}),/trusted_auth_and_session_checker_required/);
