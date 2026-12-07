@@ -212,7 +212,7 @@ test('Supabase boundary requires trusted session checker and pinned issuer',asyn
 import {createPostgresSessionChecker,createTrustedChallengeRegistrar} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
 test('session checker uses only pinned user and session parameters',async()=>{
  const userId='11111111-1111-4111-8111-111111111111',sessionId='22222222-2222-4222-8222-222222222222';
- let calls=0;const check=createPostgresSessionChecker({async query(q,p){calls++;assert.match(q,/FROM auth.sessions/);assert.match(q,/not_after/);assert.deepEqual(p,[sessionId,userId]);return {command:'SELECT',rows:[{active:true}]}}});
+ let calls=0;const check=createPostgresSessionChecker({async query(q,p){calls++;assert.equal(q,'SELECT ae_session_private.session_active($1::uuid,$2::uuid) AS active');assert.deepEqual(p,[sessionId,userId]);return {command:'SELECT',rows:[{active:true}]}}});
  const identity={userId,sessionId,expiresAt:Math.floor(Date.now()/1000)+120};
  assert.equal(await check(identity),true);assert.equal(await check({...identity,sessionId:'bad'}),false);assert.equal(await check({...identity,expiresAt:1}),false);assert.equal(calls,1);
  const absent=createPostgresSessionChecker({query:async()=>({command:'SELECT',rows:[{active:false}]})});
@@ -267,4 +267,10 @@ test('trusted issuance rejects caller objects, missing assignment, changed grant
 });
 test('verified identity rejects array-shaped UUID claims',async()=>{
  const f=await authBoundaryFixture();f.c.sub=[f.c.sub];await assert.rejects(f.verify(f.token,f.request),/invalid_verified_claims/);assert.equal(f.reads,0);
+});
+
+test('private session oracle failure does not fall back to direct Auth reads',async()=>{
+ const identity={userId:'11111111-1111-4111-8111-111111111111',sessionId:'22222222-2222-4222-8222-222222222222',expiresAt:Math.floor(Date.now()/1000)+120};
+ let calls=0;const check=createPostgresSessionChecker({async query(q){calls++;assert.match(q,/ae_session_private.session_active/);throw Error('oracle unavailable')}});
+ await assert.rejects(check(identity),/oracle unavailable/);assert.equal(calls,1);
 });
