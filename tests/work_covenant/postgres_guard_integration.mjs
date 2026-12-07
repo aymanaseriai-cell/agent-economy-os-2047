@@ -224,6 +224,36 @@ test('private boolean session oracle via restricted login, synthetic disposable 
  }finally{await Promise.all([checker.end(),owner.end(),replay.end()]);}
 });
 
+
+test('function-only reservation: restricted concurrent callers, pause and checkpoint-guarded resume',async()=>{
+ const sql=readFileSync(new URL('../../services/agent-work-covenant-2047/postgres-function-only-reservation-review.sql',import.meta.url),'utf8');
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1'],{input:sql,timeout:10000,stdio:'pipe'});
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1','-c',"CREATE ROLE verifier_app_ci LOGIN PASSWORD 'disposable_verifier_ci_only' NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT NOBYPASSRLS; GRANT ae_reservation_caller,ae_challenge_reader TO verifier_app_ci;"],{timeout:10000,stdio:'pipe'});
+ const a=new pg.Pool({...config,user:'verifier_app_ci',password:'disposable_verifier_ci_only'}),b=new pg.Pool({...config,user:'verifier_app_ci',password:'disposable_verifier_ci_only'}),owner=new pg.Pool({...config,user:'replay_ci',password:'disposable_ci_only'});
+ try{
+  const r=await owner.query("SELECT NOT rolcanlogin AND NOT rolbypassrls AND NOT rolsuper AS restricted FROM pg_roles WHERE rolname='ae_reservation_owner'");assert.equal(r.rows[0].restricted,true);
+  const roles=await a.query("SELECT has_any_column_privilege(current_user,'ae_replay_private.claims','SELECT,INSERT,UPDATE') AS table_access,has_function_privilege(current_user,'ae_replay_private.reserve(text,timestamptz)','EXECUTE') AS old_exec");
+  assert.equal(roles.rows[0].table_access,false);assert.equal(roles.rows[0].old_exec,false);
+  const key='7'.repeat(64),fresh='8'.repeat(64),expiry=new Date(Date.now()+120000).toISOString();
+  const reserve=(p,k)=>p.query('SELECT ae_reservation_private.reserve($1,$2) AS reserved',[k,expiry]);
+  await assert.rejects(a.query('SELECT replay_key FROM ae_replay_private.claims'),/permission denied/);
+  await assert.rejects(a.query('SELECT ae_replay_private.reserve($1,$2)',[key,expiry]),/permission denied/);
+  await assert.rejects(a.query('SELECT ae_reservation_private.reserve($1,$2)',['bad',expiry]),/invalid_reservation/);
+  const results=await Promise.all([reserve(a,key),reserve(b,key)]);
+  assert.deepEqual(results.map(x=>x.rows[0].reserved).sort(),[false,true]);
+  const anchor=manifestAnchor();
+  adminScript('postgres-replay-pause-review.sql');
+  try{
+   await assert.rejects(reserve(a,fresh),/permission denied/);
+   assert.equal(manifestAnchor(),anchor);
+   assert.throws(()=>adminScript('postgres-replay-resume-review.sql','0'.repeat(64),anchor),/replay_continuity_not_confirmed/);
+   await assert.rejects(reserve(b,fresh),/permission denied/);
+  }finally{adminScript('postgres-replay-resume-review.sql',key,anchor)}
+  assert.equal((await reserve(a,key)).rows[0].reserved,false);
+  assert.equal((await reserve(b,fresh)).rows[0].reserved,true);
+ }finally{await Promise.all([a.end(),b.end(),owner.end()])}
+});
+
 import {createClosedStagingWorkService} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
 test('complete closed staging composition: real restricted DB pools with synthetic Auth SDK, reconnect and logout denial',async()=>{
  // Only the disposable CI synthetic Auth-shaped table is used.
@@ -239,7 +269,7 @@ test('complete closed staging composition: real restricted DB pools with synthet
  const auth={async getClaims(t){return {data:{claims:{iss:issuer,aud:'authenticated',role:'authenticated',sub:userId,session_id:t===token?sessionId:other,exp:now+180}}}},
  async getUser(){return {data:{user:{id:userId,role:'authenticated',is_anonymous:false,app_metadata:{ae_rebuild_preview:true}}}}}};
  let pools=[];
- const start=()=>{pools=[checker(),issuerPool(),makePool()];return createClosedStagingWorkService({auth,issuer,sessionPool:pools[0],issuerPool:pools[1],verifierPool:pools[2],assignmentConfig})};
+ const start=()=>{pools=[checker(),issuerPool(),new pg.Pool({...config,user:'verifier_app_ci',password:'disposable_verifier_ci_only'})];return createClosedStagingWorkService({auth,issuer,sessionPool:pools[0],issuerPool:pools[1],verifierPool:pools[2],assignmentConfig})};
  const stop=async()=>{await Promise.all(pools.map(p=>p.end()));pools=[]};
  try{
   await owner.query("INSERT INTO auth.sessions(id,user_id,not_after) VALUES($1,$3,now()+interval '3 minutes'),($2,$3,now()+interval '3 minutes')",[sessionId,other,userId]);
