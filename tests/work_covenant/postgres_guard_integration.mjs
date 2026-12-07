@@ -83,3 +83,21 @@ test('pause denies real pool, resume preserves old claim and allows new',async()
     assert.equal(receipt.status,'single_use_proof_reference_accepted');
   }finally{await pool.end();}
 });
+
+import {createConfiguredChallengeResolver,createServerBoundWorkVerifier} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('configured server context and real restricted PostgreSQL adapter compose end to end',async()=>{
+ const {input,sign}=await fixture('pg-server-bound-review');
+ const now=Math.floor(Date.now()/1000)*1000,iso=t=>new Date(t).toISOString().replace('.000Z','Z');
+ const envelope={...input.envelope,issued_at:iso(now-1000),expires_at:iso(now+120000)};
+ const body={contract:input.contract,contract_id:input.contract_id,submission:input.submission,envelope,signature_b64url:await sign(envelope)};
+ const c={user_id:'synthetic-ci-principal',contract_id:input.contract_id,audience:envelope.audience,task_id:envelope.task_id,nonce:envelope.nonce,issued_at:envelope.issued_at,expires_at:envelope.expires_at,public_key_b64url:input.trusted_public_key_b64url};
+ const pool=makePool();
+ try{
+  const resolveContext=createConfiguredChallengeResolver(JSON.stringify([c]));
+  const verify=createServerBoundWorkVerifier({pool,resolveContext});
+  await assert.rejects(verify('wrong-principal',body),/registered_challenge_required/);
+  const receipt=await verify(c.user_id,body);
+  assert.equal(receipt.status,'single_use_proof_reference_accepted');assert.equal(receipt.payment_verified,false);
+  await assert.rejects(verify(c.user_id,body),/replay_detected_or_store_unavailable/);
+ }finally{await pool.end();}
+});
