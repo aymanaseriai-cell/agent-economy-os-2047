@@ -170,7 +170,8 @@ async function authBoundaryFixture(){
   if(q.includes('pg_advisory_xact_lock'))return {command:'SELECT',rows:[{locked:''}]};
   if(q.includes('session_id=$3::uuid')){assert.deepEqual(p,[context.nonce,userId,sessionId]);return {command:'SELECT',rows:[{bound}]}}
   if(q.includes('registered_challenges'))return {command:'SELECT',rows:[context]};
-  if(q.includes('ae_replay_private.reserve')){claims++;return {command:'SELECT',rows:[{reserved:true}]}}
+  if(q.includes('ae_reservation_private.reserve')){claims++;return {command:'SELECT',rows:[{reserved:true}]}}
+  if(q.includes('ae_replay_private.reserve'))throw Error('legacy_reserve_forbidden');
   if(q==='COMMIT')commits++;
   return {command:q.startsWith('BEGIN')?'BEGIN':q.startsWith('SET')?'SET':q};
  },release(d){released=d}};
@@ -300,4 +301,16 @@ test('issuer refuses an assignment withdrawn during reauthentication',async()=>{
  resolveAssignment:async()=>++reads===1?{contract_id,audience,task_id,public_key_b64url}:null,
  issuerPool:{async query(){writes++;return {command:'INSERT',rowCount:1}}}});
  await assert.rejects(issue(f.token,'approved'),/assignment_changed/);assert.equal(writes,0);
+});
+
+test('authenticated verifier never falls back to legacy ledger reserve when function-only route unavailable',async()=>{
+ const f=await authBoundaryFixture();let attempted=0;
+ const connect=f.pool.connect;
+ f.pool.connect=async()=>{const client=await connect();const query=client.query.bind(client);client.query=async(q,p)=>{
+ if(q.includes('ae_reservation_private.reserve')){attempted++;throw Error('unavailable')}
+ if(q.includes('ae_replay_private.reserve'))throw Error('unexpected fallback');
+ return query(q,p);
+ };return client};
+ await assert.rejects(f.verify(f.token,f.request),/replay_store_unavailable/);
+ assert.equal(attempted,1);assert.equal(f.claims,0);assert.equal(f.commits,0);assert.equal(f.released,true);
 });
