@@ -294,3 +294,18 @@ test('complete closed staging composition: real restricted DB pools with synthet
   assert.equal(manifestAnchor(),after);
  }finally{await stop();await owner.query('DELETE FROM auth.sessions WHERE id IN ($1,$2)',[sessionId,other]);await owner.end()}
 });
+
+import {assertClosedStagingRuntimePools} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('startup guard accepts distinct restricted logins, denies swapped and owner connection',async()=>{
+ const sessionPool=new pg.Pool({...config,user:'session_app_ci',password:'disposable_session_ci_only'});
+ const issuerPool=new pg.Pool({...config,user:'issuer_app_ci',password:'disposable_issuer_ci_only'});
+ const verifierPool=new pg.Pool({...config,user:'verifier_app_ci',password:'disposable_verifier_ci_only'});
+ const owner=new pg.Pool({...config,user:'replay_ci',password:'disposable_ci_only'});
+ const expectedLogins={checker:'session_app_ci',issuer:'issuer_app_ci',verifier:'verifier_app_ci'};
+ const opts={sessionPool,issuerPool,verifierPool,expectedLogins};
+ try{
+  assert.equal(await assertClosedStagingRuntimePools(opts),true);
+  await assert.rejects(assertClosedStagingRuntimePools({...opts,sessionPool:owner}),/runtime_privilege_check_failed:checker/);
+  await assert.rejects(assertClosedStagingRuntimePools({...opts,sessionPool:issuerPool,issuerPool:sessionPool}),/runtime_privilege_check_failed:checker/);
+ }finally{await Promise.all([sessionPool.end(),issuerPool.end(),verifierPool.end(),owner.end()])}
+});
