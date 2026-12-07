@@ -270,3 +270,71 @@ export function createClosedStagingWorkService({auth,issuer,sessionPool,issuerPo
   verify:createSupabaseAuthenticatedWorkVerifier({auth,pool:verifierPool,issuer,sessionActive})
  });
 }
+
+// Startup diagnostic for the closed-staging runtime. Never use admin
+// credentials, SET ROLE impersonation, or caller-supplied role names.
+// Connection factory/transport and secret injection are external obligations.
+// This checks the sampled authenticated connection; it is not an ongoing
+// permission lease, nor proof of TLS at a pooler's client-facing endpoint.
+const runtimeGroups=Object.freeze({
+ checker:Object.freeze(['ae_session_checker']),
+ issuer:Object.freeze(['ae_challenge_issuer']),
+ verifier:Object.freeze(['ae_challenge_reader','ae_reservation_caller'])
+});
+const runtimeCheckSql=`
+WITH targets AS (
+ SELECT
+  (SELECT c.oid FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='ae_replay_private' AND c.relname='claims') AS ledger,
+  (SELECT c.oid FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='ae_challenge_private' AND c.relname='registered_challenges') AS registry,
+  (SELECT c.oid FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='auth' AND c.relname='sessions') AS sessions,
+  (SELECT c.oid FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='auth' AND c.relname='users') AS users,
+  (SELECT p.oid FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='ae_replay_private' AND p.proname='reserve' AND p.pronargs=2) AS legacy,
+  (SELECT p.oid FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='ae_reservation_private' AND p.proname='reserve' AND p.pronargs=2) AS reservation,
+  (SELECT p.oid FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='ae_session_private' AND p.proname='session_active' AND p.pronargs=2) AS oracle
+)
+SELECT
+ (current_user=session_user AND session_user::text=$1 AND r.rolcanlogin
+  AND NOT r.rolsuper AND NOT r.rolbypassrls AND NOT r.rolcreaterole
+  AND NOT r.rolcreatedb AND NOT r.rolreplication) AS identity_ok,
+ (ARRAY(SELECT x.rolname::text FROM pg_catalog.pg_roles x
+  WHERE x.oid<>r.oid AND pg_catalog.pg_has_role(r.oid,x.oid,'MEMBER')
+  ORDER BY x.rolname::text COLLATE "C")=$2::text[]
+ AND NOT EXISTS(SELECT 1 FROM pg_catalog.pg_roles x WHERE x.rolname::text=ANY($2::text[])
+  AND NOT pg_catalog.pg_has_role(r.oid,x.oid,'USAGE'))) AS groups_ok,
+ (NOT pg_catalog.has_any_column_privilege(r.oid,t.ledger,'SELECT,INSERT,UPDATE,REFERENCES')
+  AND NOT pg_catalog.has_table_privilege(r.oid,t.ledger,'DELETE,TRUNCATE,TRIGGER')
+  AND NOT pg_catalog.has_function_privilege(r.oid,t.legacy,'EXECUTE')
+  AND NOT pg_catalog.has_any_column_privilege(r.oid,t.sessions,'SELECT,INSERT,UPDATE,REFERENCES')
+  AND NOT pg_catalog.has_table_privilege(r.oid,t.sessions,'DELETE,TRUNCATE,TRIGGER')
+  AND NOT pg_catalog.has_any_column_privilege(r.oid,t.users,'SELECT,INSERT,UPDATE,REFERENCES')
+  AND NOT pg_catalog.has_table_privilege(r.oid,t.users,'DELETE,TRUNCATE,TRIGGER')) AS sensitive_tables_denied,
+ (pg_catalog.has_any_column_privilege(r.oid,t.registry,'SELECT')=($3='verifier')
+  AND pg_catalog.has_any_column_privilege(r.oid,t.registry,'INSERT')=($3='issuer')
+  AND NOT pg_catalog.has_any_column_privilege(r.oid,t.registry,'UPDATE,REFERENCES')
+  AND NOT pg_catalog.has_table_privilege(r.oid,t.registry,'DELETE,TRUNCATE,TRIGGER')
+  AND pg_catalog.has_function_privilege(r.oid,t.oracle,'EXECUTE')=($3='checker')
+  AND pg_catalog.has_function_privilege(r.oid,t.reservation,'EXECUTE')=($3='verifier')) AS interface_ok
+FROM targets t CROSS JOIN pg_catalog.pg_roles r
+WHERE r.rolname=session_user
+`;
+export async function assertClosedStagingRuntimePools({sessionPool,issuerPool,verifierPool,expectedLogins}={}){
+ const roles=['checker','issuer','verifier'];
+ if(!expectedLogins||Object.keys(expectedLogins).length!==3||
+    !roles.every(k=>Object.hasOwn(expectedLogins,k)&&typeof expectedLogins[k]==='string'&&/^[a-z][a-z0-9_]{0,62}$/.test(expectedLogins[k]))||
+    new Set(roles.map(k=>expectedLogins[k])).size!==3)throw Error('invalid_runtime_login_config');
+ const pools=[sessionPool,issuerPool,verifierPool];
+ if(new Set(pools).size!==3||pools.some(p=>!p||typeof p.query!=='function'))throw Error('separate_runtime_pools_required');
+ for(let i=0;i<roles.length;i++){
+  const role=roles[i],result=await pools[i].query(runtimeCheckSql,[expectedLogins[role],runtimeGroups[role],role]);
+  const row=result?.rows?.[0];
+  if(result?.command!=='SELECT'||result.rows.length!==1||
+    !row||!['identity_ok','groups_ok','sensitive_tables_denied','interface_ok'].every(k=>row[k]===true))
+     throw Error('runtime_privilege_check_failed:'+role);
+ }
+ return true;
+}
+// Prefer this startup wrapper for any later hosted closed-staging activation.
+export async function createCheckedClosedStagingWorkService(options){
+ await assertClosedStagingRuntimePools(options);
+ return createClosedStagingWorkService(options);
+}
