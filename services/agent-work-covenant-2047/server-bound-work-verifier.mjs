@@ -134,7 +134,15 @@ export function createVerifiedSupabaseIdentityResolver({auth,issuer,sessionActiv
    !Number.isSafeInteger(c.exp)||c.exp<=Math.floor(Date.now()/1000))throw Error('invalid_verified_claims');
   const identity=Object.freeze({userId:c.sub,sessionId:c.session_id,expiresAt:c.exp});
   const result=await auth.getUser(token),u=result?.data?.user;
-  if(result?.error||!u||u.id!==identity.userId||u.role!=='authenticated'||u.is_anonymous!==false||
+  if(result?.error||!u){
+   // Auth may reject a signed token before the final session lookup after logout.
+   // Normalize only when the independent checker confirms that session is inactive.
+   let inactive=false;
+   try{inactive=(await sessionActive(identity))===false}catch{}
+   if(inactive)throw Error('active_session_required');
+   throw Error('server_grant_required');
+  }
+  if(u.id!==identity.userId||u.role!=='authenticated'||u.is_anonymous!==false||
      u.app_metadata?.ae_rebuild_preview!==true)throw Error('server_grant_required');
   if(await sessionActive(identity)!==true||identity.expiresAt<=Math.floor(Date.now()/1000))throw Error('active_session_required');
   return identity;
