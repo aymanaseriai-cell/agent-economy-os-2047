@@ -195,3 +195,31 @@ test('session-bound issuer inserts only, wrong session denied, binding immutable
   assert.equal(receipt.status,'single_use_proof_reference_accepted');
  }finally{await Promise.all([issuer.end(),owner.end(),replay.end()]);}
 });
+
+import {createPostgresSessionChecker} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('private boolean session oracle via restricted login, synthetic disposable Auth-shaped table only',async()=>{
+ // The file's startup guards require the loopback CI database. Never run this
+ // fixture against any Supabase project or create synthetic provider Auth rows.
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1','-c',"CREATE SCHEMA auth; REVOKE ALL ON SCHEMA auth FROM PUBLIC; CREATE TABLE auth.sessions(id uuid PRIMARY KEY,user_id uuid NOT NULL,not_after timestamptz); ALTER TABLE auth.sessions ENABLE ROW LEVEL SECURITY; REVOKE ALL ON auth.sessions FROM PUBLIC;"],{timeout:10000,stdio:'pipe'});
+ const sql=readFileSync(new URL('../../services/agent-work-covenant-2047/postgres-session-oracle-review.sql',import.meta.url),'utf8');
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1'],{input:sql,timeout:10000,stdio:'pipe'});
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1','-c',"CREATE ROLE session_app_ci LOGIN PASSWORD 'disposable_session_ci_only' NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT NOBYPASSRLS; GRANT ae_session_checker TO session_app_ci;"],{timeout:10000,stdio:'pipe'});
+ const checker=new pg.Pool({...config,user:'session_app_ci',password:'disposable_session_ci_only'}),owner=new pg.Pool({...config,user:'replay_ci',password:'disposable_ci_only'}),replay=makePool();
+ const userId='11111111-1111-4111-8111-111111111111',sessionId='22222222-2222-4222-8222-222222222222',other='33333333-3333-4333-8333-333333333333',identity={userId,sessionId,expiresAt:Math.floor(Date.now()/1000)+120};
+ try{
+  await owner.query('INSERT INTO auth.sessions(id,user_id,not_after) VALUES($1,$2,now()+interval \'2 minutes\')',[sessionId,userId]);
+  const active=createPostgresSessionChecker(checker);
+  assert.equal(await active(identity),true);
+  assert.equal(await active({...identity,userId:other}),false);
+  assert.equal(await active({...identity,sessionId:other}),false);
+  await assert.rejects(checker.query('SELECT id FROM auth.sessions'),/permission denied/);
+  await assert.rejects(checker.query('SELECT ae_replay_private.reserve($1,$2)',['a'.repeat(64),new Date().toISOString()]),/permission denied/);
+  await assert.rejects(replay.query('SELECT ae_session_private.session_active($1,$2)',[sessionId,userId]),/permission denied/);
+  await owner.query("UPDATE auth.sessions SET not_after=now()-interval '1 second' WHERE id=$1",[sessionId]);
+  assert.equal(await active(identity),false);
+  await owner.query("UPDATE auth.sessions SET not_after=NULL WHERE id=$1",[sessionId]);
+  assert.equal(await active(identity),true);
+  await owner.query('DELETE FROM auth.sessions WHERE id=$1',[sessionId]);
+  assert.equal(await active(identity),false);
+ }finally{await Promise.all([checker.end(),owner.end(),replay.end()]);}
+});
