@@ -166,3 +166,32 @@ test('revocation commits while signed claim waits: atomic recheck denies it',asy
   await Promise.all([owner.end(),combined.end()]);
  }
 });
+
+import {createTrustedChallengeRegistrar} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+test('session-bound issuer inserts only, wrong session denied, binding immutable',async()=>{
+ const sql=readFileSync(new URL('../../services/agent-work-covenant-2047/postgres-session-bound-registry-review.sql',import.meta.url),'utf8');
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1'],{input:sql,timeout:10000,stdio:'pipe'});
+ execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1','-c',"CREATE ROLE issuer_app_ci LOGIN PASSWORD 'disposable_issuer_ci_only' NOSUPERUSER NOCREATEDB NOCREATEROLE INHERIT NOBYPASSRLS; GRANT ae_challenge_issuer TO issuer_app_ci;"],{timeout:10000,stdio:'pipe'});
+ const issuer=new pg.Pool({...config,user:'issuer_app_ci',password:'disposable_issuer_ci_only'});
+ const owner=new pg.Pool({...config,user:'replay_ci',password:'disposable_ci_only'}),replay=makePool();
+ try{
+  const {input,sign}=await fixture('pg-session-bound-ci');
+  const now=Math.floor(Date.now()/1000)*1000,iso=t=>new Date(t).toISOString().replace('.000Z','Z');
+  const e={...input.envelope,nonce:'SessionBoundFixture0000000001',issued_at:iso(now-1000),expires_at:iso(now+120000)};
+  const userId='11111111-1111-4111-8111-111111111111',sessionId='22222222-2222-4222-8222-222222222222',other='33333333-3333-4333-8333-333333333333';
+  const identity={userId,sessionId,expiresAt:now/1000+180};
+  const c={user_id:userId,contract_id:e.contract_id,audience:e.audience,task_id:e.task_id,nonce:e.nonce,public_key_b64url:input.trusted_public_key_b64url,issued_at:e.issued_at,expires_at:e.expires_at};
+  const register=createTrustedChallengeRegistrar({issuerPool:issuer,sessionActive:async()=>true});
+  assert.equal((await register(identity,c)).registered,true);
+  await assert.rejects(issuer.query('SELECT session_id FROM ae_challenge_private.registered_challenges'),/permission denied/);
+  await assert.rejects(issuer.query('UPDATE ae_challenge_private.registered_challenges SET revoked_at=now()'),/permission denied/);
+  await assert.rejects(issuer.query('SELECT ae_replay_private.reserve($1,$2)',['a'.repeat(64),e.expires_at]),/permission denied/);
+  await assert.rejects(owner.query('UPDATE ae_challenge_private.registered_challenges SET session_id=$1 WHERE nonce=$2',[other,e.nonce]),/registered_challenge_immutable/);
+  const body={contract:input.contract,contract_id:input.contract_id,submission:input.submission,envelope:e,signature_b64url:await sign(e)};
+  const before=manifestAnchor();
+  await assert.rejects(createAtomicPostgresWorkVerifier(replay,{requiredSessionId:other})(userId,body),/replay_store_unavailable/);
+  assert.equal(manifestAnchor(),before);
+  const receipt=await createAtomicPostgresWorkVerifier(replay,{requiredSessionId:sessionId})(userId,body);
+  assert.equal(receipt.status,'single_use_proof_reference_accepted');
+ }finally{await Promise.all([issuer.end(),owner.end(),replay.end()]);}
+});
