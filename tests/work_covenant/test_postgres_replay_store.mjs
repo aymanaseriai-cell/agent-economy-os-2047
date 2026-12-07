@@ -155,3 +155,55 @@ test('atomic verifier rechecks registered context after lock, denies revocation 
  assert.equal(calls.some(q=>q.includes('ae_replay_private.reserve')),false);
  assert.equal(calls.at(-1),'ROLLBACK');assert.equal(destroyed,true);
 });
+
+import {createSupabaseAuthenticatedWorkVerifier} from '../../services/agent-work-covenant-2047/server-bound-work-verifier.mjs';
+async function authBoundaryFixture(){
+ const f=await boundaryFixture();
+ const userId='11111111-1111-4111-8111-111111111111',sessionId='22222222-2222-4222-8222-222222222222';
+ const issuer='https://synthetic.supabase.co/auth/v1',token='synthetic.token.fixture';
+ const context={...f.context,user_id:userId};
+ const c={iss:issuer,aud:'authenticated',role:'authenticated',sub:userId,session_id:sessionId,exp:Math.floor(Date.now()/1000)+120};
+ const u={id:userId,role:'authenticated',is_anonymous:false,app_metadata:{ae_rebuild_preview:true},user_metadata:{}};
+ let active=true,reads=0,authCalls=0,commits=0,claims=0,released;
+ const auth={async getClaims(t){assert.equal(t,token);return {data:{claims:{...c}}}},async getUser(t){assert.equal(t,token);authCalls++;return {data:{user:structuredClone(u)}}}};
+ const client={async query(q,p){
+  if(q.includes('pg_advisory_xact_lock'))return {command:'SELECT',rows:[{locked:''}]};
+  if(q.includes('registered_challenges'))return {command:'SELECT',rows:[context]};
+  if(q.includes('ae_replay_private.reserve')){claims++;return {command:'SELECT',rows:[{reserved:true}]}}
+  if(q==='COMMIT')commits++;
+  return {command:q.startsWith('BEGIN')?'BEGIN':q.startsWith('SET')?'SET':q};
+ },release(d){released=d}};
+ const pool={async query(){reads++;return {command:'SELECT',rows:[context]}},connect:async()=>client};
+ const sessionActive=async identity=>{assert.equal(identity.userId,userId);assert.equal(identity.sessionId,sessionId);return active};
+ const verify=createSupabaseAuthenticatedWorkVerifier({auth,pool,issuer,sessionActive});
+ return {verify,token,request:f.request,c,u,pool,auth,issuer,sessionActive,setActive:x=>{active=x},get reads(){return reads},get authCalls(){return authCalls},get claims(){return claims},get commits(){return commits},get released(){return released}};
+}
+test('Supabase boundary gets verified identity and checks active session twice',async()=>{
+ const f=await authBoundaryFixture();const receipt=await f.verify(f.token,f.request);
+ assert.equal(receipt.status,'single_use_proof_reference_accepted');assert.equal(f.authCalls,2);assert.equal(f.claims,1);assert.equal(f.commits,1);assert.equal(f.released,false);
+});
+test('Supabase boundary refuses wrong issuer, subject, missing session and user metadata grant',async()=>{
+ for(const kind of ['issuer','subject','session','metadata','anonymous','expired']){
+  const f=await authBoundaryFixture();
+  if(kind==='issuer')f.c.iss='https://elsewhere.supabase.co/auth/v1';
+  if(kind==='subject')f.u.id='33333333-3333-4333-8333-333333333333';
+  if(kind==='session')delete f.c.session_id;
+  if(kind==='metadata'){f.u.app_metadata={};f.u.user_metadata={ae_rebuild_preview:true}}
+  if(kind==='anonymous')f.u.is_anonymous=true;
+  if(kind==='expired')f.c.exp=1;
+  await assert.rejects(f.verify(f.token,f.request));assert.equal(f.reads,0);assert.equal(f.claims,0);
+ }
+});
+test('Supabase boundary denies revoked session before lookup and during final transaction',async()=>{
+ const f=await authBoundaryFixture();f.setActive(false);
+ await assert.rejects(f.verify(f.token,f.request),/active_session_required/);assert.equal(f.reads,0);
+ const g=await authBoundaryFixture();let checks=0;
+ const verify=createSupabaseAuthenticatedWorkVerifier({auth:g.auth,pool:g.pool,issuer:g.issuer,sessionActive:async()=>++checks===1});
+ await assert.rejects(verify(g.token,g.request),/replay_store_unavailable/);
+ assert.equal(checks,2);assert.equal(g.claims,0);assert.equal(g.commits,0);assert.equal(g.released,true);
+});
+test('Supabase boundary requires trusted session checker and pinned issuer',async()=>{
+ const f=await authBoundaryFixture();
+ assert.throws(()=>createSupabaseAuthenticatedWorkVerifier({auth:f.auth,pool:f.pool,issuer:f.issuer}),/trusted_auth_and_session_checker_required/);
+ assert.throws(()=>createSupabaseAuthenticatedWorkVerifier({auth:f.auth,pool:f.pool,issuer:'https://untrusted.example',sessionActive:f.sessionActive}),/invalid_pinned_issuer/);
+});
