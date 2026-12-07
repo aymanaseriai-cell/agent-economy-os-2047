@@ -80,7 +80,8 @@ export function createPostgresChallengeResolver(registryPool){
 // and replay-writer memberships, no registry mutation or ledger administration.
 // Every registry revocation must use the migration's nonce-locking trigger.
 // The initial lookup is a snapshot; the final lookup under the lock is decisive.
-export function createAtomicPostgresWorkVerifier(pool){
+export function createAtomicPostgresWorkVerifier(pool,{authorizeContext}={}){
+ if(authorizeContext!==undefined&&typeof authorizeContext!=='function')throw Error('invalid_context_authorizer');
  if(!pool||typeof pool.connect!=='function')throw Error('replay_pool_required');
  const resolveContext=createPostgresChallengeResolver(pool);
  return bindVerifier(resolveContext,c=>async(key,expiry)=>{
@@ -97,6 +98,7 @@ export function createAtomicPostgresWorkVerifier(pool){
    // latest committed revocation, not the pre-lock snapshot.
    const fresh=await createPostgresChallengeResolver(client)(c.user_id,c.nonce);
    if(!fresh||!contextFields.every(k=>fresh[k]===c[k]))throw Error('registered_challenge_changed');
+   if(authorizeContext!==undefined&&await authorizeContext(fresh)!==true)throw Error('session_context_not_authorized');
    if(expiry!==c.expires_at||Date.now()>=Date.parse(expiry))throw Error('registered_challenge_expired');
    const r=await client.query('SELECT ae_replay_private.reserve($1::text,$2::timestamptz) AS reserved',[key,expiry]);
    if(r?.command!=='SELECT'||r.rows?.length!==1||typeof r.rows[0].reserved!=='boolean')throw Error('invalid_replay_store_response');
@@ -104,4 +106,40 @@ export function createAtomicPostgresWorkVerifier(pool){
   }catch(e){try{await client.query('ROLLBACK')}catch{}throw e}
   finally{client.release(!reusable)}
  });
+}
+
+// Review-only Supabase SDK boundary. auth must be a server-owned client for the
+// exact pinned issuer. getClaims verifies the token; getUser fetches fresh Auth
+// user data. sessionActive must independently confirm the actual session exists
+// and is eligible, not merely check a JWT or accept caller-supplied identifiers.
+// No token/metadata logging, no user-supplied signer or registration endpoint.
+// Recheck immediately before reservation; not a cross-system atomic Auth revoke.
+const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+export function createSupabaseAuthenticatedWorkVerifier({auth,pool,issuer,sessionActive}={}){
+ if(!auth||typeof auth.getClaims!=='function'||typeof auth.getUser!=='function'||typeof sessionActive!=='function')
+  throw Error('trusted_auth_and_session_checker_required');
+ if(typeof issuer!=='string'||!/^https:\/\/[a-z0-9-]+\.supabase\.co\/auth\/v1$/.test(issuer))throw Error('invalid_pinned_issuer');
+ async function authenticate(token){
+  if(typeof token!=='string'||token.length>16384||!(/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token)))throw Error('invalid_access_token');
+  const claimsResult=await auth.getClaims(token);
+  const c=claimsResult?.data?.claims;
+  if(claimsResult?.error||!c||c.iss!==issuer||
+   !(c.aud==='authenticated'||(Array.isArray(c.aud)&&c.aud.includes('authenticated')))||
+   c.role!=='authenticated'||!uuid.test(c.sub)||!uuid.test(c.session_id)||
+   !Number.isSafeInteger(c.exp)||c.exp<=Math.floor(Date.now()/1000))throw Error('invalid_verified_claims');
+  const result=await auth.getUser(token),u=result?.data?.user;
+  if(result?.error||!u||u.id!==c.sub||u.role!=='authenticated'||u.is_anonymous!==false||
+     u.app_metadata?.ae_rebuild_preview!==true)throw Error('server_grant_required');
+  const identity=Object.freeze({userId:c.sub,sessionId:c.session_id,expiresAt:c.exp});
+  if(await sessionActive(identity)!==true)throw Error('active_session_required');
+  return identity;
+ }
+ return async function verify(accessToken,body){
+  const original=await authenticate(accessToken);
+  const verifyAtomic=createAtomicPostgresWorkVerifier(pool,{authorizeContext:async context=>{
+   const fresh=await authenticate(accessToken);
+   return fresh.userId===original.userId&&fresh.sessionId===original.sessionId&&context.user_id===fresh.userId;
+  }});
+  return verifyAtomic(original.userId,body);
+ };
 }
