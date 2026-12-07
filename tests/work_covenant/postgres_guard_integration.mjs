@@ -232,7 +232,7 @@ test('function-only reservation: restricted concurrent callers, pause and checkp
  const a=new pg.Pool({...config,user:'verifier_app_ci',password:'disposable_verifier_ci_only'}),b=new pg.Pool({...config,user:'verifier_app_ci',password:'disposable_verifier_ci_only'}),owner=new pg.Pool({...config,user:'replay_ci',password:'disposable_ci_only'});
  try{
   const r=await owner.query("SELECT NOT rolcanlogin AND NOT rolbypassrls AND NOT rolsuper AS restricted FROM pg_roles WHERE rolname='ae_reservation_owner'");assert.equal(r.rows[0].restricted,true);
-  const roles=await a.query("SELECT has_any_column_privilege(current_user,'ae_replay_private.claims','SELECT,INSERT,UPDATE') AS table_access,has_function_privilege(current_user,'ae_replay_private.reserve(text,timestamptz)','EXECUTE') AS old_exec");
+  const roles=await a.query("SELECT has_any_column_privilege(current_user,(SELECT c.oid FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname='ae_replay_private' AND c.relname='claims'),'SELECT,INSERT,UPDATE') AS table_access,has_function_privilege(current_user,(SELECT p.oid FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='ae_replay_private' AND p.proname='reserve' AND p.pronargs=2),'EXECUTE') AS old_exec");
   assert.equal(roles.rows[0].table_access,false);assert.equal(roles.rows[0].old_exec,false);
   const key='7'.repeat(64),fresh='8'.repeat(64),expiry=new Date(Date.now()+120000).toISOString();
   const reserve=(p,k)=>p.query('SELECT ae_reservation_private.reserve($1,$2) AS reserved',[k,expiry]);
