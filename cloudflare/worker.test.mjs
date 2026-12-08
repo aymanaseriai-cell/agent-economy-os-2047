@@ -173,3 +173,39 @@ test("existing service health remains separate and reports fallback attribution"
   assert.equal(r.status, 200);
   assert.equal(r.headers.get("x-agent-economy-upstream"), "cloudflare-local-v4");
 });
+
+
+test("query strings on the allowlisted routes fail closed before any provider call",async()=>{
+ let calls=0;const upstream=async()=>{calls++;return new Response("unexpected")};
+ for(const path of ["/health?x=1","/demo?x=1","/worker-health?x=1","/v1/compile?x=1"]){
+   const req=path.startsWith("/v1/")?post(path,compileInput):new Request(base+path);
+   assert.equal((await workerFetch(req,{},upstream)).status,400);
+ }
+ assert.equal(calls,0);
+});
+test("ambiguous or malformed JSON and incorrect content type denied before upstream",async()=>{
+ let calls=0;const upstream=async()=>{calls++;return new Response("unexpected")};
+ for(const body of ['{"task":{},"task":{}}','{"task":{"title":"one","ti\\u0074le":"two"}}','[]','null','{','']){
+   const req=new Request(base+"/v1/compile",{method:"POST",headers:{"content-type":"application/json"},body});
+   assert.equal((await workerFetch(req,{},upstream)).status,400);
+ }
+ const wrong=new Request(base+"/v1/compile",{method:"POST",headers:{"content-type":"text/plain"},body:"{}"});
+ assert.equal((await workerFetch(wrong,{},upstream)).status,400);
+ const utf=new Request(base+"/v1/compile",{method:"POST",headers:{"content-type":"application/json"},body:new Uint8Array([0xc3,0x28])});
+ assert.equal((await workerFetch(utf,{},upstream)).status,400);
+ assert.equal(calls,0);
+});
+test("upstream redirect is not relayed or retried",async()=>{
+ for(const status of [301,302,307,308]){
+   let calls=0;
+   const r=await workerFetch(post("/v1/compile",compileInput),{},async()=>{calls++;return new Response(null,{status,headers:{location:"https://untrusted.invalid/"}})});
+   assert.equal(r.status,502);assert.equal(r.headers.has("location"),false);assert.equal(calls,1);
+ }
+});
+test("all upstream 4xx statuses are preserved without fallback",async()=>{
+ for(const status of [400,401,403,404,405,408,409,413,415,422,429,451]){
+   let calls=0;
+   const r=await workerFetch(post("/v1/compile",compileInput),{},async()=>{calls++;return new Response("denied",{status})});
+   assert.equal(r.status,status);assert.equal(r.headers.get("x-agent-economy-upstream"),"supabase-primary");assert.equal(calls,1);
+ }
+});

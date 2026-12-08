@@ -3,7 +3,7 @@
  * Stateless and read-only: no accounts, databases, external fetches,
  * credential handling, contracts signed on behalf of others, or payments.
  */
-import {API_VERSION,compileContract,evaluateContract,prepareEndorsement,verifyEndorsement,CovenantError} from "./core.mjs";
+import {API_VERSION,compileContract,evaluateContract,prepareEndorsement,verifyEndorsement,CovenantError,parseJsonNoDuplicateKeys} from "./core.mjs";
 const FUNCTION_NAME="agent-work-covenant-2047";
 const MAX_BODY=16_384;
 const HEADERS={
@@ -51,7 +51,7 @@ async function parseBody(req) {
   let start=0;
   for(const chunk of chunks) {all.set(chunk,start);start+=chunk.byteLength;}
   let body;
-  try {body=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(all));}
+  try {body=parseJsonNoDuplicateKeys(new TextDecoder("utf-8",{fatal:true}).decode(all));}
   catch {throw new CovenantError("invalid_json");}
   if(!body || typeof body!=="object" || Array.isArray(body)) throw new CovenantError("expected_json_object");
   return body;
@@ -263,8 +263,10 @@ async function gatewayDiscovery(path, isHead) {
 }
 
 export async function workerFetch(request, env={}, upstreamFetch=globalThis.fetch) {
-  const path=new URL(request.url).pathname;
+  const requestUrl=new URL(request.url);
+  const path=requestUrl.pathname;
   const method=request.method.toUpperCase();
+  if(requestUrl.search || requestUrl.hash) return rejectHTTP("unexpected_query_or_fragment",400);
   // Liveness of this Worker only, never of an upstream or the fallback.
   if(path==="/worker-health") {
     if(method!=="GET" && method!=="HEAD") return rejectHTTP("method_not_allowed",405,"GET, HEAD");
@@ -292,10 +294,17 @@ export async function workerFetch(request, env={}, upstreamFetch=globalThis.fetc
   if(method==="POST") {
     try { body=await boundedBody(request); }
     catch {return rejectHTTP("request_too_large",413);}
+    // Apply the same strict envelope parsing before either provider sees the body.
+    const type=request.headers.get("content-type")||"";
+    if(!/^application\/json(?:\s*;|$)/i.test(type)) return rejectHTTP("expected_application_json",400);
+    if(!body || body.byteLength===0) return rejectHTTP("missing_body",400);
+    try {
+      const parsed=parseJsonNoDuplicateKeys(new TextDecoder("utf-8",{fatal:true}).decode(body));
+      if(!parsed || typeof parsed!=="object" || Array.isArray(parsed)) return rejectHTTP("expected_json_object",400);
+    } catch {return rejectHTTP("invalid_json",400);}
   }
-  const url = new URL(request.url);
   // Endpoint name and origin are fixed. The caller cannot select a network target.
-  const target = PRIMARY_ORIGIN+PREFIX+path+url.search;
+  const target = PRIMARY_ORIGIN+PREFIX+path;
   const headers = new Headers();
   const contentType = request.headers.get("content-type");
   if(method==="POST" && contentType) headers.set("content-type",contentType);
@@ -307,6 +316,7 @@ export async function workerFetch(request, env={}, upstreamFetch=globalThis.fetc
   try {
     const r=await upstreamFetch(new Request(target,{...opts,signal:ctrl.signal}));
     // Do not bypass application errors, permission controls, or 429 rate-limits.
+    if(r.status>=300 && r.status<400) return rejectHTTP("unexpected_upstream_redirect",502);
     if(!CAN_RETRY.has(r.status)) return cloneResult(r,"supabase-primary",method==="HEAD");
   } catch {
     // Safe for these specific stateless endpoints only.
