@@ -53,6 +53,36 @@ def main():
             "'Fictional fixture for offline role verification.',true);")
         assert sql("SELECT count(*) FROM review_intake.inquiries;").stdout.strip() == "4"
         print("PASS: independent email accepted after concurrent requests")
+        # A real restricted login in the disposable container, not SET ROLE
+        # beneath a superuser session. Password is synthetic and never used elsewhere.
+        sql("ALTER ROLE review_intake_writer LOGIN PASSWORD 'synthetic-review-only-not-a-secret';")
+        login_cmd = ["docker", "exec", "-i", "-e",
+                     "PGPASSWORD=synthetic-review-only-not-a-secret", container,
+                     "psql", "-X", "-qAt", "-v", "ON_ERROR_STOP=1",
+                     "-h", "127.0.0.1", "-U", "review_intake_writer", "-d", "postgres"]
+        def restricted(source):
+            return subprocess.run(login_cmd, input=source, text=True, capture_output=True,
+                                  timeout=20, check=False)
+        identity = restricted("SELECT session_user || ':' || current_user;")
+        assert identity.returncode == 0 and identity.stdout.strip() == "review_intake_writer:review_intake_writer"
+        insert = restricted(
+            "INSERT INTO review_intake.inquiries "
+            "(organization,contact_email,buyer_type,agent_volume_band,use_case,consent_for_reply) "
+            "VALUES ('Synthetic','login@example.invalid','other','exploring',"
+            "'Fictional fixture for offline role verification.',true);")
+        assert insert.returncode == 0, "restricted login could not insert"
+        for statement in (
+            "SELECT contact_email FROM review_intake.inquiries;",
+            "SELECT marker FROM review_intake.payment_sentinel;",
+            "UPDATE review_intake.inquiries SET organization='changed';",
+            "DELETE FROM review_intake.inquiries;",
+            "SET ROLE review_intake_guard;",
+            "SET ROLE postgres;",
+        ):
+            denied_result = restricted(statement)
+            assert denied_result.returncode != 0 and "permission denied" in denied_result.stderr, statement
+        assert sql("SELECT count(*) FROM review_intake.inquiries;").stdout.strip() == "5"
+        print("PASS: authenticated restricted writer inserts but cannot read, modify, delete, or assume privileged roles")
     finally:
         sql("DROP SCHEMA review_intake CASCADE; "
             "DROP ROLE review_intake_writer; DROP ROLE review_intake_guard;")
