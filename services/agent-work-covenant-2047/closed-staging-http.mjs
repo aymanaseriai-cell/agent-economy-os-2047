@@ -17,7 +17,7 @@ const reply=(status,body)=>new Response(JSON.stringify(body),{status,headers:{
 }});
 const reject=(status,code)=>reply(status,{ok:false,error:{code}});
 class RequestError extends Error{constructor(status,code){super(code);this.status=status}}
-async function readBody(request){
+async function readBody(request,bodyReadTimeoutMs){
  const type=request.headers.get('content-type')||'';
  if(!/^application\/json(?:\s*;\s*charset\s*=\s*utf-8)?$/i.test(type))throw new RequestError(415,'expected_json');
  if(request.headers.has('content-encoding'))throw new RequestError(415,'unsupported_content_encoding');
@@ -25,16 +25,29 @@ async function readBody(request){
  if(claimed!==null&&(!/^(0|[1-9][0-9]*)$/.test(claimed)||!Number.isSafeInteger(Number(claimed))))throw new RequestError(400,'invalid_content_length');
  if(claimed!==null&&Number(claimed)>LIMIT)throw new RequestError(413,'request_too_large');
  if(!request.body)throw new RequestError(400,'missing_body');
- const reader=request.body.getReader(),chunks=[];let size=0;
- try{
+ const reader=request.body.getReader(),chunks=[];let size=0,complete=false,timer,abort;
+ const stopped=new Promise((_,reject)=>{
+  abort=()=>reject(new RequestError(400,'request_aborted'));
+  request.signal.addEventListener('abort',abort,{once:true});
+  if(request.signal.aborted)abort();
+  timer=setTimeout(()=>reject(new RequestError(408,'request_body_timeout')),bodyReadTimeoutMs);
+ });
+ const collect=async()=>{
   for(;;){
    const {done,value}=await reader.read();
-   if(done)break;
+   if(done){complete=true;break}
    size+=value.byteLength;
-   if(size>LIMIT){void reader.cancel().catch(()=>{});throw new RequestError(413,'request_too_large')}
-   chunks.push(value);
+   if(size>LIMIT)throw new RequestError(413,'request_too_large');
+   if(value.byteLength)chunks.push(value);
   }
- }finally{reader.releaseLock()}
+ };
+ try{await Promise.race([collect(),stopped])}
+ finally{
+  clearTimeout(timer);
+  request.signal.removeEventListener('abort',abort);
+  if(!complete)void reader.cancel().catch(()=>{});
+  reader.releaseLock();
+ }
  if(claimed!==null&&Number(claimed)!==size)throw new RequestError(400,'invalid_content_length');
  const bytes=new Uint8Array(size);let offset=0;
  for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.byteLength}
@@ -55,10 +68,11 @@ function verificationReceipt(result){
 }
 // Pure request adapter, independently testable with synthetic service doubles.
 // A scope string alone is not a deployment authorization.
-export function createSyntheticClosedStagingHandler({scope,service,mountPath='/v1/closed-staging'}={}){
+export function createSyntheticClosedStagingHandler({scope,service,mountPath='/v1/closed-staging',bodyReadTimeoutMs=5000}={}){
  if(scope!==SCOPE)throw Error('isolated_scope_required');
  if(typeof service?.issue!=='function'||typeof service?.verify!=='function')throw Error('checked_service_required');
  if(typeof mountPath!=='string'||!/^\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+$/.test(mountPath)||mountPath.length>200)throw Error('invalid_mount_path');
+ if(!Number.isInteger(bodyReadTimeoutMs)||bodyReadTimeoutMs<1||bodyReadTimeoutMs>30000)throw Error('invalid_body_read_timeout');
  const issue=mountPath+'/issue',verify=mountPath+'/verify';
  return async function handler(request){
   try{
@@ -68,7 +82,7 @@ export function createSyntheticClosedStagingHandler({scope,service,mountPath='/v
    const header=request.headers.get('authorization')||'';
    if(header.length>16391||!/^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/i.test(header))return reject(401,'access_token_required');
    const token=header.slice(7);
-   const body=await readBody(request);
+   const body=await readBody(request,bodyReadTimeoutMs);
    if(request.signal.aborted)return reject(400,'request_aborted');
    if(url.pathname===issue){
     if(!exactKeys(body,['assignment_id'])||typeof body.assignment_id!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(body.assignment_id))return reject(400,'invalid_request');
@@ -88,8 +102,8 @@ export function createSyntheticClosedStagingHandler({scope,service,mountPath='/v
 }
 // The only hosted composition path: check the actual restricted DB identities
 // first. Injected transport and configuration remain operator responsibilities.
-export async function createCheckedClosedStagingHttpHandler({scope,mountPath,...options}={}){
+export async function createCheckedClosedStagingHttpHandler({scope,mountPath,bodyReadTimeoutMs,...options}={}){
  if(scope!==SCOPE)throw Error('isolated_scope_required');
  const service=await createCheckedClosedStagingWorkService(options);
- return createSyntheticClosedStagingHandler({scope,mountPath,service});
+ return createSyntheticClosedStagingHandler({scope,mountPath,bodyReadTimeoutMs,service});
 }
