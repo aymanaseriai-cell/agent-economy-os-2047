@@ -34,7 +34,16 @@ async function readBody(request,bodyReadTimeoutMs){
  });
  const collect=async()=>{
   for(;;){
-   const {done,value}=await reader.read();
+   let chunk;
+   try{chunk=await reader.read()}
+   catch(error){
+    // Deno can fail the HTTP body read before notifying the request signal.
+    const TransportError=globalThis.Deno?.errors?.Http;
+    if(request.signal.aborted||(typeof TransportError==='function'&&error instanceof TransportError))
+     throw new RequestError(400,'request_aborted');
+    throw error;
+   }
+   const {done,value}=chunk;
    if(done){complete=true;break}
    size+=value.byteLength;
    if(size>LIMIT)throw new RequestError(413,'request_too_large');
