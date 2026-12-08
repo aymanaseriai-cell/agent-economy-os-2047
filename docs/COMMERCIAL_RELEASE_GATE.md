@@ -71,3 +71,11 @@ The current export-of-services page and FAQ state a general 90-day repatriation 
 These are preliminary operational safeguards, not an individualized legal or tax opinion. Do not assume the references establish eligibility for a particular legal form or provider.
 
 Until the applicable gates pass: free open-source tools and public non-sensitive scope discussion only; do not collect payments, disclose secrets, or send private data through GitHub Issues.
+
+## Fiat receiving readiness — review-only, 8 December 2026
+
+Keep legal and payment release on hold until final registration/status, permitted service category, tax/invoicing requirements, bank-approved receiving route and settlement documentation are verified privately. Filing an application is not approval. No legal identification numbers, bank account details, documents, customer identities or financial records belong in this public repository. No price, invoice number or binding request is issued by this rehearsal.
+
+The separate offline test `tests/test_fiat_invoice_reconciliation_rehearsal.py` uses only fictional USD full-amount invoice and bank-credit records. It tests currency/payer/beneficiary/amount matching, gross-minus-fee equals net, rejection of unconfirmed or conflicting evidence, and idempotent atomic settlement references under concurrent retries. No network or payment calls; no FX, partial payments, chargebacks or real bank authentication. Those cases require a reviewed design before real use. Real invoices, tax treatment, withholding, FX conversion, bank statements and receipts require separate authorization and confidential recordkeeping. Tests are not revenue or legal clearance. See #98 and retain the existing hold.
+
+    python3 -m unittest discover -s tests -p 'test_fiat_invoice_reconciliation_rehearsal.py' -v
