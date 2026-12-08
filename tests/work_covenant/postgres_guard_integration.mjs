@@ -391,3 +391,62 @@ test('logical restore of full security registry and ledger into a separate dispo
   if(made)run(primary,'DROP DATABASE '+target);
  }
 });
+
+
+test('abrupt PostgreSQL connection loss before and after commit preserves reservation semantics',async()=>{
+ // Disposable native CI only. Terminate only the two test-owned backend
+ // sessions; never invoke this against a hosted service or unrelated backend.
+ assert.equal(process.env.REPLAY_TEST_ONLY,'1');
+ assert.equal(process.env.PGHOST,'127.0.0.1');
+ assert.equal(process.env.PGPORT,'5432');
+ assert.equal(process.env.PGDATABASE,'replay91_ci');
+ assert.equal(process.env.PGUSER,'replay_ci');
+ assert.equal(process.env.PGPASSWORD,'disposable_ci_only');
+ const verifierConfig={...config,user:'verifier_app_ci',password:'disposable_verifier_ci_only'};
+ const owner=new pg.Pool({...config,user:'replay_ci',password:'disposable_ci_only'});
+ const fresh=new pg.Pool(verifierConfig);
+ const keyBefore='4ac1'.repeat(16),keyAfter='4ac2'.repeat(16);
+ const expiry=new Date(Date.now()+120000).toISOString();
+ const reserve=(c,key)=>c.query('SELECT ae_reservation_private.reserve($1,$2) AS reserved',[key,expiry]);
+ const retained=async key=>(await owner.query('SELECT EXISTS(SELECT 1 FROM ae_replay_private.claims WHERE replay_key=$1) AS retained',[key])).rows[0].retained;
+ const connections=[];
+ async function connect(){
+  const c=new pg.Client(verifierConfig);
+  c.on('error',()=>{}); // expected forced backend disconnect in this test only
+  connections.push(c);
+  await c.connect();
+  const identity=(await c.query('SELECT pg_backend_pid() AS pid,current_user AS role,current_database() AS db')).rows[0];
+  assert.equal(identity.role,'verifier_app_ci');assert.equal(identity.db,'replay91_ci');
+  assert.ok(Number.isInteger(identity.pid)&&identity.pid>0);
+  return {c,pid:identity.pid};
+ }
+ async function terminate({c,pid}){
+  // Verify exact target in pg_stat_activity and exclude own administrative backend.
+  const result=await owner.query(
+   "SELECT pg_terminate_backend(pid,5000) AS stopped FROM pg_stat_activity WHERE pid=$1 AND pid<>pg_backend_pid() AND datname='replay91_ci' AND usename='verifier_app_ci'",[pid]);
+  assert.deepEqual(result.rows,[{stopped:true}]);
+  await assert.rejects(c.query('SELECT 1'));
+ }
+ try{
+  assert.equal(await retained(keyBefore),false);assert.equal(await retained(keyAfter),false);
+  const a=await connect();
+  await a.c.query('BEGIN');
+  assert.equal((await reserve(a.c,keyBefore)).rows[0].reserved,true);
+  assert.equal(await retained(keyBefore),false); // still uncommitted
+  await terminate(a);
+  assert.equal(await retained(keyBefore),false);
+  assert.equal((await reserve(fresh,keyBefore)).rows[0].reserved,true);
+  assert.equal((await reserve(fresh,keyBefore)).rows[0].reserved,false);
+  const b=await connect();
+  await b.c.query('BEGIN');
+  assert.equal((await reserve(b.c,keyAfter)).rows[0].reserved,true);
+  assert.equal((await b.c.query('COMMIT')).command,'COMMIT');
+  assert.equal(await retained(keyAfter),true);
+  await terminate(b);
+  assert.equal(await retained(keyAfter),true);
+  assert.equal((await reserve(fresh,keyAfter)).rows[0].reserved,false);
+ }finally{
+  await Promise.allSettled(connections.map(c=>c.end()));
+  await Promise.all([fresh.end(),owner.end()]);
+ }
+});
