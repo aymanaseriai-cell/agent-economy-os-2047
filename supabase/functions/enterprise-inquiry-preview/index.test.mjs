@@ -57,6 +57,22 @@ test('enterprise inquiry handler (no network)', async (t) => {
       await expect(await handler(req),413,{error:'too_large'});
       assert.equal(cancelled,true);
     });
+    await t.test('stalled request is bounded and never reaches storage', {timeout:10000}, async()=>{
+      let cancelled=0;
+      const stream=new ReadableStream({start(c){c.enqueue(new Uint8Array([123]));},cancel(){cancelled++;return new Promise(()=>{});}});
+      const req=new Request(endpoint,{method:'POST',headers:{'x-enterprise-intake-token':fakeCaller},body:stream,duplex:'half'});
+      await expect(await handler(req),408,{error:'body_timeout'});
+      assert.equal(calls.length,0);assert.equal(cancelled,1);assert.equal(stream.locked,false);
+    });
+    await t.test('aborted request never reaches storage', {timeout:2000}, async()=>{
+      let cancelled=0;
+      const ctrl=new AbortController();
+      const stream=new ReadableStream({cancel(){cancelled++;}});
+      const req=new Request(endpoint,{method:'POST',headers:{'x-enterprise-intake-token':fakeCaller},body:stream,duplex:'half',signal:ctrl.signal});
+      const pending=handler(req);ctrl.abort();
+      await expect(await pending,408,{error:'body_aborted'});
+      assert.equal(calls.length,0);assert.equal(cancelled,1);assert.equal(stream.locked,false);
+    });
     await t.test('reject invalid UTF-8 before JSON parsing',async()=>{
       const req=new Request(endpoint,{method:'POST',headers:{'x-enterprise-intake-token':fakeCaller},body:new Uint8Array([34,255,34])});
       await expect(await handler(req),400,{error:'invalid_request'});
@@ -67,6 +83,21 @@ test('enterprise inquiry handler (no network)', async (t) => {
     await t.test('handle duplicate',async()=>{response=()=>Response.json({code:'23505'},{status:409});await expect(await send(valid),202,{status:'accepted_if_new'});});
     await t.test('handle rate limit',async()=>{response=()=>Response.json({code:'P0001',message:'inquiry rate exceeded'},{status:400});await expect(await send(valid),429,{error:'rate_limited'});});
     await t.test('hide upstream errors',async()=>{response=()=>Response.json({message:'private database detail'},{status:500});await expect(await send(valid),503,{error:'storage_unavailable'});});
+    await t.test('storage timeout aborts once without retry', {timeout:10000}, async()=>{
+      const before=calls.length;
+      response=()=>new Promise(()=>{});
+      await expect(await send(valid),503,{error:'storage_unavailable'});
+      assert.equal(calls.length,before+1);
+      assert.equal(calls.at(-1).options.signal.aborted,true);
+      assert.equal(calls.at(-1).options.redirect,'error');
+    });
+    await t.test('storage error response read is also bounded', {timeout:10000}, async()=>{
+      const before=calls.length;
+      response=()=>new Response(new ReadableStream({}),{status:503});
+      await expect(await send(valid),503,{error:'storage_unavailable'});
+      assert.equal(calls.length,before+1);
+      assert.equal(calls.at(-1).options.signal.aborted,true);
+    });
     await t.test('handle storage connection failure',async()=>{response=()=>{throw new Error('offline')};await expect(await send(valid),503,{error:'storage_unavailable'});});
   } finally {globalThis.fetch=originalFetch;if(originalDeno===undefined)delete globalThis.Deno;else globalThis.Deno=originalDeno;}
 });
