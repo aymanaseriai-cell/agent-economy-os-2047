@@ -2,7 +2,7 @@
 
 Only fictional fixed-currency, full-amount fixtures are accepted. This does
 not verify bank records, authorize contracting, create invoices, handle FX
-or partial transfers, or establish a lawful receiving channel.
+or partial transfers, or establish a lawful receiving channel. The reversal example covers only a\nconfirmed full reversal after an existing synthetic credit; out-of-order,\npartial, multi-currency or real settlements require separate review.
 """
 import sqlite3
 import tempfile
@@ -22,6 +22,10 @@ CREATE TABLE settlement (
     fee_minor INTEGER NOT NULL, net_minor INTEGER NOT NULL,
     CHECK(gross_minor>0 AND fee_minor>=0 AND net_minor>0
           AND gross_minor=fee_minor+net_minor)
+);
+CREATE TABLE reversal (
+    invoice_id TEXT PRIMARY KEY REFERENCES settlement(invoice_id),
+    reversal_ref TEXT UNIQUE NOT NULL
 );
 """
 INVOICE = ("fixture-invoice-a", "USD", 60000, "fixture-payer", "fixture-beneficiary")
@@ -63,12 +67,55 @@ def reconcile_fixture(path, invoice, record):
         ).fetchone()
         evidence = (reference, gross, fee, net)
         if prior:
+            if prior == evidence and db.execute("SELECT 1 FROM reversal WHERE invoice_id=?", (invoice,)).fetchone():
+                return "credit_already_reversed"
             return "already_reconciled" if prior == evidence else "invoice_already_used_or_drift"
         try:
             db.execute("INSERT INTO settlement VALUES (?,?,?,?,?)", (invoice, *evidence))
         except sqlite3.IntegrityError:
             return "bank_reference_already_used"
         return "synthetic_reconciled"
+
+def reverse_fixture(path, invoice, record):
+    """Full, after-credit reversal of a synthetic statement entry only."""
+    if record.get("source") != "fixture-bank-statement" or record.get("state") != "reversed":
+        return "unconfirmed"
+    original, correction = record.get("original_reference"), record.get("reference")
+    if not isinstance(invoice, str) or not invoice.startswith("fixture-invoice-"):
+        return "invalid_invoice"
+    if (not isinstance(original, str) or not original.startswith("fixture-bank-credit-")
+            or not isinstance(correction, str) or not correction.startswith("fixture-bank-reversal-")):
+        return "invalid_reference"
+    keys = ("gross_minor", "fee_minor", "net_minor")
+    if any(type(record.get(k)) is not int or not 0 <= record[k] <= 10**12 for k in keys):
+        return "invalid_amount"
+    with closing(sqlite3.connect(path, timeout=10)) as db, db:
+        db.execute("PRAGMA foreign_keys=ON")
+        db.execute("BEGIN IMMEDIATE")
+        credit = db.execute(
+            "SELECT s.bank_ref,i.currency,i.payer,i.beneficiary,s.gross_minor,s.fee_minor,s.net_minor "
+            "FROM settlement s JOIN invoices i ON i.id=s.invoice_id WHERE i.id=?", (invoice,)
+        ).fetchone()
+        if credit is None:
+            return "manual_review_unknown_credit"
+        expected = (original, *(record.get(k) for k in ("currency", "payer", "beneficiary", *keys)))
+        if credit != expected:
+            return "terms_mismatch"
+        existing = db.execute("SELECT reversal_ref FROM reversal WHERE invoice_id=?", (invoice,)).fetchone()
+        if existing:
+            return "already_reversed" if existing[0] == correction else "manual_review_reversal_conflict"
+        try:
+            db.execute("INSERT INTO reversal (invoice_id, reversal_ref) VALUES (?,?)", (invoice, correction))
+        except sqlite3.IntegrityError:
+            return "reversal_reference_already_used"
+        return "synthetic_reversed"
+
+def net_active_fixtures(path):
+    with closing(sqlite3.connect(path)) as db:
+        return db.execute(
+            "SELECT coalesce(sum(s.net_minor),0) FROM settlement s "
+            "WHERE NOT EXISTS (SELECT 1 FROM reversal r WHERE r.invoice_id=s.invoice_id)"
+        ).fetchone()[0]
 
 class FiatReconciliationRehearsal(unittest.TestCase):
     def setUp(self):
@@ -147,6 +194,48 @@ class FiatReconciliationRehearsal(unittest.TestCase):
         self.assertEqual(self.verify(), "synthetic_reconciled")
         self.assertEqual(self.verify(invoice="fixture-invoice-b",reference="fixture-bank-credit-b"), "synthetic_reconciled")
         self.assertEqual(self.totals(), (2,120000,3000,117000))
+
+    def reversal(self, invoice=INVOICE[0], **overrides):
+        record = {**BANK_RECORD, "reference": "fixture-bank-reversal-a",
+                  "original_reference": BANK_RECORD["reference"], "state": "reversed", **overrides}
+        return reverse_fixture(self.path, invoice, record)
+
+    def test_confirmed_full_reversal_removes_the_net_but_preserves_the_credit_entry(self):
+        self.assertEqual(self.verify(), "synthetic_reconciled")
+        self.assertEqual(net_active_fixtures(self.path), 58500)
+        self.assertEqual(self.reversal(), "synthetic_reversed")
+        self.assertEqual(self.totals(), (1,60000,1500,58500))
+        self.assertEqual(net_active_fixtures(self.path), 0)
+        self.assertEqual(self.verify(), "credit_already_reversed")
+
+    def test_reversal_replays_are_idempotent_under_concurrency(self):
+        self.assertEqual(self.verify(), "synthetic_reconciled")
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(lambda _: self.reversal(), range(12)))
+        self.assertEqual(results.count("synthetic_reversed"), 1)
+        self.assertEqual(results.count("already_reversed"), 11)
+        self.assertEqual(net_active_fixtures(self.path), 0)
+
+    def test_unconfirmed_wrong_identity_and_partial_reversals_do_not_change_balance(self):
+        self.assertEqual(self.verify(), "synthetic_reconciled")
+        self.assertEqual(self.reversal(source="customer-screenshot"), "unconfirmed")
+        self.assertEqual(self.reversal(state="pending"), "unconfirmed")
+        self.assertEqual(self.reversal(currency="EUR"), "terms_mismatch")
+        self.assertEqual(self.reversal(original_reference="fixture-bank-credit-b"), "terms_mismatch")
+        self.assertEqual(self.reversal(net_minor=57000), "terms_mismatch")
+        self.assertEqual(net_active_fixtures(self.path), 58500)
+
+    def test_unknown_credit_retained_for_manual_review_only(self):
+        self.assertEqual(self.reversal(), "manual_review_unknown_credit")
+        self.assertEqual(net_active_fixtures(self.path), 0)
+
+    def test_reversal_reference_cannot_change_two_invoices(self):
+        self.assertEqual(self.verify(), "synthetic_reconciled")
+        self.assertEqual(self.verify(invoice="fixture-invoice-b", reference="fixture-bank-credit-b"), "synthetic_reconciled")
+        self.assertEqual(self.reversal(), "synthetic_reversed")
+        self.assertEqual(self.reversal(invoice="fixture-invoice-b", original_reference="fixture-bank-credit-b"), "reversal_reference_already_used")
+        self.assertEqual(self.reversal(reference="fixture-bank-reversal-b"), "manual_review_reversal_conflict")
+        self.assertEqual(net_active_fixtures(self.path), 58500)
 
 if __name__ == "__main__":
     unittest.main()
