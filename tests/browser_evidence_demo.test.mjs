@@ -28,3 +28,20 @@ test("demo has no submission channel and homepage links to it", () => {
   assert.ok(!/<(?:form|input|textarea)\b/i.test(html));
   assert.ok(read("docs/index.html").includes('href="./evidence-demo.html"'));
 });
+
+
+test("cutover replay changes the evidence decision, not the fictional final report", async () => {
+  const {runInNewContext} = await import("node:vm");
+  const {createHash} = await import("node:crypto");
+  const html = read("docs/cutover-replay.html");
+  const script = html.match(/<script>([^]*?)<\/script>/)[1];
+  assert.ok(html.includes("sha256-" + createHash("sha256").update(script).digest("base64")));
+  assert.ok(html.includes("connect-src 'none'") && html.includes("form-action 'none'"));
+  assert.ok(!/<(?:form|input|iframe|script\s+[^>]*src)\b/i.test(html));
+  assert.ok(read("docs/index.html").includes('href="./cutover-replay.html"'));
+  const prefix = script.slice(0, script.indexOf("const $="));
+  const r = JSON.parse(runInNewContext(prefix + ";JSON.stringify({bad:score(traces.duplicate),good:score(traces.suppressed),finalState})"));
+  assert.deepEqual(r.bad,{externalConfirmations:2,decision:"HOLD"});
+  assert.deepEqual(r.good,{externalConfirmations:1,decision:"PASS_THIS_CHECK"});
+  assert.equal(r.finalState.status,"delivered");
+});
