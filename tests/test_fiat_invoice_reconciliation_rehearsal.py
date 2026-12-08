@@ -67,7 +67,11 @@ def reconcile_fixture(path, invoice, record):
         ).fetchone()
         evidence = (reference, gross, fee, net)
         if prior:
-            return "already_reconciled" if prior == evidence else "invoice_already_used_or_drift"
+            if prior != evidence:
+                return "invoice_already_used_or_drift"
+            if db.execute("SELECT 1 FROM fixture_reversal WHERE invoice_id=?", (invoice,)).fetchone():
+                return "credit_already_reversed"
+            return "already_reconciled"
         # Handle only the expected uniqueness conflict; other integrity failures
         # must propagate and roll back, never masquerade as a duplicate credit.
         inserted = db.execute(
@@ -220,7 +224,7 @@ class FiatReconciliationRehearsal(unittest.TestCase):
         self.assertEqual(self.reverse(), "synthetic_reversed")
         self.assertEqual(self.active_totals(), (0,0,0,0))
         self.assertEqual(self.totals(), (1,60000,1500,58500))
-        self.assertEqual(self.verify(), "already_reconciled")
+        self.assertEqual(self.verify(), "credit_already_reversed")
         self.assertEqual(self.active_totals(), (0,0,0,0))
 
     def test_reversal_rejects_unconfirmed_mismatched_and_unknown_credit(self):
@@ -244,6 +248,19 @@ class FiatReconciliationRehearsal(unittest.TestCase):
         self.assertEqual(results.count("synthetic_reversed"), 1)
         self.assertEqual(results.count("already_reversed"), 7)
         self.assertEqual(self.reverse(reversal_ref="fixture-bank-reversal-b"), "reversal_conflict")
+        self.assertEqual(self.active_totals(), (0,0,0,0))
+
+    def test_unexpected_reversal_integrity_failure_preserves_active_credit(self):
+        self.assertEqual(self.verify(), "synthetic_reconciled")
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("""CREATE TRIGGER fixture_reversal_reject BEFORE INSERT ON fixture_reversal
+                          BEGIN SELECT RAISE(ABORT, 'synthetic reversal fault'); END""")
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "synthetic reversal fault"):
+            self.reverse()
+        self.assertEqual(self.active_totals(), (1,60000,1500,58500))
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("DROP TRIGGER fixture_reversal_reject")
+        self.assertEqual(self.reverse(), "synthetic_reversed")
         self.assertEqual(self.active_totals(), (0,0,0,0))
 
     def test_reversal_reference_cannot_cancel_two_credits(self):
