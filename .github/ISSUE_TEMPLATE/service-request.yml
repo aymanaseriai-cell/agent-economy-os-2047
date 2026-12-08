@@ -1,54 +1,14 @@
 name: Ask about the free Buyer Gate evaluation
-description: Ask where to start with a free synthetic-only Buyer Gate evaluation.
+description: Find the current synthetic-only Buyer Gate evaluation.
 title: "[Service request] "
 labels: []
 body:
   - type: markdown
     attributes:
-      value: "Free synthetic-only evaluation; no quote, order or payment is requested. See issue #112 for the current opt-in instructions. This form is public. Do not share secrets, source code from private repos, personal or payment data."
-  - type: input
-    id: public-repository
-    attributes:
-      label: Public GitHub repository
-      description: Optional; leave blank if scope cannot be shared publicly.
-      placeholder: https://github.com/OWNER/REPO
-    validations:
-      required: false
-  - type: dropdown
-    id: requested-service
-    attributes:
-      label: What service do you want?
-      options:
-        - "Evaluate agent handoff evidence and buyer acceptance (enterprise audit)"
-        - Configure automated agent-evidence integrity checks
-        - Add safer GitHub Actions CI automation
-        - Review public agent-delivery pipeline
-        - Other (describe below)
-    validations:
-      required: true
-  - type: textarea
-    id: public-scope
-    attributes:
-      label: Public, non-sensitive scope
-      description: What should a successful result look like?
-    validations:
-      required: true
-  - type: dropdown
-    id: desired-next-step
-    attributes:
-      label: Preferred next step
-      options:
-        - Free technical scope discussion
-        - Help integrating the free Buyer Gate
-    validations:
-      required: true
-  - type: textarea
-    id: acceptance-criteria
-    attributes:
-      label: Acceptance criteria (optional, public only)
-      description: Describe one observable failure or check that would make the evaluation useful. Do not include confidential information.
-    validations:
-      required: false
+      value: |
+        [Open the free evaluation instructions in #112](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112).
+        You can download and run the bundled fictional example without a GitHub account. You do not need to open this form to try it.
+        No quote, order, payment, customer data, credentials, or repository link is requested. This issue is public.
   - type: checkboxes
     id: public-consent
     attributes:
