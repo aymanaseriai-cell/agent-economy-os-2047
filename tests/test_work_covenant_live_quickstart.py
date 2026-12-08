@@ -51,6 +51,17 @@ class QuickstartTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Unexpected evaluation"):
             check(client)
 
+    def test_nonobject_criterion_refused_without_second_post(self):
+        for malformed in (None, 7, "status_ok", []):
+            with self.subTest(malformed=malformed):
+                def change(path, n, response):
+                    if n == 2:
+                        response["results"][1] = malformed
+                client, calls = self.fixture(change=change)
+                with self.assertRaisesRegex(RuntimeError, "Unexpected criteria"):
+                    check(client)
+                self.assertEqual(len(calls), 2)
+
     def test_unearned_payment_refused(self):
         client, _ = self.fixture(change=lambda p,n,r: r.update(payment_verified=True) if n == 2 else None)
         with self.assertRaisesRegex(RuntimeError, "Unsupported payment"):
