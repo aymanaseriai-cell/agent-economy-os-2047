@@ -64,11 +64,13 @@ def reconcile_fixture(path, invoice, record):
         evidence = (reference, gross, fee, net)
         if prior:
             return "already_reconciled" if prior == evidence else "invoice_already_used_or_drift"
-        try:
-            db.execute("INSERT INTO settlement VALUES (?,?,?,?,?)", (invoice, *evidence))
-        except sqlite3.IntegrityError:
-            return "bank_reference_already_used"
-        return "synthetic_reconciled"
+        # Handle only the expected uniqueness conflict; other integrity failures
+        # must propagate and roll back, never masquerade as a duplicate credit.
+        inserted = db.execute(
+            "INSERT INTO settlement VALUES (?,?,?,?,?) ON CONFLICT(bank_ref) DO NOTHING",
+            (invoice, *evidence),
+        )
+        return "synthetic_reconciled" if inserted.rowcount == 1 else "bank_reference_already_used"
 
 class FiatReconciliationRehearsal(unittest.TestCase):
     def setUp(self):
@@ -142,6 +144,18 @@ class FiatReconciliationRehearsal(unittest.TestCase):
             result = list(pool.map(lambda i: self.verify(invoice=i), [INVOICE[0],"fixture-invoice-b"]))
         self.assertCountEqual(result, ["synthetic_reconciled", "bank_reference_already_used"])
         self.assertEqual(self.totals(), (1,60000,1500,58500))
+
+    def test_unexpected_integrity_failure_rolls_back_and_is_not_duplicate(self):
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("""CREATE TRIGGER fixture_reject BEFORE INSERT ON settlement
+                          BEGIN SELECT RAISE(ABORT, 'synthetic fault'); END""")
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "synthetic fault"):
+            self.verify()
+        self.assertEqual(self.totals(), (0, 0, 0, 0))
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("DROP TRIGGER fixture_reject")
+        self.assertEqual(self.verify(), "synthetic_reconciled")
+        self.assertEqual(self.totals(), (1, 60000, 1500, 58500))
 
     def test_separate_bank_references_and_invoices(self):
         self.assertEqual(self.verify(), "synthetic_reconciled")
