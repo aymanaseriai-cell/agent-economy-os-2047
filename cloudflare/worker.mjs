@@ -195,6 +195,7 @@ const COMPUTE = new Set(["/v1/compile","/v1/evaluate","/v1/endorsement-message",
 const CAN_RETRY = new Set([502,503,504,520,521,522,523,524,530]);
 const MAX_REQUEST = 16384;
 const TIMEOUT_MS = 2500;
+const BODY_TIMEOUT_MS = 5000;
 
 function rejectHTTP(code,status,allowed=null) {
   const headers = {
@@ -212,17 +213,31 @@ async function boundedBody(request) {
     throw new Error("request_too_large");
   if(!request.body) return null;
   const reader = request.body.getReader();
+  const deadlineAt = Date.now() + BODY_TIMEOUT_MS;
+  let timer, onAbort, complete=false;
   let n=0;
   const parts=[];
+  const deadline=new Promise((_,reject)=>{
+    timer=setTimeout(()=>reject(new Error("request_body_timeout")),BODY_TIMEOUT_MS);
+    onAbort=()=>reject(new Error("request_body_aborted"));
+    request.signal.addEventListener("abort",onAbort,{once:true});
+    if(request.signal.aborted) onAbort();
+  });
   try {
     while(true) {
-      const {done,value} = await reader.read();
-      if(done) break;
+      if(Date.now()>=deadlineAt) throw new Error("request_body_timeout");
+      const {done,value} = await Promise.race([reader.read(),deadline]);
+      if(done) {complete=true;break;}
       n+=value.byteLength;
-      if(n>MAX_REQUEST) {await reader.cancel();throw new Error("request_too_large");}
+      if(n>MAX_REQUEST) throw new Error("request_too_large");
       parts.push(value);
     }
-  } finally {reader.releaseLock();}
+  } finally {
+    clearTimeout(timer);
+    request.signal.removeEventListener("abort",onAbort);
+    if(!complete) {try {void reader.cancel().catch(()=>{});} catch {}}
+    reader.releaseLock();
+  }
   const bytes=new Uint8Array(n);
   let offset=0;
   for(const p of parts){bytes.set(p,offset);offset+=p.byteLength;}
@@ -292,11 +307,17 @@ export async function workerFetch(request, env={}, upstreamFetch=globalThis.fetc
     return gatewayDiscovery(path,method==="HEAD");
   let body=null;
   if(method==="POST") {
-    try { body=await boundedBody(request); }
-    catch {return rejectHTTP("request_too_large",413);}
-    // Apply the same strict envelope parsing before either provider sees the body.
+    // Reject the media type before reading any body or contacting a provider.
     const type=request.headers.get("content-type")||"";
     if(!/^application\/json(?:\s*;|$)/i.test(type)) return rejectHTTP("expected_application_json",400);
+    try { body=await boundedBody(request); }
+    catch(e) {
+      if(e.message==="request_too_large") return rejectHTTP("request_too_large",413);
+      if(e.message==="request_body_timeout" || e.message==="request_body_aborted")
+        return rejectHTTP(e.message,408);
+      return rejectHTTP("invalid_request_body",400);
+    }
+    // Apply the same strict envelope parsing before either provider sees the body.
     if(!body || body.byteLength===0) return rejectHTTP("missing_body",400);
     try {
       const parsed=parseJsonNoDuplicateKeys(new TextDecoder("utf-8",{fatal:true}).decode(body));
