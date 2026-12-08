@@ -209,3 +209,52 @@ test("all upstream 4xx statuses are preserved without fallback",async()=>{
    assert.equal(r.status,status);assert.equal(r.headers.get("x-agent-economy-upstream"),"supabase-primary");assert.equal(calls,1);
  }
 });
+
+
+test("stalled body times out without waiting for cancellation or contacting upstream", {timeout:10000}, async()=>{
+  let calls=0, cancelled=0;
+  const stream=new ReadableStream({
+    start(c){c.enqueue(new TextEncoder().encode("{"));},
+    cancel(){cancelled++;return new Promise(()=>{});}
+  });
+  const req=new Request(base+"/v1/compile",{method:"POST",headers:{"content-type":"application/json"},body:stream,duplex:"half"});
+  const r=await workerFetch(req,{},async()=>{calls++;return new Response("unexpected");});
+  assert.equal(r.status,408);
+  assert.equal((await r.json()).error.code,"request_body_timeout");
+  assert.equal(calls,0);assert.equal(cancelled,1);assert.equal(stream.locked,false);
+});
+
+test("aborted body fails closed before provider access", {timeout:2000}, async()=>{
+  let calls=0, cancelled=0;
+  const ctrl=new AbortController();
+  const stream=new ReadableStream({cancel(){cancelled++;}});
+  const req=new Request(base+"/v1/compile",{method:"POST",headers:{"content-type":"application/json"},body:stream,duplex:"half",signal:ctrl.signal});
+  const pending=workerFetch(req,{},async()=>{calls++;return new Response("unexpected");});
+  ctrl.abort();
+  const r=await pending;
+  assert.equal(r.status,408);
+  assert.equal((await r.json()).error.code,"request_body_aborted");
+  assert.equal(calls,0);assert.equal(cancelled,1);assert.equal(stream.locked,false);
+});
+
+test("oversized streaming body is denied even if cancel never resolves", {timeout:2000}, async()=>{
+  let calls=0,cancelled=0;
+  const stream=new ReadableStream({
+    start(c){c.enqueue(new Uint8Array(16385));},
+    cancel(){cancelled++;return new Promise(()=>{});}
+  });
+  const req=new Request(base+"/v1/compile",{method:"POST",headers:{"content-type":"application/json"},body:stream,duplex:"half"});
+  const r=await workerFetch(req,{},async()=>{calls++;return new Response("unexpected");});
+  assert.equal(r.status,413);assert.equal(calls,0);
+  assert.equal(cancelled,1);assert.equal(stream.locked,false);
+});
+
+test("wrong media type is denied without locking a stalled upload", {timeout:2000}, async()=>{
+  let calls=0;
+  const stream=new ReadableStream({});
+  const req=new Request(base+"/v1/compile",{method:"POST",headers:{"content-type":"text/plain"},body:stream,duplex:"half"});
+  const r=await workerFetch(req,{},async()=>{calls++;return new Response("unexpected");});
+  assert.equal(r.status,400);
+  assert.equal((await r.json()).error.code,"expected_application_json");
+  assert.equal(calls,0);assert.equal(stream.locked,false);
+});
