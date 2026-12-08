@@ -1,11 +1,11 @@
-name: Request a custom integration quote
-description: Request a human-approved price for GitHub automation and evidence verification integration.
+name: Ask about the free Buyer Gate evaluation
+description: Ask where to start with a free synthetic-only Buyer Gate evaluation.
 title: "[Service request] "
 labels: []
 body:
   - type: markdown
     attributes:
-      value: "Free scope discussion; no purchase is made by opening this issue. Indicative pricing: small integrations from USD 49; bounded enterprise pilot USD 750. Neither is a binding quote or payment request. This form is public. Do not share secrets, source code from private repos, personal or payment data."
+      value: "Free synthetic-only evaluation; no quote, order or payment is requested. See issue #112 for the current opt-in instructions. This form is public. Do not share secrets, source code from private repos, personal or payment data."
   - type: input
     id: public-repository
     attributes:
@@ -40,7 +40,6 @@ body:
       options:
         - Free technical scope discussion
         - Help integrating the free Buyer Gate
-        - Explore a scoped paid pilot (no payment now)
     validations:
       required: true
   - type: textarea
