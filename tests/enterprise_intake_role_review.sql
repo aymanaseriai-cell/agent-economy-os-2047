@@ -33,6 +33,11 @@ CREATE POLICY writer_insert ON review_intake.inquiries FOR INSERT TO review_inta
 CREATE FUNCTION review_intake.rate_guard() RETURNS trigger
 LANGUAGE plpgsql SECURITY INVOKER SET search_path TO '' AS $guard$
 BEGIN
+  -- The count after the lock needs a fresh snapshot. Reject untested isolation
+  -- modes rather than allowing a stale snapshot to defeat the rate limit.
+  IF pg_catalog.current_setting('transaction_isolation') <> 'read committed' THEN
+    RAISE EXCEPTION 'unsupported intake transaction isolation' USING ERRCODE='0A000';
+  END IF;
   PERFORM pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(lower(btrim(NEW.contact_email)), 0));
   IF (SELECT count(*) FROM review_intake.inquiries
       WHERE lower(btrim(contact_email))=lower(btrim(NEW.contact_email))
