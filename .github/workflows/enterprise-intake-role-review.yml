@@ -3,10 +3,12 @@ on:
   push:
     paths:
       - "tests/enterprise_intake_role_review.sql"
+      - "tests/enterprise_intake_concurrency_review.py"
       - ".github/workflows/enterprise-intake-role-review.yml"
   pull_request:
     paths:
       - "tests/enterprise_intake_role_review.sql"
+      - "tests/enterprise_intake_concurrency_review.py"
       - ".github/workflows/enterprise-intake-role-review.yml"
 permissions:
   contents: read
@@ -32,3 +34,7 @@ jobs:
         env:
           PG_CONTAINER: ${{ job.services.postgres.id }}
         run: docker exec -i "$PG_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U postgres -d postgres < tests/enterprise_intake_role_review.sql
+      - name: Test independent concurrent synthetic sessions
+        env:
+          PG_CONTAINER: ${{ job.services.postgres.id }}
+        run: python3 tests/enterprise_intake_concurrency_review.py
