@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-08",
+  "surface": "Floot Recovery development preview / Supabase Rebuild Auth",
+  "runtimeBase": "26eca3e4ef58eb8f0dce151d600ecc76f473ddd5",
+  "syntheticUsers": 2,
+  "distinct": true,
+  "results": [
+    {
+      "providerSignIn": 200,
+      "previewAccepted": 200,
+      "returnsBooleanOnly": true,
+      "localLogout": 204,
+      "previewAfterLogout": 401
+    },
+    {
+      "providerSignIn": 200,
+      "previewAccepted": 200,
+      "returnsBooleanOnly": true,
+      "localLogout": 204,
+      "previewAfterLogout": 401
+    }
+  ],
+  "cleanup": {
+    "temporaryUsers": 0,
+    "temporarySessions": 0
+  },
+  "published": false,
+  "candidateEvidenceTableApplied": false,
+  "scope": "Auth acceptance and observed rejection after local sign-out; not Data API tenant isolation or persistent deployment"
+}
