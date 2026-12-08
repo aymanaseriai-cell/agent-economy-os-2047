@@ -221,16 +221,16 @@ async function boundedBody(request) {
     timer=setTimeout(()=>reject(new Error("request_body_timeout")),BODY_TIMEOUT_MS);
     onAbort=()=>reject(new Error("request_body_aborted"));
     request.signal.addEventListener("abort",onAbort,{once:true});
-    if(request.signal.aborted) onAbort();
   });
   try {
     while(true) {
+      if(request.signal.aborted) throw new Error("request_body_aborted");
       if(Date.now()>=deadlineAt) throw new Error("request_body_timeout");
       const {done,value} = await Promise.race([reader.read(),deadline]);
       if(done) {complete=true;break;}
       n+=value.byteLength;
       if(n>MAX_REQUEST) throw new Error("request_too_large");
-      parts.push(value);
+      if(value.byteLength) parts.push(value);
     }
   } finally {
     clearTimeout(timer);
