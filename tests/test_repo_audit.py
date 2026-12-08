@@ -69,25 +69,7 @@ class RepoAuditTests(unittest.TestCase):
         self.assertEqual(re.findall(r"^  - type: (\w+)$", form, re.M),
                          ["markdown", "checkboxes"])
         self.assertIn(TRIAL_URL, form)
-        title = re.search(r'^title: "([^"]+)"
-        response = build_response({"title": "[Free audit] please check", "body": "_No response_"}, fetch=fake_fetch)
-        self.assertIn("Please include a full public repository link", response)
-        self.assertNotIn("USD $750", response)
-
-    def test_free_audit_rejects_non_repository_url(self):
-        for url in ("https://github.com/example/demo/issues/12", "https://github.com/example/demo?x=1"):
-            with self.subTest(url=url):
-                def unexpected_fetch(path):
-                    self.fail("Must not audit a non-repository URL")
-                response = build_response({"title": "[Free audit] demo", "body": url}, fetch=unexpected_fetch)
-                self.assertIn("Please include a full public repository link", response)
-
-    def test_does_not_respond_unrelated(self):
-        self.assertIsNone(build_response({'title': 'Bug: broken'}))
-
-if __name__ == '__main__':
-    unittest.main()
-, form, re.M).group(1)
+        title = re.search(r'^title: "([^"]+)"$', form, re.M).group(1)
         self.assertEqual(title, "[Service request] ")
         heading = re.search(r"^      label: (.+)$", form, re.M).group(1)
         self.assertEqual(heading, "Public submission acknowledgement")
