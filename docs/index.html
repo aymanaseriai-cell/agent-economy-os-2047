@@ -27,13 +27,13 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,5.5vw,4.6rem);line-height:1.04;l
 </style>
 </head>
 <body><div class="wrap">
-<header><nav aria-label="Site navigation"><span class="logo">AGENT ECONOMY OS 2047</span><a href="#strategic-roadmap">Roadmap</a><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047">GitHub source</a></nav></header>
+<header><nav aria-label="Site navigation"><span class="logo">AGENT ECONOMY OS 2047</span><a href="#local-quickstart">Local quickstart</a><a href="#strategic-roadmap">Roadmap</a><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047">GitHub source</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="hero-title"><div>
 <p class="kicker">Buyer Gate · Free technical preview</p>
 <h1 id="hero-title">Check AI-agent handoffs before you accept them.</h1>
 <p class="lead">Set the evidence you expect from a coding agent. Buyer Gate checks the delivered files against the requirements you pinned and flags what's missing before you sign off.</p>
-<div class="actions"><a class="button primary" href="./evidence-demo.html">Try the browser demo</a><a class="button" href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/tag/v0.1.0#run-the-free-local-example">Run Buyer Gate locally (free)</a></div>
+<div class="actions"><a class="button primary" href="./evidence-demo.html">Try the browser demo</a><a class="button" href="#local-quickstart">Run Buyer Gate locally (free)</a></div>
 <p class="small">The published v0.1.0 beta is for bundled synthetic files only. No account, API key, uploads or payment for either trial.</p>
 </div><aside class="panel" aria-labelledby="handoff"><p class="kicker">Sample handoff</p><h2 id="handoff">A successful run is not the same as enough evidence.</h2>
 <ol><li><strong>You define:</strong> a repair test is required.</li><li><strong>The handoff declares:</strong> the repair test was skipped.</li><li><strong>The evidence check:</strong> flags the gap before you accept.</li></ol>
@@ -43,6 +43,18 @@ h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2rem,5.5vw,4.6rem);line-height:1.04;l
 <article><h3>2. Run the pinned example</h3><p>Use Python and the v0.1.0 release with its bundled fixtures. Use a new, unused report filename and do not substitute customer or untrusted artifacts. The browser demo is an illustration; the local trial checks a separately pinned policy digest.</p><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/tag/v0.1.0#run-the-free-local-example">Read the local quickstart</a> · <a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/tag/v0.1.0">Release notes</a></article>
 <article><h3>3. Compare with your checklist</h3><p>Did the check find a gap your current process misses? Report only the outcome. Do not share private files, policies or logs.</p><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112">Optional feedback on GitHub (public)</a></article>
 </div></section>
+<section class="section panel" id="local-quickstart" aria-labelledby="local-quickstart-title">
+<h2 id="local-quickstart-title">Run the two-case local quickstart</h2>
+<p>Use the released synthetic example only. Download and extract the <a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/archive/9fea44ad5b3a213a2a3f0ee1de688e2411d3cf0f.zip">source ZIP pinned to the v0.1.0 commit</a>, then open a terminal in the extracted directory. Python 3 is required; use <code>python3</code> instead of <code>python</code> if that is your launcher. Use a fresh extracted directory so the two report filenames are unused.</p>
+<h3>1. Check the approved example</h3>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code id="quickstart-pass">python buyer-gate/check.py examples/buyer-gate/policy.json --policy-sha256 c5975a5a7d21fc9cfa78412e43452abd8c8c5012c2c36bdd996843a0569d675b --root examples/buyer-gate --json-out buyer-gate-report.json</code></pre>
+<p>Expected: exit code 0 and <code>local_checks_passed: true</code> in <code>buyer-gate-report.json</code>.</p>
+<h3>2. Deliberately reject an unapproved policy pin</h3>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere"><code id="quickstart-reject">python buyer-gate/check.py examples/buyer-gate/policy.json --policy-sha256 0000000000000000000000000000000000000000000000000000000000000000 --root examples/buyer-gate --json-out buyer-gate-rejected.json</code></pre>
+<p>Expected: exit code 1 and <code>policy_pin_matched: false</code> in <code>buyer-gate-rejected.json</code>. The all-zero digest is deliberately incorrect; it is not an approved policy.</p>
+<p class="small">These two commands only evaluate bundled synthetic files. They do not prove an agent ran its tests, buyer authorization, independent provenance, payment or production readiness. For actual buyer-controlled acceptance, independently approve and hold the policy digest outside the producer's checkout. Do not upload reports, credentials or customer files. No account, external service or payment is needed to run the local checks.</p>
+<p><a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/tag/v0.1.0">Original v0.1.0 release and limitations</a> · <a href="./evidence-demo.html">Return to the browser example</a></p>
+</section>
 <section class="section panel" aria-labelledby="enterprise-audit"><h2 id="enterprise-audit">Scope and limitations</h2>
 <p>Buyer Gate checks evidence against buyer-defined rules. It does not establish who ran a test, the provenance or freshness of submitted files, or whether a buyer authorized release. Do not use the trials on customer files or production data.</p>
 <p><a href="./design-partner.html">Discuss a nonbinding design partnership</a> or <a href="https://github.com/aymanaseriai-cell/agent-economy-os-2047#verify-ai-agent-evidence-locally">explore the open-source integrity checker</a>.</p></section>
