@@ -5,6 +5,8 @@
 
 **A working open-source toolkit for evidence integrity in AI-agent workflows and automatic public GitHub readiness reviews.**
 
+**Watch:** [Agent Economy OS on YouTube](https://www.youtube.com/channel/UCUdWqp0luxuYFQ7pBqq2t9A) · [22-second Buyer Gate example with fictional data](https://www.youtube.com/shorts/gQUqiW1MG2s).
+
 ## Buyer-controlled AI agent acceptance gate — reusable GitHub Action
 
 A free technical integration available at the repository's existing root action **and** standalone `buyer-gate/` action. A buyer first specifies and separately pins a technical acceptance policy; the gate checks files produced by an AI agent, rejects policy substitution and mismatched output, and creates a machine-readable report. **A changed producer-controlled manifest is not independent approval**, and even a passing buyer policy check is not external provenance or proof of execution.
