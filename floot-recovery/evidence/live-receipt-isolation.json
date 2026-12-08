@@ -1,0 +1,42 @@
+{
+  "day": "2026-12-08",
+  "scope": "Floot Recovery unpublished preview and isolated Supabase Rebuild",
+  "path": "GET /_api/__dev/recovery-receipts",
+  "browserTest": {
+    "proof": [
+      {
+        "login": 200,
+        "preview": 200,
+        "noStore": true,
+        "count": 1,
+        "own": true,
+        "ownerFieldAbsent": true,
+        "logout": 204,
+        "revoked": 401
+      },
+      {
+        "login": 200,
+        "preview": 200,
+        "noStore": true,
+        "count": 1,
+        "own": true,
+        "ownerFieldAbsent": true,
+        "logout": 204,
+        "revoked": 401
+      }
+    ]
+  },
+  "typecheck": "clean",
+  "specFilesPassed": 8,
+  "cleanup": {
+    "testUsers": 0,
+    "testSessions": 0,
+    "readAccess": {
+      "authenticated": false,
+      "anon": false
+    },
+    "fixtureTableRetained": true,
+    "dropApproval": "cancelled before execution"
+  },
+  "production": false
+}
