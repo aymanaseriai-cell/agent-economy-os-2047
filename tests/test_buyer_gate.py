@@ -112,6 +112,41 @@ class BuyerPinnedGateTests(unittest.TestCase):
         self.pin = self.save()
         self.assertEqual(self.run_gate()["results"][1]["result"], "FAIL")
 
+    def test_decimal_equality_does_not_round_distinct_values(self):
+        self.policy["requirements"] = [
+            {"id": "exact_decimal", "type": "json_pointer_equals",
+             "path": "outputs/answer.json", "pointer": "/value", "expected": 0.1}
+        ]
+        self.pin = self.save()
+        artifact = self.p / "outputs" / "answer.json"
+        artifact.write_text('{"value":0.10000000000000000001}')
+        self.assertFalse(self.run_gate()["local_checks_passed"])
+        artifact.write_text('{"value":0.100}')
+        self.assertTrue(self.run_gate()["local_checks_passed"])
+
+    def test_large_exponents_do_not_collapse_to_infinity(self):
+        self.policy["requirements"] = [
+            {"id": "exact_decimal", "type": "json_pointer_equals",
+             "path": "outputs/answer.json", "pointer": "/value", "expected": 0.1}
+        ]
+        self.save()
+        self.path.write_text(self.path.read_text().replace('"expected": 0.1', '"expected": 1e999'))
+        self.pin = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        artifact = self.p / "outputs" / "answer.json"
+        artifact.write_text('{"value":2e999}')
+        self.assertFalse(self.run_gate()["local_checks_passed"])
+        artifact.write_text('{"value":1e999}')
+        self.assertTrue(self.run_gate()["local_checks_passed"])
+
+    def test_tiny_decimal_does_not_collapse_to_zero(self):
+        self.policy["requirements"] = [
+            {"id": "exact_decimal", "type": "json_pointer_equals",
+             "path": "outputs/answer.json", "pointer": "/value", "expected": 0.0}
+        ]
+        self.pin = self.save()
+        (self.p / "outputs" / "answer.json").write_text('{"value":1e-999}')
+        self.assertFalse(self.run_gate()["local_checks_passed"])
+
     def test_json_pointer_escapes_and_array(self):
         x = {"a/b": {"~key": ["ok", "done"]}}
         self.assertEqual(pointer_value(x, "/a~1b/~0key/1"), "done")
@@ -142,6 +177,30 @@ class BuyerPinnedGateTests(unittest.TestCase):
         self.policy["requirements"][0]["path"] = "linked/answer.json"
         self.pin = self.save()
         self.assertEqual(self.run_gate()["errors"], ["SYMLINK_NOT_ALLOWED"])
+
+    def test_duplicate_artifact_keys_denied(self):
+        self.pin = self.save()
+        (self.p / "outputs" / "answer.json").write_text('{"result":"rejected","result":"approved","count":2}')
+        self.assertFalse(self.run_gate()["local_checks_passed"])
+
+    def test_duplicate_policy_keys_denied(self):
+        self.save()
+        raw = self.path.read_text().replace('"schema":', '"schema":"wrong","schema":', 1)
+        self.path.write_text(raw)
+        self.pin = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        self.assertEqual(self.run_gate()["errors"], ["INVALID_POLICY_JSON"])
+
+    def test_unhashable_type_denied(self):
+        self.policy["requirements"][0]["type"] = []
+        self.pin = self.save()
+        self.assertEqual(self.run_gate()["errors"], ["UNSUPPORTED_REQUIREMENT"])
+
+    def test_oversize_policy_denied(self):
+        self.save()
+        self.path.write_bytes(b" " * 65537)
+        self.pin = hashlib.sha256(self.path.read_bytes()).hexdigest()
+        self.assertEqual(self.run_gate()["errors"], ["POLICY_TOO_LARGE"])
+
 
 if __name__ == "__main__":
     unittest.main()

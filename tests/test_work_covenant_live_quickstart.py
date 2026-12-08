@@ -1,44 +1,71 @@
+import copy
 import unittest
-from examples.work_covenant_live_quickstart import check
+from examples.work_covenant_live_quickstart import (
+    check, CONTRACT, CONTRACT_ID, SAMPLE, SCHEMA, PROOFS, NoRedirect, unique_pairs)
 
-class WorkCovenantLiveQuickstartTests(unittest.TestCase):
-    def make_client(self, *, negative_passes=False, fake_buyer=False):
+class QuickstartTests(unittest.TestCase):
+    def fixture(self, *, change=None, provider="cloudflare-local-v4"):
         calls = []
-        demo = {"ok": True, "contract": {"criteria": []}, "contract_id": "demo123",
-                "sample_submission": {"artifacts": [{"name": "report.json", "content": '{"ok":true}'}]}}
         def client(path, payload=None):
-            calls.append((path, payload))
+            calls.append((path, copy.deepcopy(payload)))
             if path == "/demo":
-                return demo
-            if len(calls) not in (2, 3):
-                raise AssertionError("Unexpected evaluation call")
-            negative = len(calls) == 3
-            return {"status": "local_checks_passed" if not negative or negative_passes
-                    else "local_checks_failed",
-                    "contract_id": "demo123",
-                    "results": [{"id": "status_ok", "pass": not negative or negative_passes}],
-                    "buyer_acceptance_verified": fake_buyer,
-                    "payment_verified": False, "onchain_settlement_verified": False}
+                r = {"ok": True, "schema": SCHEMA, "status": "compiled",
+                     "contract_id": CONTRACT_ID, "contract": copy.deepcopy(CONTRACT),
+                     "sample_submission": copy.deepcopy(SAMPLE)}
+            else:
+                i = len(calls) - 2
+                r = {"ok": True, "schema": SCHEMA, "contract_id": CONTRACT_ID,
+                     "proof_id": PROOFS[i], "status": ("local_checks_passed", "local_checks_failed")[i],
+                     "results": [{"id": "report_exists", "pass": True},
+                                 {"id": "status_ok", "pass": not i}, {"id": "report_test", "pass": True}],
+                     "buyer_acceptance_verified": False, "payment_verified": False,
+                     "onchain_settlement_verified": False}
+            if change:
+                change(path, len(calls), r)
+            return r, provider
         return client, calls
 
-    def test_happy_and_tampered_cases(self):
-        client, calls = self.make_client()
+    def test_fixed_positive_and_negative(self):
+        client, calls = self.fixture()
         result = check(client)
-        self.assertEqual(result["tampered_negative"], "local_checks_failed")
         self.assertEqual(len(calls), 3)
-        self.assertEqual(calls[1][1]["submission"]["artifacts"][0]["content"], '{"ok":true}')
+        self.assertEqual(calls[1][1]["submission"], SAMPLE)
         self.assertEqual(calls[2][1]["submission"]["artifacts"][0]["content"], '{"ok":false}')
+        self.assertFalse(result["payment_verified"])
         self.assertFalse(result["customer_adoption_verified"])
 
-    def test_fail_closed_if_tampering_passes(self):
-        client, _ = self.make_client(negative_passes=True)
-        with self.assertRaisesRegex(RuntimeError, "Tampered output passed"):
+    def test_demo_drift_refuses_all_posts(self):
+        client, calls = self.fixture(change=lambda p,n,r: r["sample_submission"]["artifacts"].append({"name":"other","content":"do not reflect"}) if n == 1 else None)
+        with self.assertRaisesRegex(RuntimeError, "Pinned demo drift"):
+            check(client)
+        self.assertEqual(len(calls), 1)
+
+    def test_unknown_provider_refuses_all_posts(self):
+        client, calls = self.fixture(provider="unknown")
+        with self.assertRaisesRegex(RuntimeError, "Unknown provider"):
+            check(client)
+        self.assertEqual(len(calls), 1)
+
+    def test_tampered_pass_refused(self):
+        client, _ = self.fixture(change=lambda p,n,r: r.update(status="local_checks_passed") if n == 3 else None)
+        with self.assertRaisesRegex(RuntimeError, "Unexpected evaluation"):
             check(client)
 
-    def test_fail_closed_on_fake_buyer_approval(self):
-        client, _ = self.make_client(fake_buyer=True)
-        with self.assertRaisesRegex(RuntimeError, "unsupported buyer_acceptance_verified"):
+    def test_unearned_payment_refused(self):
+        client, _ = self.fixture(change=lambda p,n,r: r.update(payment_verified=True) if n == 2 else None)
+        with self.assertRaisesRegex(RuntimeError, "Unsupported payment"):
             check(client)
+
+    def test_proof_drift_refused(self):
+        client, _ = self.fixture(change=lambda p,n,r: r.update(proof_id="0"*64) if n == 2 else None)
+        with self.assertRaisesRegex(RuntimeError, "Pinned proof drift"):
+            check(client)
+
+    def test_redirect_and_duplicate_keys_refused(self):
+        with self.assertRaisesRegex(RuntimeError, "Redirect refused"):
+            NoRedirect().redirect_request(None, None, 302, "", {}, "https://other.invalid")
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            unique_pairs([("x", 1), ("x", 2)])
 
 if __name__ == "__main__":
     unittest.main()

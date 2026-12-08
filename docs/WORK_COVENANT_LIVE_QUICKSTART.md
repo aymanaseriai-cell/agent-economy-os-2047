@@ -1,22 +1,12 @@
-# Five-minute public Work Covenant integration
+# Five-minute Work Covenant API integration — review candidate
 
-Use Python 3.10+ with no additional packages, API keys, wallet, account or private data.
-From a fresh checkout of the repository, run:
+Python 3.10+; no credentials, private artifacts, payments or extra dependencies. This replaces the unavailable historical Supabase origin with the documented Cloudflare gateway. **Do not publish as a working integration until direct live acceptance succeeds.**
 
     python3 examples/work_covenant_live_quickstart.py
     python3 -m unittest discover -s tests -p 'test_work_covenant_live_quickstart.py' -v
 
-The script makes GET /demo and two POST /v1/evaluate requests to the deployed
-public beta endpoint. A correct synthetic report must pass; a tampered report
-with ok=false must fail criterion status_ok. The script rejects any response
-claiming buyer approval, payment or on-chain settlement as verified.
+The script first GETs /demo and verifies a pinned synthetic contract, then sends two fixed synthetic POST /v1/evaluate requests: correct bytes and a deliberately false status. Expected proof IDs are independently reproduced from the byte-matched deployed Cloudflare core (Git blob 454b9832dd1ec9456077d0dc6a815cca459cbe67). No returned user-controlled data is reflected into later requests. Unknown provider, redirects, inconsistent proof IDs, unexpected verdicts and unsupported economic claims fail closed. No fallback to a different URL, no credentials, no retries. Gateway attribution distinguishes legacy primary from local Cloudflare computation; neither implies restored primary or independent acceptance.
 
-The unit tests run offline with fake HTTP responses. The script itself makes
-real network calls and can fail if the public beta is unavailable or changes.
+Endpoint: https://agent-economy-wc-failover.agent-economy-os2047.workers.dev
 
-Neither result proves external adoption, provenance, legal delivery,
-buyer authorization, independently verified work, or revenue.
-Only public synthetic example data is sent.
-
-Endpoint: https://jzallxzbbdtelcpabfgr.supabase.co/functions/v1/agent-work-covenant-2047
-Optional scope inquiry: https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml
+Local tests do not establish live availability or customer adoption. Current runner previously received 403 and independent DOTS read-only smokes succeeded; positive/negative live execution remains required. Do not bypass access controls. No production API change or commercial commitment. #98 stays open.

@@ -1,6 +1,8 @@
 # BountyTruth — Agent Economy OS 2047 (public beta)
 
-**Real public x402 service:** https://jzallxzbbdtelcpabfgr.supabase.co/functions/v1/agent-bounty-truth-gate
+**PAYMENT HOLD — do not pay this legacy route.** The [29 November unsigned audit](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278837512) found a payee mismatch. The free synthetic demo remains the only recommended use. Live server enforcement has not been verified; see [commercial release gate](COMMERCIAL_RELEASE_GATE.md).
+
+Historical public x402 origin: https://jzallxzbbdtelcpabfgr.supabase.co/functions/v1/agent-bounty-truth-gate
 
 Agent402 marketplace listing: https://agent402.tools/marketplace — search the full route origin. At initial registration: listed=true, routable=true, health=1, with the paid tool row executeViaCallableNow=true, lane=unproven (not a sale).
 
@@ -13,7 +15,7 @@ Coding agents see GitHub issue titles like "Escrowed $600 USDC" which do not est
 ## Endpoints
 
 - GET /api/v1/demo: free synthetic, clearly labelled example.
-- GET /api/v1/audit?issue=...: paid public GitHub-issue preflight, 0.005 Base native USDC per call, x402 v2.
+- GET /api/v1/audit?issue=...: legacy quoted route (historical 0.005 Base native USDC); not authorized for payment.
 - GET /openapi.json: OpenAPI 3.1 descriptions.
 - GET /.well-known/x402: x402 resource discovery.
 - GET /skill.md: agent integration guide.
@@ -27,14 +29,9 @@ A transfer to an address DOES NOT prove that address is a legitimate escrow or t
 
 Flags include potential buy-to-enter requirements, private key requests, injection instructions, mirror IPs, human PR not reviewed, assignment restrictions and unsupported payout claims. The scanner may miss other risks and produce false positives.
 
-## Agent purchasing recipe
+## Read-only evaluation during payment hold
 
-1. Inspect the free demo and OpenAPI before sending funds.
-2. Request the paid GET resource with a genuine GitHub issue URL and inspect the 402 quote.
-3. Verify chain eip155:8453; Base native USDC token 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913; payee 0x935ad91b70c6d0769871416c5904d06fbf9ef586; price 5000 micro-USDC.
-4. Use the buyer's own funded x402 client only with explicit wallet authorization. Never pass keys in URLs or task text.
-5. Treat the result as a risk preflight with unverified funding, not a safe or guaranteed paying gig.
-6. Independently verify buyer identity, assignment, contract and actual escrow settlement BEFORE spending on a task.
+Use the free synthetic demo or inspect published source and offline tests. Do not send funds, sign transactions, or use a funded x402 buyer client for this route. Historical payment fields are not payment instructions. Independently verify buyer identity, assignment, contract and actual escrow evidence before committing work to any bounty.
 
 A queryless paid-route crawl produces a labelled SYNTHETIC report, not an audit of an unspecified real issue. To audit a real issue, the issue query parameter is mandatory.
 

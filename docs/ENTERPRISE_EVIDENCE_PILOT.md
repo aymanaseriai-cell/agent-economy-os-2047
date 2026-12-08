@@ -6,7 +6,7 @@
 
 **Proposed outcome:** A *reproducible evidence gap report* for a clearly bounded AI-agent workflow, plus practical negative tests. This is a technical evaluation, **not** compliance certification, a contractual attestation, an external timestamp, an automated revenue escrow, or a claim that the project has paying customers.
 
-## No-login, automatic proof-of-value demo
+## Free opt-in proof-of-value demo (GitHub sign-in required)
 
 **[Open a public opt-in Evidence Challenge](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=evidence-challenge.yml)**. Choose one of five available failure scenarios and a desired next step, and explicitly agree to a public *synthetic* response. When the GitHub Issue Form creates the issue, the repository's GitHub Actions inbound router recomputes one predetermined fixture case, verifies its expected four-claim verdicts and posts a tailored but non-sensitive diagnostic. No buyer code, API key, wallet, private repository or payment is touched; the optional free-text context is not copied into the reply. The response is **not** a live evaluation of the requester's production workflow.
 
@@ -43,7 +43,7 @@ A feasible scoped pilot may contain:
 - [Pinned fixture, runner, unit tests and exact review-correction commit](https://github.com/aymanaseriai-cell/agent-economy-os-2047/commit/d8fa41120ab33f844426051aab35894e34c26824)
 - [Successful GitHub Actions regression run for that commit](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/44867492898)
 - [Independent review of the prior nine-case revision, including its further discrepancy](https://github.com/Circadian-agent/agent-collective/issues/1#issuecomment-7057386495)
-- [Live public technical demonstration — Proof-Carrying Work Covenant](https://jzallxzbbdtelcpabfgr.supabase.co/functions/v1/agent-work-covenant-2047/demo)
+- [Free offline buyer-controlled evidence demonstration](https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/main/buyer-gate) (does not depend on the legacy endpoint).
 - [Covenant's technical trust model and limitations](WORK_COVENANT_2047.md)
 
 The reviewer verified the **previous nine-case revision** independently. The tenth case was implemented and passed our fresh-clone tests and CI; do **not** describe it as independently approved or as evidence of a commercial sale.

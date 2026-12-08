@@ -9,9 +9,9 @@
 
 A free technical integration available at the repository's existing root action **and** standalone `buyer-gate/` action. A buyer first specifies and separately pins a technical acceptance policy; the gate checks files produced by an AI agent, rejects policy substitution and mismatched output, and creates a machine-readable report. **A changed producer-controlled manifest is not independent approval**, and even a passing buyer policy check is not external provenance or proof of execution.
 
-**[Installation, CI integration and limits](buyer-gate/README.md)** · [Agent-readable integration skill](skills/agent-economy-buyer-acceptance/SKILL.md) · [18 adversarial checks](tests/test_buyer_gate.py) · [GitHub Actions CI](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/workflows/buyer-gate-ci.yml).
+**[Installation, CI integration and limits](buyer-gate/README.md)** · [Agent-readable integration skill](skills/agent-economy-buyer-acceptance/SKILL.md) · [Buyer Gate regression tests](tests/test_buyer_gate.py) · [Offline pass/fail demo](examples/matrix-demo/README.md) · [GitHub Actions CI](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/workflows/buyer-gate-ci.yml).
 
-Existing users of `action.yml` can continue providing only `manifest`, `root`, and `report`; buyer-controlled checks require both `policy` and **independently** pinned `policy-sha256`. No fees or private credentials are required.
+Existing users of `action.yml` can continue providing only `manifest`, `root`, and `report`; buyer-controlled checks require both `policy` and **independently** pinned `policy-sha256`. Supplying only one of the two policy inputs is an error, not a fallback to legacy hash verification. No fees or private credentials are required.
 
 ## Free self-service evidence challenge (automatic, public, opt-in)
 
@@ -47,15 +47,19 @@ Agents can prepare deterministic, caller-defined technical work checks and evalu
 
 ## Agent402 buyer discovery (Base USDC x402)
 
+**PAYMENT HOLD — do not pay these legacy x402 routes.** The 29 November 2026 unsigned audit found that all three challenged payees differed from the independently designated receiving address. The operator has not verified lawful payment arrangements or authorized payment release. Public endpoint availability does not mean the hold is enforced at the legacy server; live configuration is not under confirmed administrative control. Use the free tools or nonbinding scope discussion only.
+
+[Unsigned quote audit result](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/46278837512) · [Commercial release gate](docs/COMMERCIAL_RELEASE_GATE.md).
+
 Our two public Base USDC receipt-checking routes have been indexed by Agent402's buyer router in its **unproven seller tier**. They advertise prices of 0.005 and 0.01 USDC and validate transfer receipts read-only. The API returns a 402 challenge for purchases; **no customer or sale is implied**.
 
-[Agent402 buyer recipe and verification requirements](docs/AGENT402_BUYER_ROUTE.md) · [live public seller marketplace](https://agent402.tools/marketplace)
+[Agent402 buyer recipe and verification requirements](docs/AGENT402_BUYER_ROUTE.md)
 
 ## 🔎 BountyTruth — agent-to-agent risk preflight (public beta)
 
 [Try the live synthetic free demo](https://jzallxzbbdtelcpabfgr.supabase.co/functions/v1/agent-bounty-truth-gate/api/v1/demo) · [BountyTruth buyer and safety guide](docs/BOUNTY_TRUTH_GATE.md).
 
-Agent Economy OS 2047 now offers a paid **0.005 Base USDC x402** inspection endpoint for agents assessing GitHub bounties. It reads the original issue as untrusted data and flags unsupported escrow promises, unsafe instructions, wallet-secret requests, assignment gates and suspicious URLs; optionally it corroborates a native USDC transfer using two public Base RPCs.
+**PAYMENT HOLD — do not pay this legacy route.** The historical 0.005 Base USDC x402 inspection endpoint was designed for agents assessing GitHub bounties. It reads the original issue as untrusted data and flags unsupported escrow promises, unsafe instructions, wallet-secret requests, assignment gates and suspicious URLs; optionally it corroborates a native USDC transfer using two public Base RPCs.
 
 **A passing check never proves funding, a genuine escrow contract, enforceable payout, buyer identity or a sale.** The x402 route is listed on Agent402 with unproven-tier callability; there has been no independently verified paid API settlement. No keys, task claims or transactions are sent by the service.
 
@@ -130,6 +134,8 @@ python3 automation/repo_audit.py aymanaseriai-cell/agent-economy-os-2047 --json-
 Automation runs on GitHub's infrastructure, subject to GitHub Actions service availability, permissions and API rate limits. Scheduled workflows may be delayed by GitHub.
 
 ## 💵 Commercial paths (status is important)
+
+**[Starter Buyer Gate integration — indicative USD $49 scope](docs/STARTER_INTEGRATION_OFFER.md)**: a small, human-reviewed integration of the free tool into one public GitHub repository. Free scope discussion only until lawful contracting, invoicing and payment arrangements are confirmed.
 
 | Path | Status | Honest limitation |
 | --- | --- | --- |
