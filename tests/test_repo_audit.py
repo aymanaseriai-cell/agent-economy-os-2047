@@ -1,9 +1,10 @@
+import re
 import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'automation'))
 from repo_audit import analyze, markdown_report
-from issue_router import SERVICE_ACK, find_repo, build_response
+from issue_router import SERVICE_ACK, TRIAL_URL, find_repo, build_response
 
 
 def fake_fetch(path):
@@ -60,6 +61,51 @@ class RepoAuditTests(unittest.TestCase):
         ):
             with self.subTest(body=body):
                 self.assertIsNone(build_response({"title": "[Service request] test", "body": body}))
+
+    def test_service_form_scope_and_router_contract(self):
+        # Check the deliberately small template without adding a YAML dependency.
+        form = (Path(__file__).resolve().parents[1] / ".github" /
+                "ISSUE_TEMPLATE" / "service-request.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^  - type: (\w+)$", form, re.M),
+                         ["markdown", "checkboxes"])
+        self.assertIn(TRIAL_URL, form)
+        title = re.search(r'^title: "([^"]+)"
+        response = build_response({"title": "[Free audit] please check", "body": "_No response_"}, fetch=fake_fetch)
+        self.assertIn("Please include a full public repository link", response)
+        self.assertNotIn("USD $750", response)
+
+    def test_free_audit_rejects_non_repository_url(self):
+        for url in ("https://github.com/example/demo/issues/12", "https://github.com/example/demo?x=1"):
+            with self.subTest(url=url):
+                def unexpected_fetch(path):
+                    self.fail("Must not audit a non-repository URL")
+                response = build_response({"title": "[Free audit] demo", "body": url}, fetch=unexpected_fetch)
+                self.assertIn("Please include a full public repository link", response)
+
+    def test_does_not_respond_unrelated(self):
+        self.assertIsNone(build_response({'title': 'Bug: broken'}))
+
+if __name__ == '__main__':
+    unittest.main()
+, form, re.M).group(1)
+        self.assertEqual(title, "[Service request] ")
+        heading = re.search(r"^      label: (.+)$", form, re.M).group(1)
+        self.assertEqual(heading, "Public submission acknowledgement")
+        ack = re.search(r"^        - label: (.+)$", form, re.M).group(1)
+        self.assertEqual(ack, SERVICE_ACK)
+        self.assertIn("          required: true", form)
+        def unexpected_fetch(path):
+            self.fail("Free evaluation intake must not fetch repository data")
+        for mark in ("x", "X", " "):
+            with self.subTest(mark=mark):
+                body = f"### {heading}\n\n- [{mark}] {ack}"
+                response = build_response({"title": title + "Example", "body": body},
+                                          fetch=unexpected_fetch)
+                if mark == " ":
+                    self.assertIsNone(response)
+                else:
+                    self.assertIn(TRIAL_URL, response)
+                    self.assertNotIn("USD", response)
 
     def test_free_audit_still_requires_public_repo(self):
         response = build_response({"title": "[Free audit] please check", "body": "_No response_"}, fetch=fake_fetch)
