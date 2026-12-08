@@ -35,7 +35,7 @@ def main():
                 "INSERT INTO review_intake.inquiries "
                 "(organization,contact_email,buyer_type,agent_volume_band,use_case,consent_for_reply) "
                 "VALUES ('Synthetic','" + email + "','other','exploring',"
-                "'Fictional fixture for offline role verification.',true); "
+                "'Fictional fixture for offline role verification. Case " + str(i) + "',true); "
                 "COMMIT;", check=False)
         with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
             results = list(pool.map(attempt, range(12)))
@@ -71,6 +71,13 @@ def main():
             "VALUES ('Synthetic','login@example.invalid','other','exploring',"
             "'Fictional fixture for offline role verification.',true);")
         assert insert.returncode == 0, "restricted login could not insert"
+        duplicate = restricted(
+            "INSERT INTO review_intake.inquiries "
+            "(organization,contact_email,buyer_type,agent_volume_band,use_case,consent_for_reply) "
+            "VALUES ('Synthetic',' LOGIN@example.invalid ','other','exploring',"
+            "' Fictional fixture for offline role verification. ',true);")
+        assert duplicate.returncode != 0 and "enterprise_inquiries_duplicate_guard" in duplicate.stderr
+        print("PASS: real restricted login cannot duplicate a normalized inquiry")
         for statement in (
             "SELECT contact_email FROM review_intake.inquiries;",
             "SELECT marker FROM review_intake.payment_sentinel;",
