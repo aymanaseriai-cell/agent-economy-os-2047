@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import math
+import ntpath
 import os
 import re
 import stat
@@ -50,7 +51,9 @@ def _components(relative: str) -> tuple[str, ...]:
     parts = tuple(relative.split("/"))
     if any(part in ("", ".", "..") for part in parts):
         raise ValueError("path escapes project root or contains ambiguous segments")
-    if any(":" in part or part.endswith((" ", ".")) or PureWindowsPath(part).is_reserved() for part in parts):
+    reserved = getattr(ntpath, "isreserved", None)
+    if any(":" in part or part.endswith((" ", ".")) or
+           (reserved(part) if reserved else PureWindowsPath(part).is_reserved()) for part in parts):
         raise ValueError("path is not a portable relative path")
     return parts
 

@@ -84,7 +84,7 @@ class EvidenceSecurityTests(unittest.TestCase):
         self.assertEqual(r['checked'], 0)
         self.assertIn('duplicate JSON key', r['errors'][0])
 
-    def test_nonportable_paths_rejected_even_when_posix_files_exist(self):
+    def test_nonportable_paths_rejected_before_file_lookup(self):
         for name in ('a:stream', 'CON.txt', 'NUL', 'trailing.', 'trailing '):
             with self.subTest(name=name):
                 r = self.save([{'path': name, 'sha256': self.sha}])
