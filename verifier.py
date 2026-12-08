@@ -8,6 +8,7 @@ authenticity, model quality, or real-world truth.
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import stat
@@ -28,6 +29,17 @@ def _reject_duplicate_json_keys(pairs):
     return out
 
 
+def _reject_non_json_constant(value):
+    raise ValueError("non-standard JSON constant: " + value)
+
+
+def _parse_finite_float(token):
+    value = float(token)
+    if not math.isfinite(value):
+        raise ValueError("non-finite JSON number")
+    return value
+
+
 def _components(relative: str) -> tuple[str, ...]:
     """Reject ambiguous or platform-specific paths before touching the filesystem."""
     if (not relative or relative.strip() != relative or "\\" in relative
@@ -38,6 +50,8 @@ def _components(relative: str) -> tuple[str, ...]:
     parts = tuple(relative.split("/"))
     if any(part in ("", ".", "..") for part in parts):
         raise ValueError("path escapes project root or contains ambiguous segments")
+    if any(":" in part or part.endswith((" ", ".")) or PureWindowsPath(part).is_reserved() for part in parts):
+        raise ValueError("path is not a portable relative path")
     return parts
 
 
@@ -67,10 +81,13 @@ def _open_regular(root: Path, parts: tuple[str, ...]):
     path = root
     for part in parts:
         path = path / part
-        if path.is_symlink():
-            raise ValueError("symlink artifacts are not accepted")
+        info = path.lstat()
+        if path.is_symlink() or getattr(info, "st_file_attributes", 0) & getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0):
+            raise ValueError("symlink or reparse-point artifacts are not accepted")
     if not path.resolve().is_relative_to(root):
         raise ValueError("path escapes project root")
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError("artifact is not a regular file")
     handle = path.open("rb")
     item_stat = os.fstat(handle.fileno())
     if not stat.S_ISREG(item_stat.st_mode):
@@ -84,7 +101,7 @@ def validate(manifest_path: Path, root: Path) -> dict:
     errors = []
     results = []
     try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"), object_pairs_hook=_reject_duplicate_json_keys)
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"), object_pairs_hook=_reject_duplicate_json_keys, parse_constant=_reject_non_json_constant, parse_float=_parse_finite_float)
     except (OSError, UnicodeError, ValueError, RecursionError) as exc:
         return {"passed": False, "checked": 0, "artifacts": [], "errors": [f"Could not read manifest: {exc}"]}
 

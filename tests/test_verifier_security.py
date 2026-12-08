@@ -68,4 +68,32 @@ class EvidenceSecurityTests(unittest.TestCase):
         self.assertEqual(r['checked'],1)
 
 
+    def test_nonstandard_and_overflow_json_numbers_fail_before_files(self):
+        for token in ('NaN', 'Infinity', '-Infinity', '1e10000', '-1e10000'):
+            with self.subTest(token=token):
+                self.manifest.write_text('{"metadata":'+token+',"artifacts":[{"path":"result.txt","sha256":"'+self.sha+'"}]}')
+                r = validate(self.manifest, self.root)
+                self.assertFalse(r['passed'])
+                self.assertEqual(r['checked'], 0)
+                self.assertIn('JSON', r['errors'][0])
+
+    def test_escaped_duplicate_keys_rejected(self):
+        self.manifest.write_text(r'{"artifacts":[{"path":"bad","pa\u0074h":"result.txt","sha256":"'+self.sha+'"}]}')
+        r = validate(self.manifest, self.root)
+        self.assertFalse(r['passed'])
+        self.assertEqual(r['checked'], 0)
+        self.assertIn('duplicate JSON key', r['errors'][0])
+
+    def test_nonportable_paths_rejected_even_when_posix_files_exist(self):
+        for name in ('a:stream', 'CON.txt', 'NUL', 'trailing.', 'trailing '):
+            with self.subTest(name=name):
+                r = self.save([{'path': name, 'sha256': self.sha}])
+                self.assertFalse(r['passed'])
+                self.assertIn('portable relative path', r['errors'][0])
+
+    def test_finite_metadata_preserves_legacy_sample(self):
+        self.manifest.write_text('{"metadata":1.5e2,"artifacts":[{"path":"result.txt","sha256":"'+self.sha+'"}]}')
+        self.assertTrue(validate(self.manifest, self.root)['passed'])
+
+
 if __name__ == '__main__': unittest.main()
