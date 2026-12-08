@@ -88,6 +88,15 @@ def main():
         ):
             denied_result = restricted(statement)
             assert denied_result.returncode != 0 and "permission denied" in denied_result.stderr, statement
+        for level in ("READ UNCOMMITTED", "REPEATABLE READ", "SERIALIZABLE"):
+            rejected = restricted(
+                "BEGIN ISOLATION LEVEL " + level + "; "
+                "INSERT INTO review_intake.inquiries "
+                "(organization,contact_email,buyer_type,agent_volume_band,use_case,consent_for_reply) "
+                "VALUES ('Synthetic','isolation@example.invalid','other','exploring',"
+                "'Fictional isolation review case only.',true); COMMIT;")
+            assert rejected.returncode != 0 and "unsupported intake transaction isolation" in rejected.stderr, level
+        print("PASS: restricted login rejects all non-READ-COMMITTED transaction modes")
         assert sql("SELECT count(*) FROM review_intake.inquiries;").stdout.strip() == "5"
         print("PASS: authenticated restricted writer inserts but cannot read, modify, delete, or assume privileged roles")
     finally:
