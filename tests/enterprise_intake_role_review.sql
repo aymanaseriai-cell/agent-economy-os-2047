@@ -16,6 +16,9 @@ CREATE TABLE review_intake.inquiries (
   use_case text NOT NULL CHECK (char_length(use_case) BETWEEN 30 AND 1000),
   consent_for_reply boolean NOT NULL CHECK (consent_for_reply IS TRUE)
 );
+-- Match the two non-primary indexes observed in the hosted catalog.
+CREATE UNIQUE INDEX enterprise_inquiries_duplicate_guard ON review_intake.inquiries (lower(btrim(contact_email)), md5(btrim(use_case)));
+CREATE INDEX enterprise_inquiries_email_created_idx ON review_intake.inquiries (lower(btrim(contact_email)), created_at DESC);
 CREATE TABLE review_intake.payment_sentinel (marker text NOT NULL);
 INSERT INTO review_intake.payment_sentinel VALUES ('fictional-test-only');
 ALTER TABLE review_intake.inquiries ENABLE ROW LEVEL SECURITY;
@@ -73,7 +76,7 @@ BEGIN
   FOR i IN 1..3 LOOP
     INSERT INTO review_intake.inquiries (organization,contact_email,buyer_type,agent_volume_band,use_case,consent_for_reply)
       VALUES ('Synthetic', CASE WHEN i=2 THEN ' QA@example.invalid ' ELSE 'qa@example.invalid' END,
-       'other','exploring','Fictional fixture for offline role verification.',true);
+       'other','exploring','Fictional fixture for offline role verification. Case '||i::text,true);
   END LOOP;
   BEGIN
     INSERT INTO review_intake.inquiries (organization,contact_email,buyer_type,agent_volume_band,use_case,consent_for_reply)
@@ -86,6 +89,13 @@ BEGIN
   INSERT INTO review_intake.inquiries (organization,contact_email,buyer_type,agent_volume_band,use_case,consent_for_reply)
     VALUES ('Synthetic','other@example.invalid','other','exploring','Fictional fixture for offline role verification.',true);
   RAISE NOTICE 'PASS: independent synthetic email permitted';
+  BEGIN
+    INSERT INTO review_intake.inquiries (organization,contact_email,buyer_type,agent_volume_band,use_case,consent_for_reply)
+      VALUES ('Synthetic',' OTHER@example.invalid ','other','exploring',' Fictional fixture for offline role verification. ',true);
+    RAISE EXCEPTION 'duplicate unexpectedly accepted';
+  EXCEPTION WHEN unique_violation THEN
+    RAISE NOTICE 'PASS: duplicate normalized email and use case rejected before rate threshold';
+  END;
 
   IF has_any_column_privilege(current_user,'review_intake.inquiries','SELECT')
      OR has_any_column_privilege(current_user,'review_intake.inquiries','UPDATE')
