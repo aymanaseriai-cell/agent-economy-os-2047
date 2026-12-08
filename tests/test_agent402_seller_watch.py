@@ -31,6 +31,20 @@ class SellerWatchTests(unittest.TestCase):
     def test_bad_payee_rejected(self):
         self.assertFalse(check_quote(402, header(payee="0x" + "0" * 40), 5000)["ok"])
 
+    def test_independently_pinned_payee_overrides_legacy_expectation(self):
+        approved = "0x" + "aB" * 20
+        self.assertFalse(check_quote(402, header(), 5000, approved)["ok"])
+        self.assertTrue(check_quote(402, header(payee=approved.lower()), 5000, approved)["ok"])
+
+    def test_invalid_independent_payee_fails_closed(self):
+        for invalid in (None, "", "0x1234", "0x" + "0" * 40, "0x" + "z" * 40):
+            self.assertFalse(check_quote(402, header(), 5000, invalid)["ok"])
+
+    def test_non_object_quote_fails_closed(self):
+        for value in (None, [], "not an object"):
+            encoded = base64.urlsafe_b64encode(json.dumps(value).encode()).decode()
+            self.assertFalse(check_quote(402, {"payment-required": encoded}, 5000)["ok"])
+
     def test_wrong_price_rejected(self):
         self.assertFalse(check_quote(402, header(amount="9000"), 5000)["ok"])
 

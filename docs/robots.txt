@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aymanaseriai-cell.github.io/agent-economy-os-2047/sitemap.xml

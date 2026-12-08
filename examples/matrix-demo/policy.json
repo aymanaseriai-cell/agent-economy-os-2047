@@ -1,0 +1,26 @@
+{
+  "schema": "agent-economy.buyer-gate/1",
+  "requirements": [
+    {
+      "id": "edit",
+      "type": "json_pointer_equals",
+      "path": "matrix.json",
+      "pointer": "/cases/edit",
+      "expected": "passed"
+    },
+    {
+      "id": "reconstruct",
+      "type": "json_pointer_equals",
+      "path": "matrix.json",
+      "pointer": "/cases/reconstruct",
+      "expected": "passed"
+    },
+    {
+      "id": "repair",
+      "type": "json_pointer_equals",
+      "path": "matrix.json",
+      "pointer": "/cases/repair",
+      "expected": "passed"
+    }
+  ]
+}

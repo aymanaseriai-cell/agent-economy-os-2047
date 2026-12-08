@@ -1,4 +1,4 @@
-name: Agent Economy | tests and evidence verification
+name: Test and verify
 on:
   push:
   pull_request:
@@ -18,14 +18,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run agent-evidence, audit and repository-scope tests
+      - name: Run unit tests (including quantum mathematical and evidence guards)
         run: python -m unittest discover -s tests -v
+      - name: Quantum research gate, identical-input classical control (NO ORDERS)
+        run: python -m trading.titan_quantum_gate --ci --out reports/titan_quantum_ci_gate.json
       - name: Verify sample agent evidence
         run: python verifier.py evidence-manifest.json --root . --json-out evidence-report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: agent-evidence-check-result
-          path: evidence-report.json
+          name: evidence-check-result
+          path: |
+            evidence-report.json
+            reports/titan_quantum_ci_gate.json
           if-no-files-found: ignore
           retention-days: 14
+  enterprise-api-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test enterprise inquiry handler without network or secrets
+        run: node --experimental-strip-types --test supabase/functions/enterprise-inquiry-preview/index.test.mjs
+      - name: Verify browser synthetic demo against shipped fixtures
+        run: node --test tests/browser_evidence_demo.test.mjs
