@@ -309,3 +309,85 @@ test('startup guard accepts distinct restricted logins, denies swapped and owner
   await assert.rejects(assertClosedStagingRuntimePools({...opts,sessionPool:issuerPool,issuerPool:sessionPool}),/runtime_privilege_check_failed:checker/);
  }finally{await Promise.all([sessionPool.end(),issuerPool.end(),verifierPool.end(),owner.end()])}
 });
+
+
+test('logical restore of full security registry and ledger into a separate disposable database',async()=>{
+ // The exact CI guard at the top of this file is supplemented by an explicit
+ // disposable service/credential check. Never restore to the hosted Rebuild.
+ assert.equal(process.env.PGPORT,'5432');
+ assert.equal(process.env.PGPASSWORD,'disposable_ci_only');
+ const primary='replay91_ci', target='replay91_full_restore_ci';
+ const files=['postgres-replay-review.sql','postgres-challenge-registry-review.sql',
+  'postgres-session-bound-registry-review.sql','postgres-session-oracle-review.sql',
+  'postgres-function-only-reservation-review.sql'];
+ const source=name=>readFileSync(new URL('../../services/agent-work-covenant-2047/'+name,import.meta.url),'utf8');
+ const run=(db,sql,input)=>{
+  assert.ok([primary,target].includes(db));
+  const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!k.startsWith('PG')));
+  Object.assign(env,{PGPASSWORD:'disposable_ci_only',PGCONNECT_TIMEOUT:'4',PGTZ:'UTC'});
+  return execFileSync('psql',['-X','-qAt','-v','ON_ERROR_STOP=1','-h','127.0.0.1','-p','5432','-U','replay_ci','-d',db,'-c',sql],{input,env,timeout:15000,stdio:['pipe','pipe','pipe']});
+ };
+ const rows=[
+  ['ae_replay_private.claims','replay_key,expires_at,claimed_at','replay_key'],
+  ['ae_challenge_private.registered_challenges','nonce,user_id,contract_id,audience,task_id,public_key_b64url,issued_at,expires_at,revoked_at,session_id','nonce']
+ ];
+ const exportTable=(db,[table,cols,order])=>run(db,'COPY (SELECT '+cols+' FROM '+table+' ORDER BY '+order+' COLLATE "C") TO STDOUT WITH (FORMAT csv)');
+ const importTable=(db,[table,cols],bytes)=>run(db,'COPY '+table+' ('+cols+') FROM STDIN WITH (FORMAT csv)',bytes);
+ const manifestSql='SELECT claim_count,digest_hex FROM ae_replay_private.review_manifest_v1()';
+ const before=run(primary,manifestSql).toString().trim();
+ assert.match(before,/^[1-9][0-9]{0,5}\|[0-9a-f]{64}$/);
+ const snapshots=rows.map(t=>exportTable(primary,t));assert.ok(snapshots.every(x=>x.length>0));
+ const checkpoint=run(primary,'SELECT replay_key FROM ae_replay_private.claims ORDER BY replay_key COLLATE "C" LIMIT 1').toString().trim();
+ assert.match(checkpoint,/^[0-9a-f]{64}$/);
+ assert.equal(run(primary,'SELECT current_database()').toString().trim(),primary);
+ let made=false,pools=[];
+ try{
+  run(primary,'CREATE DATABASE '+target+' TEMPLATE template0');made=true;
+  assert.equal(run(target,'SELECT current_database()').toString().trim(),target);
+  run(target,'CREATE SCHEMA auth; REVOKE ALL ON SCHEMA auth FROM PUBLIC; CREATE TABLE auth.sessions(id uuid PRIMARY KEY,user_id uuid NOT NULL,not_after timestamptz); CREATE TABLE auth.users(id uuid PRIMARY KEY); ALTER TABLE auth.sessions ENABLE ROW LEVEL SECURITY; ALTER TABLE auth.users ENABLE ROW LEVEL SECURITY; REVOKE ALL ON auth.sessions,auth.users FROM PUBLIC;');
+  // The two disposable databases share cluster-level roles. Skip only the
+  // known CREATE ROLE lines and replay the remaining exact migration text.
+  const expectedRoleCounts=[1,1,1,1,2];
+  for(let i=0;i<files.length;i++){
+   const sql=source(files[i]),pattern=/^CREATE ROLE ae_[a-z_]+ NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE (?:NOINHERIT|INHERIT) NOBYPASSRLS;$/gm;
+   assert.equal((sql.match(pattern)||[]).length,expectedRoleCounts[i]);
+   run(target,sql.replace(pattern,''));
+  }
+  run(target,source('postgres-replay-pause-review.sql'));
+  for(let i=0;i<rows.length;i++)importTable(target,rows[i],snapshots[i]);
+  for(let i=0;i<rows.length;i++)assert.deepEqual(exportTable(target,rows[i]),snapshots[i]);
+  assert.equal(run(target,manifestSql).toString().trim(),before);
+  assert.equal(run(target,'SELECT count(*) FROM auth.sessions').toString().trim(),'0');
+  const checker=new pg.Pool({...config,database:target,user:'session_app_ci',password:'disposable_session_ci_only'});
+  const issuerPool=new pg.Pool({...config,database:target,user:'issuer_app_ci',password:'disposable_issuer_ci_only'});
+  const verifier=new pg.Pool({...config,database:target,user:'verifier_app_ci',password:'disposable_verifier_ci_only'});
+  pools=[checker,issuerPool,verifier];
+  const expiry=new Date(Date.now()+120000).toISOString(),fresh='a3'.repeat(32);
+  const reserve=key=>verifier.query('SELECT ae_reservation_private.reserve($1,$2) AS reserved',[key,expiry]);
+  await assert.rejects(reserve(fresh),/permission denied/);
+  const [count,digest]=before.split('|');
+  const settings=(d)=>"SET ae_replay_review.expected_checkpoint='"+checkpoint+"'; SET ae_replay_review.expected_count='"+count+"'; SET ae_replay_review.expected_digest='"+d+"';\n";
+  const resume=source('postgres-replay-resume-review.sql');
+  assert.throws(()=>run(target,settings('0'.repeat(64))+resume),/replay_manifest_not_confirmed/);
+  await assert.rejects(reserve(fresh),/permission denied/);
+  // Require the independently captured complete registry snapshot, not only a
+  // matching ledger digest, before re-enabling reservations in this exercise.
+  assert.deepEqual(exportTable(target,rows[1]),snapshots[1]);
+  run(target,settings(digest)+resume);
+  assert.equal(await assertClosedStagingRuntimePools({sessionPool:checker,issuerPool,verifierPool:verifier,
+   expectedLogins:{checker:'session_app_ci',issuer:'issuer_app_ci',verifier:'verifier_app_ci'}}),true);
+  const inactive=await checker.query('SELECT ae_session_private.session_active($1::uuid,$2::uuid) AS active',['55555555-5555-4555-8555-555555555555','44444444-4444-4444-8444-444444444444']);
+  assert.equal(inactive.rows[0].active,false);
+  assert.equal((await reserve(checkpoint)).rows[0].reserved,false);
+  assert.equal((await reserve(fresh)).rows[0].reserved,true);
+  assert.equal((await reserve(fresh)).rows[0].reserved,false);
+  await assert.rejects(verifier.query('DELETE FROM ae_challenge_private.registered_challenges'),/permission denied/);
+  await assert.rejects(issuerPool.query('SELECT replay_key FROM ae_replay_private.claims'),/permission denied/);
+  assert.deepEqual(exportTable(target,rows[1]),snapshots[1]);
+  assert.equal(run(primary,manifestSql).toString().trim(),before);
+  for(let i=0;i<rows.length;i++)assert.deepEqual(exportTable(primary,rows[i]),snapshots[i]);
+ }finally{
+  await Promise.all(pools.map(p=>p.end()));
+  if(made)run(primary,'DROP DATABASE '+target);
+ }
+});
