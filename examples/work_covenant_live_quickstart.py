@@ -90,6 +90,14 @@ def check(client=live_json):
         require([(x.get("id"), x.get("pass") is True, x.get("pass") is False) for x in checks]
                 == [("report_exists", True, False), ("status_ok", not index, bool(index)),
                     ("report_test", True, False)], "Unexpected criterion outcome")
+        require(response.get("evidence_covers_supplied_bytes_only") is True
+                and response.get("has_unverified_self_reports") is True,
+                "Unexpected evidence scope")
+        require([(x.get("type"), x.get("evidence_basis")) for x in checks] ==
+                [("artifact_exists", "supplied_bytes"),
+                 ("json_pointer_equals", "supplied_bytes"),
+                 ("test_summary", "unverified_self_report")],
+                "Unexpected evidence basis")
         for key in ("buyer_acceptance_verified", "payment_verified", "onchain_settlement_verified"):
             require(response.get(key) is False, "Unsupported " + key)
     return {"schema": "agent-economy.live-api-smoke/1", "public_endpoint": BASE,
