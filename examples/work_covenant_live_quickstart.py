@@ -85,7 +85,8 @@ def check(client=live_json):
         require(response.get("contract_id") == CONTRACT_ID and response.get("proof_id") == PROOFS[index],
                 "Pinned proof drift")
         checks = response.get("results")
-        require(isinstance(checks, list) and len(checks) == 3, "Unexpected criteria")
+        require(isinstance(checks, list) and len(checks) == 3
+                and all(isinstance(item, dict) for item in checks), "Unexpected criteria")
         require([(x.get("id"), x.get("pass") is True, x.get("pass") is False) for x in checks]
                 == [("report_exists", True, False), ("status_ok", not index, bool(index)),
                     ("report_test", True, False)], "Unexpected criterion outcome")
