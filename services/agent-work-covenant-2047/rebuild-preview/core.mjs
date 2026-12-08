@@ -150,7 +150,7 @@ function parseEvidence(input) {
  * first value, making apparently passing evidence ambiguous.
  * Bounded recursion: artifact content is <= 9000 UTF-8 bytes upstream.
  */
-function parseJsonNoDuplicateKeys(source) {
+export function parseJsonNoDuplicateKeys(source) {
   let pos=0;
   const fail=()=>{throw new Error("ambiguous_or_invalid_json_artifact");};
   const space=()=>{while(pos<source.length && (source[pos]===" " || source[pos]==="\n" || source[pos]==="\r" || source[pos]==="\t")) pos++;};

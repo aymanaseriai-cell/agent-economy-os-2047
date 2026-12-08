@@ -359,3 +359,87 @@ test('acceptance runner fails closed on a missing denied assignment and closes i
  readManifest:async()=>({claim_count:0,digest_hex:'0'.repeat(64)}),buildSignedBody:async()=>({}),signOutPrimary:async()=>true}),/unexpected_acceptance/);
  assert.equal(closed,1);
 });
+
+import {createSyntheticClosedStagingHandler,createCheckedClosedStagingHttpHandler} from '../../services/agent-work-covenant-2047/closed-staging-http.mjs';
+const httpScope='isolated-rebuild-synthetic-only',httpRoot='https://example.invalid/v1/closed-staging';
+const httpToken='aaa.bbb.ccc';
+const httpBody={contract:{},contract_id:'c'.repeat(64),submission:{},envelope:{},signature_b64url:'synthetic'};
+function httpFixture(overrides={}){
+ const calls=[];
+ const service={async issue(token,id){calls.push(['issue',token,id]);return {registered:true,nonce:'n',expires_at:'expiry',contract_id:'contract',audience:'audience',task_id:'task',issued_at:'issued',private:'never-return'}},
+ async verify(token,body){calls.push(['verify',token,body]);return {status:'single_use_proof_reference_accepted',proof_id:'a'.repeat(64),contract_id:'c'.repeat(64),signature_valid:true,technical_checks_passed:true,signer_identity_verified:false,buyer_acceptance_verified:false,execution_independently_verified:false,payment_verified:false,onchain_settlement_verified:false,replay_key:'never-return'}},...overrides};
+ return {calls,handler:createSyntheticClosedStagingHandler({scope:httpScope,service})};
+}
+function httpReq(path,body,options={}){
+ return new Request(httpRoot+path,{method:'POST',headers:{authorization:'Bearer '+httpToken,'content-type':'application/json'},body:typeof body==='string'?body:JSON.stringify(body),...options});
+}
+test('closed HTTP adapter requires isolated scope before any startup checks',async()=>{
+ assert.throws(()=>createSyntheticClosedStagingHandler({scope:'production'}),/isolated_scope_required/);
+ await assert.rejects(createCheckedClosedStagingHttpHandler({scope:'production'}),/isolated_scope_required/);
+ await assert.rejects(createCheckedClosedStagingHttpHandler({scope:httpScope}),/invalid_runtime_login_config/);
+});
+test('closed HTTP issue forwards only bearer and assignment selector',async()=>{
+ const f=httpFixture(),r=await f.handler(httpReq('/issue',{assignment_id:'approved'})),j=await r.json();
+ assert.equal(r.status,200);assert.deepEqual(f.calls,[['issue',httpToken,'approved']]);assert.equal(j.result.registered,true);
+ assert.equal('private' in j.result,false);assert.equal(r.headers.get('cache-control'),'no-store');assert.equal(r.headers.has('access-control-allow-origin'),false);
+});
+test('closed HTTP verify excludes internal replay key and preserves negative claims',async()=>{
+ const f=httpFixture(),r=await f.handler(httpReq('/verify',httpBody)),j=await r.json();
+ assert.equal(r.status,200);assert.deepEqual(f.calls,[['verify',httpToken,httpBody]]);assert.equal(j.result.payment_verified,false);assert.equal('replay_key' in j.result,false);
+});
+test('closed HTTP denies untrusted identity and extra fields',async()=>{
+ const f=httpFixture();
+ for(const [route,body] of [['/issue',{assignment_id:'ok',user_id:'forged'}],['/verify',{...httpBody,user_id:'forged'}],['/issue',{assignment_id:'bad/slash'}]]){
+  assert.equal((await f.handler(httpReq(route,body))).status,400)
+ }
+ assert.equal(f.calls.length,0);
+});
+test('closed HTTP rejects duplicate decoded JSON keys at any depth',async()=>{
+ const f=httpFixture();
+ for(const body of ['{"assignment_id":"first","assignment_id":"second"}','{"assignment_id":"first","assignment_\\u0069d":"second"}','{"contract":{"x":1,"x":2},"contract_id":"c","submission":{},"envelope":{},"signature_b64url":"s"}']){
+  const path=body.includes('contract')?'/verify':'/issue';assert.equal((await f.handler(httpReq(path,body))).status,400);
+ }
+ assert.equal(f.calls.length,0);
+});
+test('closed HTTP denies missing or combined bearer headers before service',async()=>{
+ const f=httpFixture();
+ for(const authorization of ['', 'Bearer aaa.bbb.ccc, Bearer ddd.eee.fff','Basic abc']){
+  assert.equal((await f.handler(httpReq('/issue',{assignment_id:'ok'},{headers:{authorization,'content-type':'application/json'}}))).status,401);
+ }
+ assert.equal(f.calls.length,0);
+});
+test('closed HTTP allows only exact POST routes, no query or CORS preflight',async()=>{
+ const f=httpFixture();
+ assert.equal((await f.handler(httpReq('/issue?token=secret',{assignment_id:'ok'}))).status,404);
+ assert.equal((await f.handler(httpReq('/other',{}))).status,404);
+ assert.equal((await f.handler(new Request(httpRoot+'/issue',{method:'OPTIONS'}))).status,405);
+ assert.equal(f.calls.length,0);
+});
+test('closed HTTP enforces type, encoded-body denial and actual byte cap',async()=>{
+ const f=httpFixture(),headers={authorization:'Bearer '+httpToken,'content-type':'application/json'};
+ assert.equal((await f.handler(httpReq('/issue',{}, {headers:{...headers,'content-type':'text/plain'}}))).status,415);
+ assert.equal((await f.handler(httpReq('/issue',{}, {headers:{...headers,'content-encoding':'gzip'}}))).status,415);
+ assert.equal((await f.handler(httpReq('/issue',{assignment_id:'ok'}, {headers:{...headers,'content-length':'20000'}}))).status,413);
+ assert.equal((await f.handler(httpReq('/issue',' '.repeat(16385),{headers}))).status,413);
+ assert.equal((await f.handler(httpReq('/issue',{assignment_id:'ok'}, {headers:{...headers,'content-length':'1'}}))).status,400);
+ assert.equal(f.calls.length,0);
+});
+test('closed HTTP denies malformed UTF-8 and nonobject JSON',async()=>{
+ const f=httpFixture();
+ const malformed=new Request(httpRoot+'/issue',{method:'POST',headers:{authorization:'Bearer '+httpToken,'content-type':'application/json'},body:new Uint8Array([255])});
+ assert.equal((await f.handler(malformed)).status,400);
+ assert.equal((await f.handler(httpReq('/issue','[]'))).status,400);
+ assert.equal(f.calls.length,0);
+});
+test('closed HTTP does not leak provider errors or accept unconfirmed receipts',async()=>{
+ const f=httpFixture({issue:async()=>{throw Error('database secret redacted')}});
+ const r=await f.handler(httpReq('/issue',{assignment_id:'ok'}));assert.equal(r.status,503);assert.equal((await r.text()).includes('database secret'),false);
+ const bad=httpFixture({verify:async()=>({status:'single_use_proof_reference_accepted',payment_verified:true})});
+ assert.equal((await bad.handler(httpReq('/verify',httpBody))).status,503);
+});
+test('closed HTTP maps known denials without returning provider details',async()=>{
+ for(const [code,status] of [['active_session_required',403],['replay_detected_or_store_unavailable',409],['invalid_challenge_signature',400]]){
+  const f=httpFixture({verify:async()=>{throw Error(code)}}),r=await f.handler(httpReq('/verify',httpBody));
+  assert.equal(r.status,status);assert.equal((await r.text()).includes(code),false);
+ }
+});
