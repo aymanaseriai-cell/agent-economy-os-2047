@@ -1,0 +1,48 @@
+:root {
+  /* Overlay layers */
+  --z-overlay: 400;
+
+  --z-spotlight: 1000; /* Tutorial spotlights/guided help */
+
+  /* System layers */
+  --z-critical: 2000; /* Critical system notifications */
+
+  /* spacing */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-20: 5rem;
+}
+:root {
+  color-scheme: dark;
+  --background:#07101f;--foreground:#f4f8ff;
+  --surface:#0d1b2f;--surface-foreground:#f4f8ff;
+  --sidebar:#0d1b2f;--sidebar-foreground:#f4f8ff;
+  --card:#102038;--card-foreground:#f4f8ff;
+  --popup:#102038;--popup-foreground:#f4f8ff;
+  --primary:#4ce7c3;--primary-foreground:#041a19;
+  --secondary:#173451;--secondary-foreground:#f4f8ff;
+  --accent:#4ce7c3;--accent-foreground:#041a19;
+  --muted:#173451;--muted-foreground:#b8c8d9;
+  --success:#4ce7c3;--success-foreground:#041a19;
+  --error:#ffb4a2;--error-foreground:#32110b;
+  --warning:#f1ca80;--warning-foreground:#2a1c06;
+  --info:#77a7ff;--info-foreground:#07101f;
+  --info-hover:#9ebeff;--info-active:#6698f0;
+  --border:#27415c;
+  --font-family-base:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-family-display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-family-monospace:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --font-family-cursive:cursive;
+  --shadow:0 1px 3px #0003;--shadow-md:0 8px 24px #0003;--shadow-lg:0 16px 48px #0005;
+  --shadow-focus:0 0 0 3px #77a7ff;
+  --radius-sm:4px;--radius:8px;--radius-md:12px;--radius-lg:18px;--radius-full:9999px;
+  --animation-duration-fast:100ms;--animation-duration-normal:180ms;--animation-duration-slow:300ms;
+  --chart-color-1:#4ce7c3;--chart-color-2:#77a7ff;--chart-color-3:#a8bbce;--chart-color-4:#f1ca80;--chart-color-5:#ffb4a2;
+}
+.dark {}

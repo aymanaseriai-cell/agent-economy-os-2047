@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "source": "Floot Recovery development preview",
+  "sourceVersion": "1796753970414",
+  "scope": "project-specific files; Floot standard scaffold and resources must be supplied separately",
+  "files": [
+    {
+      "path": "base.css",
+      "sha256": "729ccc783ebf38d8daac821a8b2584aac0b72d875e7dd67ae7726fb4bdf4b20b"
+    },
+    {
+      "path": "endpoints/__dev/recovery-receipt_GET.schema.ts",
+      "sha256": "66096e12c2dfbe8f442aef7808e218df9c6847ee8fcdac299c3f6e14c0c419c0"
+    },
+    {
+      "path": "endpoints/__dev/recovery-receipt_GET.ts",
+      "sha256": "bbbe4529c88489999036b9dc0d2fcff2076fabfbfc04754c9b97ba17b7a36ffe"
+    },
+    {
+      "path": "endpoints/__dev/recovery-receipts_GET.schema.ts",
+      "sha256": "6d0a70beec4bb13c878f67af9b4e412a7ffa811e1689e26bbf2546f188297fe8"
+    },
+    {
+      "path": "endpoints/__dev/recovery-receipts_GET.ts",
+      "sha256": "c100913eb1b18d48bed5528a5610d4ac3646af5669d63c4bbd744f8c6875c1de"
+    },
+    {
+      "path": "endpoints/__dev/recovery-session_GET.schema.ts",
+      "sha256": "fa4d5df7990f04b9e87241030786134ca8ee1dd8d6a3a2b01776bf8b07cd06f7"
+    },
+    {
+      "path": "endpoints/__dev/recovery-session_GET.ts",
+      "sha256": "5452f2046f55da78236f4a6bccd28d3cc75ecd67ffc33154160ee7cc07571987"
+    },
+    {
+      "path": "endpoints/__dev/recovery-verdict_GET.schema.ts",
+      "sha256": "2f6b72672f67a826091d320708d436abf9e4654540e8b6c5201526a498591414"
+    },
+    {
+      "path": "endpoints/__dev/recovery-verdict_GET.ts",
+      "sha256": "4b2cde0c30c3f1d437ca693c58c5b89c54352dff088e8229571ad994b82af05b"
+    },
+    {
+      "path": "helpers/recoveryDemo.spec.tsx",
+      "sha256": "c785009f7acf5ba81d37f3437f174eac90294961d1002e94f99f932a7b05bdc5"
+    },
+    {
+      "path": "helpers/recoveryFixture.spec.tsx",
+      "sha256": "37e0986cdb6354c5fa9af41348777132a6f0313796a8169beda589f0324b200a"
+    },
+    {
+      "path": "helpers/recoveryFixture.tsx",
+      "sha256": "fb4e1c1808449a1a8f88de7587b1fc0a637d2c466b5bcebf93752322ace6624a"
+    },
+    {
+      "path": "helpers/recoveryReceipt.spec.tsx",
+      "sha256": "1a55a48c9ca0bafb8a99233d20873826dadffc7e324b6045699a2d5de8ca71ca"
+    },
+    {
+      "path": "helpers/recoveryReceipts.spec.tsx",
+      "sha256": "279b5874205cedb24b9c0e551854b9d93e10dee311ef68c2746b562a2ce1adf0"
+    },
+    {
+      "path": "helpers/recoveryReceipts.tsx",
+      "sha256": "7a95ec136fb6d4dfdbdcf7573fc0f33e910fb24d4f1b99296749e2ccce240f97"
+    },
+    {
+      "path": "helpers/recoverySession.spec.tsx",
+      "sha256": "96e4dbe49327b7ba6249b261527d6f530f9adb584b8dedaa1a41d3f24055ddfe"
+    },
+    {
+      "path": "helpers/recoverySession.tsx",
+      "sha256": "97911a6a15a9ca9c21b8e3398723a6fb60624f9a1ffb2ad49fc111dfa1030926"
+    },
+    {
+      "path": "pages/__dev.evidence-verification.module.css",
+      "sha256": "f4e94d3b40cd11e695cc72f8459c022ec04703c58143cb68069ff81795d5da77"
+    },
+    {
+      "path": "pages/__dev.evidence-verification.pageLayout.tsx",
+      "sha256": "9ac3bea6362526cab9651b357242f46526905384a7cac4e2145f6280414d84fc"
+    },
+    {
+      "path": "pages/__dev.evidence-verification.tsx",
+      "sha256": "538333c521d611b79b3be8fd5918e88e34eb3dc8127bb1815f4dff7e9866bcb2"
+    },
+    {
+      "path": "pages/_index.module.css",
+      "sha256": "a6b88ca1d122bbc325e5ecfab5947ebe45c8c2a1aa342e819c0a9a6eb7c2ac9e"
+    },
+    {
+      "path": "pages/_index.pageLayout.tsx",
+      "sha256": "9ac3bea6362526cab9651b357242f46526905384a7cac4e2145f6280414d84fc"
+    },
+    {
+      "path": "pages/_index.tsx",
+      "sha256": "182710e1c949f4346250766eff9c4fe187bfb811ad699dce8d80b6426375b461"
+    },
+    {
+      "path": "pages/dashboard.module.css",
+      "sha256": "f4e94d3b40cd11e695cc72f8459c022ec04703c58143cb68069ff81795d5da77"
+    },
+    {
+      "path": "pages/dashboard.pageLayout.tsx",
+      "sha256": "9ac3bea6362526cab9651b357242f46526905384a7cac4e2145f6280414d84fc"
+    },
+    {
+      "path": "pages/dashboard.tsx",
+      "sha256": "fb8950d550c791efed11ce5b057e882db7fb795b6ca4f8eaeac785087825ed2e"
+    },
+    {
+      "path": "pages/strategic-roadmap.module.css",
+      "sha256": "f4e94d3b40cd11e695cc72f8459c022ec04703c58143cb68069ff81795d5da77"
+    },
+    {
+      "path": "pages/strategic-roadmap.pageLayout.tsx",
+      "sha256": "9ac3bea6362526cab9651b357242f46526905384a7cac4e2145f6280414d84fc"
+    },
+    {
+      "path": "pages/strategic-roadmap.tsx",
+      "sha256": "7a8fd3666bd35846551931743344aade4111514c0e4e35ce2adc3d0a676ae1a8"
+    },
+    {
+      "path": "static/__dev/design-principles.md",
+      "sha256": "911cd34cda4f08363a0ce3f38025e457d2171e89da5d4a800de855524e31d1c6"
+    }
+  ]
+}
