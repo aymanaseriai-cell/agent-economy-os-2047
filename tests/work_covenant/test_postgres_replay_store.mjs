@@ -443,3 +443,24 @@ test('closed HTTP maps known denials without returning provider details',async()
   assert.equal(r.status,status);assert.equal((await r.text()).includes(code),false);
  }
 });
+
+test('closed HTTP cancels stalled body at absolute deadline without service calls',async()=>{
+ let cancelled=false,calls=0;
+ const stream=new ReadableStream({start(c){c.enqueue(new TextEncoder().encode('{"assignment_id":'))},cancel(){cancelled=true}});
+ const handler=createSyntheticClosedStagingHandler({scope:httpScope,bodyReadTimeoutMs:25,service:{issue(){calls++},verify(){calls++}}});
+ const req=httpReq('/issue','',{body:stream,duplex:'half'});
+ const r=await handler(req);
+ assert.equal(r.status,408);assert.equal(cancelled,true);assert.equal(calls,0);
+});
+test('closed HTTP cancels pending body on client abort without service calls',async()=>{
+ let cancelled=false,calls=0;
+ const controller=new AbortController();
+ const stream=new ReadableStream({cancel(){cancelled=true}});
+ const handler=createSyntheticClosedStagingHandler({scope:httpScope,bodyReadTimeoutMs:1000,service:{issue(){calls++},verify(){calls++}}});
+ const pending=handler(httpReq('/issue','',{body:stream,duplex:'half',signal:controller.signal}));
+ controller.abort();
+ assert.equal((await pending).status,400);assert.equal(cancelled,true);assert.equal(calls,0);
+});
+test('closed HTTP rejects invalid body deadline configuration',()=>{
+ for(const n of [0,-1,30001,1.5,Infinity,'25'])assert.throws(()=>createSyntheticClosedStagingHandler({scope:httpScope,bodyReadTimeoutMs:n,service:{issue(){},verify(){}}}),/invalid_body_read_timeout/);
+});
