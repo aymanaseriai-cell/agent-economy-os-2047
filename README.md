@@ -1,5 +1,7 @@
 # Agent Economy OS 2047
 
+Founder: [Ayman Aseri on LinkedIn](https://www.linkedin.com/in/ayman-aseri-33a063455/).
+
 [![CI](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/workflows/ci.yml/badge.svg)](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/workflows/ci.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
