@@ -33,8 +33,13 @@ class ChallengeTests(unittest.TestCase):
         self.assertNotIn("DO_NOT_REPEAT_SECRET_12345", body)
     def test_opted_in_business_case_nonbinding(self):
         x = build_response(make_issue(next(iter(SCENARIOS)), step="Explore a scoped enterprise pilot (no payment)"))
-        self.assertIn("USD $750", x)
-        self.assertIn("non-binding", x)
+        self.assertIn("/issues/112", x)
+        self.assertIn("No quote, contract, order or payment is requested", x)
+        self.assertIn("bundled fictional evidence only", x)
+        self.assertNotIn("USD", x)
+        self.assertNotIn("$750", x)
+        self.assertNotIn("ENTERPRISE_EVIDENCE_PILOT.md", x)
+        self.assertNotIn("template=service-request.yml", x)
     def test_corrupt_fixture_fails_closed(self):
         path = Path(__file__).resolve().parents[1] / "fixtures" / "handoff-claims-v1" / "handoff_claims_v1_1.json"
         fixture = copy.deepcopy(json.loads(path.read_text(encoding="utf-8")))
