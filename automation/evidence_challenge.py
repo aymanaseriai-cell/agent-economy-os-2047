@@ -58,9 +58,15 @@ def form_value(body, heading):
     return match.group(1).strip() if match else None
 
 def is_opted_in(body):
-    return isinstance(body, str) and bool(re.search(
-        r"(?mi)^-\s*\[[xX]\]\s*" + re.escape(CONSENT) + r"\s*$", body
-    ))
+    if not isinstance(body, str) or len(body) > 16000:
+        return False
+    # The form's required permission field is last. Text in optional context
+    # must not substitute for an unchecked or missing permission field.
+    headings = list(re.finditer(r"(?mi)^### Public-only permission[ \t]*\r?$", body))
+    if len(headings) != 1:
+        return False
+    permission = body[headings[0].end():].strip()
+    return bool(re.fullmatch(r"- \[[xX]\] " + re.escape(CONSENT), permission))
 
 def load_verified_case(case_id, fixture=None):
     if fixture is None:
