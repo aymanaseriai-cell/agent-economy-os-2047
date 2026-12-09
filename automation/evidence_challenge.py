@@ -16,8 +16,6 @@ CONSENT = "I understand this public automated answer uses only synthetic evidenc
 MARKER = "<!-- agent-economy-automated-response-v1 -->"
 FIXTURE_REF = "d8fa41120ab33f844426051aab35894e34c26824"
 FIXTURE_URL = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/" + FIXTURE_REF + "/fixtures/handoff-claims-v1/README.md"
-PILOT_URL = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/main/docs/ENTERPRISE_EVIDENCE_PILOT.md"
-REQUEST_URL = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml"
 
 SCENARIOS = {
     "Saved output changed, reference digest was not updated": (
@@ -118,9 +116,9 @@ def build_evidence_response(issue):
     ]
     if step == "Explore a scoped enterprise pilot (no payment)":
         parts += [
-            "**Optional business next step:** Review the [limited pilot scope](" + PILOT_URL + ") and submit a [public non-sensitive service request](" + REQUEST_URL + ") only if relevant.",
-            "USD $750 is an indicative, non-binding hypothesis, NOT a checkout, contract or request for money. A lawful payment method, invoicing and scope would need separate agreement.",
-            "**One question:** What precise buyer acceptance requirement would this evidence gap violate in your workflow?",
+            "**Optional next step:** See the [free synthetic Buyer Gate evaluation](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112). No quote, contract, order or payment is requested.",
+            "This evaluation uses bundled fictional evidence only. Do not submit private or customer files.",
+            "**One question:** What precise buyer acceptance requirement would this evidence gap violate in your workflow? Use fictional or public information only.",
         ]
     elif step == "I have a public technical review question":
         parts.append("You may respond here with a public/synthetic counterexample. A technical question is not an agreement to buy.")
