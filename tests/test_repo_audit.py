@@ -62,6 +62,28 @@ class RepoAuditTests(unittest.TestCase):
             with self.subTest(body=body):
                 self.assertIsNone(build_response({"title": "[Service request] test", "body": body}))
 
+    def test_service_consent_unique_final_field(self):
+        heading = "### Public submission acknowledgement\n\n"
+        accepted = heading + "- [x] " + SERVICE_ACK
+        rejected = heading + "- [ ] " + SERVICE_ACK
+        def unexpected_fetch(path):
+            self.fail("Service intake must not fetch repository data")
+        for body in (accepted, accepted.replace("\n", "\r\n"), accepted.replace("[x]", "[X]")):
+            with self.subTest(body=body):
+                self.assertIn(TRIAL_URL, build_response(
+                    {"title": "[Service request] test", "body": body}, fetch=unexpected_fetch))
+        for body in (
+            accepted + "\n\n" + rejected,
+            rejected + "\n\n" + accepted,
+            accepted + "\n\nExtra text",
+            accepted + "\n- [ ] " + SERVICE_ACK,
+            "### Optional context\n\n- [x] " + SERVICE_ACK + "\n\n" + rejected,
+            "x" * 16001 + "\n\n" + accepted,
+        ):
+            with self.subTest(body=body[:300]):
+                self.assertIsNone(build_response(
+                    {"title": "[Service request] test", "body": body}, fetch=unexpected_fetch))
+
     def test_service_form_scope_and_router_contract(self):
         # Check the deliberately small template without adding a YAML dependency.
         form = (Path(__file__).resolve().parents[1] / ".github" /
