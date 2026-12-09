@@ -36,6 +36,20 @@ The Pages deployment and repository automation can serve the verified free audit
 
 Recovery inventory as of 29 November 2026: the accessible Supabase project contains two RLS-enabled public tables (enterprise inquiries, with zero rows at review; and payment receiving configuration) and two active preview Edge Functions (bountytruth-preview and enterprise-inquiry-preview). The repository contains source for the enterprise preview and the historical Bounty Truth and Work Covenant services. Do not assume those files represent every legacy deployed function or any historical database data. Before recreating other functions, verify licensing, data ownership, dependencies, deployment configuration, tests and permitted cost. Do not copy or activate historical payment routes. The dedicated temporary environment secret was removed after successful verification. Any new authorized smoke run needs a securely supplied current key. Never expose a secret value in a public workflow or repository.
 
+## Payment evidence: configuration is not settlement
+
+Read-only recheck, 4 December 2026: the accessible recovery project lists three preview functions and no deployed payment handler in that inventory. A receiving configuration row exists in the recovery project; its enabled flag and a matching configured recipient are configuration evidence only. Neither proves that a public quote uses that configuration or that the legacy service has stopped. The historical unsigned audit linked above is evidence of a mismatch at the time of that run, not a current settlement test.
+
+| Stage | Evidence required | Status |
+| --- | --- | --- |
+| Configuration | Expected network, token and separately confirmed receiving destination match configuration; never publish receiving account details in this checklist. | Configured only |
+| Route | Authorized inventory ties the exact checkout handler and discovery URL to reviewed source and the approved configuration. | Not verified |
+| Quote | Authorized signature-free check of the candidate route verifies network, token, recipient and quoted amount; no credentials or payment are sent. | Not verified on an approved candidate |
+| Settlement | Authorized non-production end-to-end evidence shows reconciliation of an actual test receipt to its order without double-crediting; test receipts are not revenue. | Not verified |
+| Release | Lawful contracting and receipt path confirmed, required reviews complete, rollback and a verified server-side hold in place. | Hold |
+
+Do not route buyers to legacy URLs or send funds to prove a stage. Candidate test activity, an enabled database flag, a successful monitoring check and money actually settled are different events.
+
 ## Before issuing any binding quote or payment instructions
 
 - [ ] Confirm business registration/status, tax and invoicing obligations with a qualified Moroccan adviser.
@@ -57,3 +71,13 @@ The current export-of-services page and FAQ state a general 90-day repatriation 
 These are preliminary operational safeguards, not an individualized legal or tax opinion. Do not assume the references establish eligibility for a particular legal form or provider.
 
 Until the applicable gates pass: free open-source tools and public non-sensitive scope discussion only; do not collect payments, disclose secrets, or send private data through GitHub Issues.
+
+## Fiat receiving readiness — review-only, 8 December 2026
+
+Keep legal and payment release on hold until final registration/status, permitted service category, tax/invoicing requirements, bank-approved receiving route and settlement documentation are verified privately. Filing an application is not approval. No legal identification numbers, bank account details, documents, customer identities or financial records belong in this public repository. No price, invoice number or binding request is issued by this rehearsal.
+
+The separate offline test `tests/test_fiat_invoice_reconciliation_rehearsal.py` uses only fictional USD full-amount invoice and bank-credit records. It tests currency/payer/beneficiary/amount matching, gross-minus-fee equals net, rejection of unconfirmed or conflicting evidence, and idempotent atomic settlement references under concurrent retries. No network or payment calls; no FX, partial payments, chargebacks or real bank authentication. Those cases require a reviewed design before real use. Real invoices, tax treatment, withholding, FX conversion, bank statements and receipts require separate authorization and confidential recordkeeping. Tests are not revenue or legal clearance. See #98 and retain the existing hold.
+
+A separate synthetic full-reversal rehearsal preserves the historical credit and appends a uniquely identified reversal linked to the exact original credit and invoice terms. It excludes reversed credits from the synthetic active-credit totals and tests replay and concurrency. This deliberately assumes all original fees are reversed, rejects out-of-order reversal notices until the credit exists, and does not support partial reversals, retained fees, new credits for a reversed invoice or authenticated bank records. Neither historical nor active fixture totals may feed real revenue or settlement reporting; a separately reviewed accounting policy and authenticated provider evidence remain mandatory.
+
+    python3 -m unittest discover -s tests -p 'test_fiat_invoice_reconciliation_rehearsal.py' -v
