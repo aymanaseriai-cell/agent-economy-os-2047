@@ -40,6 +40,15 @@ class ChallengeTests(unittest.TestCase):
         self.assertNotIn("$750", x)
         self.assertNotIn("ENTERPRISE_EVIDENCE_PILOT.md", x)
         self.assertNotIn("template=service-request.yml", x)
+    def test_free_comparison_choice_matches_legacy_response(self):
+        scenario = next(iter(SCENARIOS))
+        current = build_response(make_issue(scenario, step="Compare with the free Buyer Gate evaluation"))
+        legacy = build_response(make_issue(scenario, step="Explore a scoped enterprise pilot (no payment)"))
+        self.assertIsNotNone(current)
+        self.assertEqual(current, legacy)
+        self.assertIn("/issues/112", current)
+        self.assertIsNone(build_response(make_issue(scenario, step="Compare with the free Buyer Gate evaluation", checked=False)))
+
     def test_corrupt_fixture_fails_closed(self):
         path = Path(__file__).resolve().parents[1] / "fixtures" / "handoff-claims-v1" / "handoff_claims_v1_1.json"
         fixture = copy.deepcopy(json.loads(path.read_text(encoding="utf-8")))
