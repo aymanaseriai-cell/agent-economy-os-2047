@@ -7,7 +7,7 @@
 
 ## Start here: free trial for coding agents
 
-[Run the pinned fictional Buyer Gate trial](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112) or read the [OpenClaw-compatible trial skill](skills/buyer-gate-local-trial/SKILL.md). This is a local technical check on the bundled sample only; no account, uploads, credentials, payment, or purchase is needed. This is a GitHub preview, not a ClawHub listing. Do not call legacy payment routes for the trial.
+[Run the pinned fictional Buyer Gate trial](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112) or read the [OpenClaw-compatible trial skill](skills/buyer-gate-local-trial/SKILL.md). This is a local technical check on the bundled sample only; no account, uploads, credentials, payment, or purchase is needed. This is a GitHub preview, not a ClawHub listing. Running the trial is anonymous; the optional GitHub feedback step needs an account and must not include files, logs or private details. Do not call legacy payment routes for the trial.
 
 ## Buyer-controlled AI agent acceptance gate — reusable GitHub Action
 
