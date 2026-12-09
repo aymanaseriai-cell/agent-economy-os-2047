@@ -9,4 +9,15 @@ The script first GETs /demo and verifies a pinned synthetic contract, then sends
 
 Endpoint: https://agent-economy-wc-failover.agent-economy-os2047.workers.dev
 
-Local tests do not establish live availability or customer adoption. Current runner previously received 403 and independent DOTS read-only smokes succeeded; positive/negative live execution remains required. Do not bypass access controls. No production API change or commercial commitment. #98 stays open.
+## Expected result and acceptance status
+
+A successful stock run prints a JSON object with schema `agent-economy.live-api-smoke/1`, positive `local_checks_passed`, tampered_negative `local_checks_failed`, three recognized provider attributions, and both customer_adoption_verified and payment_verified false. A failed run exits nonzero and prints `LIVE_SMOKE_FAIL_CLOSED` with an error class. Treat failure as a stop, not as a successful integration. No alternate endpoint, credential, proxy override or access-control bypass is part of this guide.
+
+| Evidence scope | Status as of 9 December 2026 |
+| --- | --- |
+| Offline regression suite at code head `5a7423cc60fef2cfbba8c77e3acdb8fbc96c1c08` | [PR CI 48137100730](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/runs/48137100730): 819 tests OK; offline enterprise API job passed. |
+| Documented public gateway, synthetic demo and positive/negative evaluations | [PR #107 evidence](https://github.com/aymanaseriai-cell/agent-economy-os-2047/pull/107): on 8 December the exact check() assertions passed with an injected bounded HTTPS client on standard cloud egress, all three responses HTTP 200, attributed to supabase-primary. |
+| Unmodified stock script's direct, no-proxy transport on a clean external machine | Not verified. Previous runner failed closed on HTTP/DNS reachability. The injected-client run does not establish stock transport success. |
+| Published reproducible integration, independent customer use, production acceptance and settlement | Not established. |
+
+Before release, obtain an authorized clean-environment run of the unmodified command and record the exact source revision, date, exit status, provider attribution and positive/negative results without credentials or private artifacts. Review the release candidate against [gate #98](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/98). Do not publish this guide as an accepted live integration until the applicable gate is satisfied. No production API change, payment, or commercial commitment.
