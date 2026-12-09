@@ -24,6 +24,23 @@ class ChallengeTests(unittest.TestCase):
                 self.assertIn("version-pinned", result)
     def test_missing_consent_fails_closed(self):
         self.assertIsNone(build_response(make_issue(next(iter(SCENARIOS)), checked=False)))
+    def test_consent_must_be_unique_final_permission_field(self):
+        name = next(iter(SCENARIOS))
+        checked = "- [X] " + CONSENT
+        valid = make_issue(name)
+        self.assertIsNotNone(build_response(valid))
+        self.assertIsNotNone(build_response({**valid, "body": valid["body"].replace("\n", "\r\n")}))
+        self.assertIsNotNone(build_response({**valid, "body": valid["body"].replace("- [X]", "- [x]")}))
+        for issue in (
+            make_issue(name, checked=False, context=checked),
+            make_issue(name, checked=False, context="### Public-only permission\n\n" + checked),
+            {**valid, "body": valid["body"].replace("### Public-only permission\n\n", "")},
+            {**valid, "body": valid["body"] + "\n\n### Public-only permission\n\n- [ ] " + CONSENT},
+            {**valid, "body": valid["body"] + "\n\nextra text"},
+        ):
+            with self.subTest(body=issue["body"]):
+                self.assertIsNone(build_response(issue))
+
     def test_unknown_choice_fails_closed(self):
         self.assertIsNone(build_response(make_issue("Attempt a real payment")))
     def test_unknown_next_step_fails_closed(self):
