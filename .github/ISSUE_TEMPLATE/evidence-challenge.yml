@@ -24,7 +24,7 @@ body:
       label: Preferred next step
       options:
         - "Show me the free synthetic demonstration only"
-        - "Explore a scoped enterprise pilot (no payment)"
+        - "Compare with the free Buyer Gate evaluation"
         - "I have a public technical review question"
     validations:
       required: true
