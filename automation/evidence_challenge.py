@@ -16,8 +16,6 @@ CONSENT = "I understand this public automated answer uses only synthetic evidenc
 MARKER = "<!-- agent-economy-automated-response-v1 -->"
 FIXTURE_REF = "d8fa41120ab33f844426051aab35894e34c26824"
 FIXTURE_URL = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/" + FIXTURE_REF + "/fixtures/handoff-claims-v1/README.md"
-PILOT_URL = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/blob/main/docs/ENTERPRISE_EVIDENCE_PILOT.md"
-REQUEST_URL = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml"
 
 SCENARIOS = {
     "Saved output changed, reference digest was not updated": (
@@ -44,7 +42,8 @@ SCENARIOS = {
 }
 STEPS = {
     "Show me the free synthetic demonstration only",
-    "Explore a scoped enterprise pilot (no payment)",
+    "Compare with the free Buyer Gate evaluation",
+    "Explore a scoped enterprise pilot (no payment)",  # Legacy submissions remain readable.
     "I have a public technical review question",
 }
 KEYS = ("saved_integrity", "current_freshness", "independent_anchor", "alias_uniqueness")
@@ -58,10 +57,19 @@ def form_value(body, heading):
     )
     return match.group(1).strip() if match else None
 
+def has_final_checked_field(body, heading, acknowledgement):
+    """Require a unique final permission field; do not infer consent from free text."""
+    if not isinstance(body, str) or len(body) > 16000:
+        return False
+    headings = list(re.finditer(r"(?mi)^### " + re.escape(heading) + r"[ \t]*\r?$", body))
+    if len(headings) != 1:
+        return False
+    permission = body[headings[0].end():].strip()
+    return bool(re.fullmatch(r"- \[[xX]\] " + re.escape(acknowledgement), permission))
+
+
 def is_opted_in(body):
-    return isinstance(body, str) and bool(re.search(
-        r"(?mi)^-\s*\[[xX]\]\s*" + re.escape(CONSENT) + r"\s*$", body
-    ))
+    return has_final_checked_field(body, "Public-only permission", CONSENT)
 
 def load_verified_case(case_id, fixture=None):
     if fixture is None:
@@ -116,11 +124,11 @@ def build_evidence_response(issue):
         "Boundary: freshness is never verified by this synthetic dataset. Digest agreement cannot prove external authorship, task execution, independent custody, payment or buyer acceptance.",
         "",
     ]
-    if step == "Explore a scoped enterprise pilot (no payment)":
+    if step in {"Compare with the free Buyer Gate evaluation", "Explore a scoped enterprise pilot (no payment)"}:
         parts += [
-            "**Optional business next step:** Review the [limited pilot scope](" + PILOT_URL + ") and submit a [public non-sensitive service request](" + REQUEST_URL + ") only if relevant.",
-            "USD $750 is an indicative, non-binding hypothesis, NOT a checkout, contract or request for money. A lawful payment method, invoicing and scope would need separate agreement.",
-            "**One question:** What precise buyer acceptance requirement would this evidence gap violate in your workflow?",
+            "**Optional next step:** See the [free synthetic Buyer Gate evaluation](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112). No quote, contract, order or payment is requested.",
+            "This evaluation uses bundled fictional evidence only. Do not submit private or customer files.",
+            "**One question:** What precise buyer acceptance requirement would this evidence gap violate in your workflow? Use fictional or public information only.",
         ]
     elif step == "I have a public technical review question":
         parts.append("You may respond here with a public/synthetic counterexample. A technical question is not an agreement to buy.")
