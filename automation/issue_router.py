@@ -12,7 +12,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from repo_audit import analyze, markdown_report
-from evidence_challenge import build_evidence_response, form_value
+from evidence_challenge import build_evidence_response, form_value, has_final_checked_field
 
 MARKER = "<!-- agent-economy-automated-response-v1 -->"
 URL_PATTERN = re.compile(r"https://github\.com/([A-Za-z0-9][A-Za-z0-9-]{0,38})/([A-Za-z0-9_.-]{1,100})", re.IGNORECASE)
@@ -43,8 +43,7 @@ def build_response(issue, fetch=None):
     body = issue.get("body", "")
     privacy = "**Privacy reminder:** GitHub Issues are public. Never post credentials, private source code, financial information, or personal data here."
     if title.startswith("[Service request]"):
-        acknowledgement = form_value(body, "Public submission acknowledgement")
-        if not re.fullmatch(r"- \[[xX]\] " + re.escape(SERVICE_ACK), acknowledgement or ""):
+        if not has_final_checked_field(body, "Public submission acknowledgement", SERVICE_ACK):
             return None
         return "\n".join([
             MARKER, "Thanks for reaching out. The available path is the free, synthetic-only Buyer Gate evaluation.",
