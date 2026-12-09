@@ -42,7 +42,8 @@ SCENARIOS = {
 }
 STEPS = {
     "Show me the free synthetic demonstration only",
-    "Explore a scoped enterprise pilot (no payment)",
+    "Compare with the free Buyer Gate evaluation",
+    "Explore a scoped enterprise pilot (no payment)",  # Legacy submissions remain readable.
     "I have a public technical review question",
 }
 KEYS = ("saved_integrity", "current_freshness", "independent_anchor", "alias_uniqueness")
@@ -114,7 +115,7 @@ def build_evidence_response(issue):
         "Boundary: freshness is never verified by this synthetic dataset. Digest agreement cannot prove external authorship, task execution, independent custody, payment or buyer acceptance.",
         "",
     ]
-    if step == "Explore a scoped enterprise pilot (no payment)":
+    if step in {"Compare with the free Buyer Gate evaluation", "Explore a scoped enterprise pilot (no payment)"}:
         parts += [
             "**Optional next step:** See the [free synthetic Buyer Gate evaluation](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112). No quote, contract, order or payment is requested.",
             "This evaluation uses bundled fictional evidence only. Do not submit private or customer files.",
