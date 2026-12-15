@@ -43,17 +43,25 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         self.assertNotRegex(self.html, r"sb_secret_[A-Za-z0-9_-]{8,}")
 
     def test_public_fallback_preserves_privacy_boundary(self):
-        link = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml"
+        link = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112"
         self.assertIn(link, self.parser.links)
         self.assertIn("GitHub Issues are public", self.html)
         self.assertIn("Do not post your email", self.html)
         self.assertIn("Nothing is transferred automatically", self.html)
         self.assertIn("No payment", self.html)
-        self.assertIn("GitHub sign-in is required", self.html)
+        self.assertIn("Running the trial needs no account", self.html)
+        self.assertIn("posting optional public feedback requires GitHub sign-in", self.html)
+        self.assertIn("Do not open a service-request form for this trial.", self.html)
+        self.assertNotIn("template=service-request.yml", self.html)
 
     def test_design_partner_has_independent_free_routes(self):
         self.assertIn("./index.html", self.parser.links)
-        self.assertIn("https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=evidence-challenge.yml", self.parser.links)
+        self.assertIn("cutover-replay.html", self.parser.links)
+        self.assertTrue((PAGE.parent / "cutover-replay.html").is_file())
+        self.assertIn("https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112", self.parser.links)
+        self.assertNotIn("template=evidence-challenge.yml", self.html)
+        self.assertIn("Do not substitute customer or untrusted files.", self.html)
+        self.assertIn("new report filename", self.html)
         self.assertIn("https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/main/buyer-gate", self.parser.links)
         self.assertNotIn("floot.app", self.html)
         self.assertNotIn("supabase.co", self.html)
@@ -102,6 +110,63 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         self.assertIn("GitHub sign-in is required", home)
         self.assertIn("All issue requests are public; no payment is required", home)
         self.assertIn("does not inspect your actual system", home)
+
+
+    def test_migration_checklist_discoverability(self):
+        from xml.etree import ElementTree
+        docs = PAGE.parent
+        filename = "workflow-migration-validation-checklist.html"
+        canonical = "https://aymanaseriai-cell.github.io/agent-economy-os-2047/" + filename
+        checklist = (docs / filename).read_text(encoding="utf-8")
+        home = IntakeParser()
+        home.feed((docs / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(filename, [link.removeprefix("./") for link in home.links if link])
+        locations = [node.text for node in ElementTree.parse(docs / "sitemap.xml").getroot().iter()
+                     if node.tag.rsplit("}", 1)[-1] == "loc"]
+        self.assertEqual(locations.count(canonical), 1)
+        self.assertIn('rel="canonical" href="' + canonical + '"', checklist)
+        parser = IntakeParser()
+        parser.feed(checklist)
+        for target in ("index.html", "cutover-replay.html", "evidence-demo.html"):
+            self.assertIn(target, parser.links)
+            self.assertTrue((docs / target).is_file())
+        for tag in ("form", "input", "script", "iframe"):
+            self.assertNotIn(tag, parser.tags)
+        self.assertIn("All examples below are fictional", checklist)
+
+    def test_trial_pages_link_to_checklist_and_downloadable_cases(self):
+        import csv
+        from collections import Counter
+
+        docs = PAGE.parent
+        checklist = "workflow-migration-validation-checklist.html"
+        for name in ("evidence-demo.html", "cutover-replay.html"):
+            page = IntakeParser()
+            page.feed((docs / name).read_text(encoding="utf-8"))
+            self.assertIn(checklist, page.links, msg=name)
+
+        page = IntakeParser()
+        page.feed((docs / checklist).read_text(encoding="utf-8"))
+        download = "cutover-decision-template.csv"
+        self.assertIn(download, page.links)
+        with (docs / download).open(encoding="utf-8", newline="") as handle:
+            examples = list(csv.DictReader(handle))
+        self.assertEqual(len(examples), 4)
+        expected = Counter(["A USD 50", "B USD 30"])
+        for row in examples:
+            with self.subTest(example=row["scenario"]):
+                self.assertEqual(Counter(row["expected_events"].split("; ")), expected)
+                self.assertIn(row["observation_complete"], ("yes", "no"))
+                observed = Counter(row["observed_events"].split("; "))
+                if row["observation_complete"] == "no":
+                    decision = "inconclusive"
+                elif observed != expected:
+                    decision = "hold"
+                else:
+                    decision = "eligible_for_further_review"
+                self.assertEqual(row["decision"], decision)
+        self.assertCountEqual([r["decision"] for r in examples],
+                              ["eligible_for_further_review", "hold", "hold", "inconclusive"])
 
 
 if __name__ == "__main__":
