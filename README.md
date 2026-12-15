@@ -7,6 +7,8 @@
 
 ## Buyer-controlled AI agent acceptance gate — reusable GitHub Action
 
+**[Run Buyer Gate’s free local Python trial](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112).** Use only the bundled synthetic sample. No uploads or payments. This trial does not establish independent approval.
+
 A free technical integration available at the repository's existing root action **and** standalone `buyer-gate/` action. A buyer first specifies and separately pins a technical acceptance policy; the gate checks files produced by an AI agent, rejects policy substitution and mismatched output, and creates a machine-readable report. **A changed producer-controlled manifest is not independent approval**, and even a passing buyer policy check is not external provenance or proof of execution.
 
 **[Installation, CI integration and limits](buyer-gate/README.md)** · [Agent-readable integration skill](skills/agent-economy-buyer-acceptance/SKILL.md) · [Buyer Gate regression tests](tests/test_buyer_gate.py) · [Offline pass/fail demo](examples/matrix-demo/README.md) · [GitHub Actions CI](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/workflows/buyer-gate-ci.yml).
