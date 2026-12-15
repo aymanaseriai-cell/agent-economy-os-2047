@@ -1,0 +1,5 @@
+scenario,expected_events,observed_events,observation_complete,decision,reason
+fictional_match,A USD 50; B USD 30,A USD 50; B USD 30,yes,eligible_for_further_review,Expected IDs and amounts match
+fictional_duplicate,A USD 50; B USD 30,A USD 50; A USD 50,yes,hold,Duplicate A and missing B
+fictional_payload_mismatch,A USD 50; B USD 30,A USD 50; B USD 31,yes,hold,Amount mismatch
+fictional_interrupted_observation,A USD 50; B USD 30,A USD 50,no,inconclusive,Observation incomplete
