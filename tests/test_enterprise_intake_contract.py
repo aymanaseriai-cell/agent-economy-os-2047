@@ -112,5 +112,28 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         self.assertIn("does not inspect your actual system", home)
 
 
+    def test_migration_checklist_discoverability(self):
+        from xml.etree import ElementTree
+        docs = PAGE.parent
+        filename = "workflow-migration-validation-checklist.html"
+        canonical = "https://aymanaseriai-cell.github.io/agent-economy-os-2047/" + filename
+        checklist = (docs / filename).read_text(encoding="utf-8")
+        home = IntakeParser()
+        home.feed((docs / "index.html").read_text(encoding="utf-8"))
+        self.assertIn(filename, [link.removeprefix("./") for link in home.links if link])
+        locations = [node.text for node in ElementTree.parse(docs / "sitemap.xml").getroot().iter()
+                     if node.tag.rsplit("}", 1)[-1] == "loc"]
+        self.assertEqual(locations.count(canonical), 1)
+        self.assertIn('rel="canonical" href="' + canonical + '"', checklist)
+        parser = IntakeParser()
+        parser.feed(checklist)
+        for target in ("index.html", "cutover-replay.html", "evidence-demo.html"):
+            self.assertIn(target, parser.links)
+            self.assertTrue((docs / target).is_file())
+        for tag in ("form", "input", "script", "iframe"):
+            self.assertNotIn(tag, parser.tags)
+        self.assertIn("All examples below are fictional", checklist)
+
+
 if __name__ == "__main__":
     unittest.main()
