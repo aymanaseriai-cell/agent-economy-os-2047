@@ -134,6 +134,40 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
             self.assertNotIn(tag, parser.tags)
         self.assertIn("All examples below are fictional", checklist)
 
+    def test_trial_pages_link_to_checklist_and_downloadable_cases(self):
+        import csv
+        from collections import Counter
+
+        docs = PAGE.parent
+        checklist = "workflow-migration-validation-checklist.html"
+        for name in ("evidence-demo.html", "cutover-replay.html"):
+            page = IntakeParser()
+            page.feed((docs / name).read_text(encoding="utf-8"))
+            self.assertIn(checklist, page.links, msg=name)
+
+        page = IntakeParser()
+        page.feed((docs / checklist).read_text(encoding="utf-8"))
+        download = "cutover-decision-template.csv"
+        self.assertIn(download, page.links)
+        with (docs / download).open(encoding="utf-8", newline="") as handle:
+            examples = list(csv.DictReader(handle))
+        self.assertEqual(len(examples), 4)
+        expected = Counter(["A USD 50", "B USD 30"])
+        for row in examples:
+            with self.subTest(example=row["scenario"]):
+                self.assertEqual(Counter(row["expected_events"].split("; ")), expected)
+                self.assertIn(row["observation_complete"], ("yes", "no"))
+                observed = Counter(row["observed_events"].split("; "))
+                if row["observation_complete"] == "no":
+                    decision = "inconclusive"
+                elif observed != expected:
+                    decision = "hold"
+                else:
+                    decision = "eligible_for_further_review"
+                self.assertEqual(row["decision"], decision)
+        self.assertCountEqual([r["decision"] for r in examples],
+                              ["eligible_for_further_review", "hold", "hold", "inconclusive"])
+
 
 if __name__ == "__main__":
     unittest.main()
