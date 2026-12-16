@@ -17,6 +17,9 @@ class Page(HTMLParser):
 def run(director, payload):
     if not isinstance(payload, dict): raise ValueError('payload must be an object')
     kind = payload.get('kind')
+    if director == 'marketing' and kind == 'web_quality':
+        from web_quality import audit
+        return audit(payload['html'])
     if director == 'marketing' and kind == 'seo_html':
         page = Page(); page.feed(payload['html'])
         return {'title_tag': page.title, 'h1_count': page.h1, 'meta_description': page.description}
