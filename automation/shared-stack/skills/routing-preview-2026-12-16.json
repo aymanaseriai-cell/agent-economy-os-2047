@@ -1,0 +1,2014 @@
+{
+  "schema": "aseri-skill-routing/1",
+  "catalog_blob": "e8ef4c1d3820bf9ae8be1fe62845963030abd2af",
+  "router_commit": "fd9f99f4aed3e73e39d97a48294fa69052e74fe6",
+  "mode": "review_only",
+  "verified": {
+    "routeChecks": 100,
+    "unsafeActivationRejected": true
+  },
+  "runtimeInstallations": 0,
+  "upstreamSkillsExecuted": 0,
+  "routes": [
+    {
+      "id": "coreyhaines31/marketingskills/ab-testing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Design a controlled experiment with a baseline and stopping rule",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/ad-creative",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Draft unpaid creative concepts; do not buy ads",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/ads",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review hypothetical ad economics only; no campaigns",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/ai-seo",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review factual extractability and citation readiness",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/analytics",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Define evidence-backed metric definitions",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/aso",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Check applicability to an actual app listing",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/attribution",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Reconcile tracked links with actual orders",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/churn-prevention",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Analyze verified cancellations if available",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/co-marketing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Identify complementary partner criteria",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/cold-email",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review opt-in or personalized outreach drafts only",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/community-marketing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Identify relevant editorial community rules",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/competitor-profiling",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prepare dated comparison using public evidence",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/competitors",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Compare actual alternatives without false superiority",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/content-strategy",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Map existing pages to buyer intent",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/conversion-tracking",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Specify consent-aware conversion events",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/copy-editing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Check factual copy and remove unsupported claims",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/copywriting",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Draft a clear customer-facing value proposition",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/cro",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review conversion path with evidence",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/customer-research",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Summarize consented customer feedback",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/directory-submissions",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Verify directory requirements; no submissions",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/emails",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review existing message drafts; no sending",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/events",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Assess relevant events and free eligibility",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/free-tools",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Evaluate existing free tool usefulness",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/image",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prepare visual brief; no unapproved assets",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/influencer-marketing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Assess fit; no outreach or payments",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/launch",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Define release prerequisites and gates",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/lead-magnets",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review existing free resources",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/link-building",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Identify editorial opportunities; no artificial links",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/marketing-council",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Compare marketing recommendations with evidence",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/marketing-ideas",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Rank ideas by evidence and cost",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/marketing-loops",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Design bounded recurring review without new schedules",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/marketing-plan",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prioritize existing channels and actions",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/marketing-psychology",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review truthful persuasive copy",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/offers",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Evaluate existing offer and authorization limits",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/onboarding",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review permitted synthetic trial steps",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/paywalls",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review existing pricing access without changes",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/popups",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review user experience; no deployment",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/pricing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Model existing offers and cost assumptions",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/product-marketing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Summarize verified positioning",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/programmatic-seo",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Reject duplicate or thin pages; assess genuine demand",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/prospecting",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Qualify existing leads without contacting them",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/public-relations",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Draft factual editorial pitch",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/referrals",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Evaluate consent-based referral concept",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/reverse-engineer-marketing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Analyze public competitor messaging",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/revops",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Reconcile pipeline stages with evidence",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/sales-enablement",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prepare truthful sales collateral",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/schema",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Check static markup and record rendering limits",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/seo-audit",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review indexation and ranking evidence",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/signup",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Evaluate signup only in authorized sandbox",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/site-architecture",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review existing internal navigation",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/sms",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review opt-in messaging policy; no sends",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/social",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Draft original posts; no publishing",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "coreyhaines31/marketingskills/video",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Draft educational script; no publishing",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/academy-guide",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Check source applicability and licensing",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/brand-guidelines",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review consistency with project-owned brand",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/canvas-design",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prepare a design specification",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/claude-api",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review integration prerequisites; no API calls",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/discernment-nudge",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Evaluate decision quality and uncertainty",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/doc-coauthoring",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prepare reviewable document outline",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/docx",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prepare local editable document when requested",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/frontend-design",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review existing interface design",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/internal-comms",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prepare internal handoff",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/mcp-builder",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review mock integration contracts",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/pdf",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review authorized PDF workflow",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/pptx",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review existing presentation structure",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/skill-creator",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Draft isolated skill specification",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/webapp-testing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Define authorized synthetic browser tests",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "anthropics/skills/xlsx",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review workbook formulas and data provenance",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "supabase/agent-skills/supabase",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review schema and RLS in approved environment",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "supabase/agent-skills/supabase-postgres-best-practices",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review query and locking practices",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/brainstorming",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Generate bounded alternatives",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/writing-plans",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Produce acceptance criteria",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/executing-plans",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Run approved local plan only",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/dispatching-parallel-agents",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Route work without granting additional authority",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/requesting-code-review",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prepare review checklist",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/receiving-code-review",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Evaluate reviewer feedback",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/using-git-worktrees",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Plan isolated working tree",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/finishing-a-development-branch",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Check review requirements; no merge",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/subagent-driven-development",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Define scoped delegation",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/test-driven-development",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Design failing and passing regression tests",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/systematic-debugging",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Trace reproducible failure",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/verification-before-completion",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Require fresh evidence for completion",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "obra/superpowers/writing-skills",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Design reviewable skill instructions",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/audit-context-building",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Map code context and assumptions",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/agentic-actions-auditor",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review workflow trust boundaries",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/differential-review",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review changed code and regression risk",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/sharp-edges",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Identify risky interfaces and defaults",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/supply-chain-risk-auditor",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review dependency origin and license",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/property-based-testing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Design local invariant tests",
+      "priority": "first-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/mutation-testing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Plan mutation test in sandbox",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/post-patch-validation",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Check regression evidence",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/spec-to-code-compliance",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Compare implementation to specification",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/regression-hunt",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review reproducible regressions",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/patching-bugs",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Prepare bounded local fix",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/modern-python",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review Python maintainability",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/open-sourcing",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Review public release hygiene without publishing",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/goal-prompt",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Define verifiable objective",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/review-walkthrough",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Summarize reviewed diff",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/cvss-scoring",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Score only substantiated vulnerabilities",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    },
+    {
+      "id": "trailofbits/skills/dimensional-analysis",
+      "projects": [
+        "AEONOMY",
+        "Aseri Systems"
+      ],
+      "task": "Check units and financial formula consistency",
+      "priority": "later-review",
+      "mode": "review_only",
+      "status": "routed_not_executed",
+      "externalExecution": false,
+      "spend": false,
+      "productionWrite": false,
+      "requires": [
+        "immutable_source_pin",
+        "license_and_dependency_review",
+        "isolated_test",
+        "approved_runtime"
+      ]
+    }
+  ]
+}
