@@ -20,6 +20,10 @@ export function buildControlReport(input) {
     if (!iso(s.start) || !iso(s.end) || s.start > s.end || s.end > input.asOf) fail("Invalid measurement window");
     for (const k of ["impressions","clicks","queryTop10Count"]) count(s[k],k);
     if (s.impressions !== null && s.clicks !== null && s.clicks > s.impressions) fail("Clicks exceed impressions");
+    // A counted query needs at least one impression in the same property and window.
+    if (s.impressions !== null && s.queryTop10Count !== null && s.queryTop10Count > s.impressions) {
+      fail("Top-10 queries exceed impressions");
+    }
     fields(p.commerce, ["verifiedPaidOrders","receivedRevenueCents"], "commerce");
     for (const k of ["verifiedPaidOrders","receivedRevenueCents"]) count(p.commerce[k],k);
     if (!["open","closed","unknown","not_applicable"].includes(p.releaseGate) || (id==="agent-economy-os" && p.releaseGate==="not_applicable")) fail("Invalid release gate");
