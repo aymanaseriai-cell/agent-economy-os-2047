@@ -39,10 +39,10 @@ def claim(db, owner, director, seconds=300, *, business=None):
         raise ValueError('unknown business')
     if not owner or not 1 <= seconds <= 3600:
         raise ValueError('invalid owner or lease duration')
-    now = time.time()
     token = uuid.uuid4().hex
     with db:
         db.execute('BEGIN IMMEDIATE')
+        now = time.time()
         row = db.execute("""SELECT id FROM jobs WHERE director=? AND state='queued'
                           AND (? IS NULL OR business=?) ORDER BY rowid LIMIT 1""", (director, business, business)).fetchone()
         if row is None:
@@ -53,6 +53,7 @@ def claim(db, owner, director, seconds=300, *, business=None):
 
 def complete(db, job_id, token, result):
     with db:
+        db.execute('BEGIN IMMEDIATE')
         cur = db.execute("""UPDATE jobs SET state='done',result=?,token=NULL,expires=NULL
                            WHERE id=? AND state='claimed' AND token=? AND expires>=?""",
                          (json.dumps(result),job_id,token,time.time()))
