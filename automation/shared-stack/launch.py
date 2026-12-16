@@ -28,6 +28,10 @@ def command(tool, pin, project, target):
     namespace = "aseri-" + project
     if tool in SERVICES:
         name, ports, mount, extra = SERVICES[tool]
+        host, internal = ports.split(":")
+        host = str(int(host) + (10000 if project == "aseri-systems" else 0))
+        ports = host + ":" + internal
+        extra = [v.replace("http://localhost:8080", "http://localhost:" + host) for v in extra]
         return ["docker", "run", "-d", "--name", namespace+"-"+tool, "--restart=no",
                 "-p", "127.0.0.1:"+ports, "-v", namespace+"-"+tool+":"+mount, *extra, image(name,pin)]
     if tool == "github-mcp":
