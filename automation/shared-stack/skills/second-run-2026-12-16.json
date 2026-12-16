@@ -1,0 +1,33 @@
+{
+  "schema": "aseri-skills-engine-run/1",
+  "date": "2026-12-16",
+  "mode": "bounded_manual_application_not_installation",
+  "records": [
+    {
+      "skill": "product-marketing",
+      "source_blob": "e6321381b7c75aaecad12d445117b977b2878487",
+      "result": "Two separate public product contexts created and read-back verified at commit 7919161a024b91d34302474134821c93f581706a."
+    },
+    {
+      "skill": "site-architecture",
+      "source_blob": "870d187c42ab3c5d748fcae46284583e62ad0dfe",
+      "result": "Static anchor graph of five public AEONOMY main-branch files: all four non-home pages reachable in one hop. Not live HTTP testing.",
+      "pages": 5,
+      "unreachable": 0
+    },
+    {
+      "skill": "customer-research",
+      "source_blob": "6fb68214bda721ddeff6a63266ce6d0ceaddefc9",
+      "result": "Reused existing documented public technical feedback, one source; not new customer research or market validation."
+    },
+    {
+      "skill": "ai-seo",
+      "source_blob": "34e685b81bf751eae90704d706fc79986a1402ef",
+      "result": "Partial static extractability assessment using existing source evidence; no AI answer sampling, crawler probing or independent citation measurement. Not full skill execution."
+    }
+  ],
+  "runtimeInstallations": 0,
+  "externalScriptsExecuted": 0,
+  "paidActions": false,
+  "productionWrites": false
+}
