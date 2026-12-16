@@ -34,7 +34,9 @@ def enqueue(db, job_id, business, director, payload):
         if tuple(row) != (business,director,encoded):
             raise ValueError('job id already exists with different content')
 
-def claim(db, owner, director, seconds=300):
+def claim(db, owner, director, seconds=300, *, business=None):
+    if business is not None and business not in ('AEONOMY', 'Aseri Systems'):
+        raise ValueError('unknown business')
     if not owner or not 1 <= seconds <= 3600:
         raise ValueError('invalid owner or lease duration')
     now = time.time()
@@ -42,7 +44,7 @@ def claim(db, owner, director, seconds=300):
     with db:
         db.execute('BEGIN IMMEDIATE')
         row = db.execute("""SELECT id FROM jobs WHERE director=? AND state='queued'
-                          ORDER BY rowid LIMIT 1""", (director,)).fetchone()
+                          AND (? IS NULL OR business=?) ORDER BY rowid LIMIT 1""", (director, business, business)).fetchone()
         if row is None:
             return None
         db.execute("""UPDATE jobs SET state='claimed',owner=?,token=?,expires=?
