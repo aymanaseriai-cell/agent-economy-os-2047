@@ -1,0 +1,60 @@
+{
+  "schema": "aseri-skills-engine-run/1",
+  "date": "2026-12-16",
+  "businesses": [
+    "AEONOMY",
+    "Aseri Systems"
+  ],
+  "execution_mode": "manual_read_only_method_application",
+  "third_party_scripts_executed": 0,
+  "runtime_installations": 0,
+  "source_review": "Selected SKILL.md read; full dependency/license audit and immutable revision pin pending.",
+  "records": [
+    {
+      "skill": "seo-audit",
+      "blob": "9089bd523db050ae8355129360ee80abcea914dd",
+      "reference_blob": "3d074afe1278ffcb34407b3fa37f8082bad6efab",
+      "result": "Read-only analysis of existing Search Console evidence and two public HTML sources. No confirmed query-level striking-distance candidate; do not change titles repeatedly."
+    },
+    {
+      "skill": "schema",
+      "blob": "a152e5e59496740caf18ba0f0c74f4ef0e383c39",
+      "result": "Two public HTML sources have no inline JSON-LD. Rendered DOM not tested. Do not infer missing schema or rich-result eligibility from static source."
+    },
+    {
+      "skill": "pricing",
+      "blob": "4d3e8cf4919fc174c3347b26234e3a25036d2580",
+      "result": "Preserve current offers; no willingness-to-pay data sufficient for a price change. Price tests require actual consent and orders."
+    },
+    {
+      "skill": "cro",
+      "blob": "9022ca8348d34b1e4dc6fbc189e0a717c2701f51",
+      "result": "Reviewed existing conversion-path evidence and public AEONOMY navigation; distinguish link clicks, demo completion, and paid orders. Mobile and checkout not tested this run."
+    },
+    {
+      "skill": "verification-before-completion",
+      "blob": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc",
+      "result": "Use exact source evidence; candidate registration does not equal installation."
+    }
+  ],
+  "public_sources": [
+    {
+      "path": "docs/index.html",
+      "blob": "0d9f388a2384f1e2e20bf145fd74210ad3817467",
+      "h1": 1,
+      "inline_json_ld": 0
+    },
+    {
+      "path": "docs/evidence-demo.html",
+      "blob": "bfa0868152ed8cc306b153de5d828ef6ada98ab0",
+      "h1": 1,
+      "inline_json_ld": 0
+    }
+  ],
+  "constraints": {
+    "production_writes": false,
+    "paid_actions": false,
+    "automatic_outreach": false,
+    "release_gate_98": "unchanged"
+  }
+}
