@@ -37,9 +37,9 @@ def run(director, payload):
         return {'count': len(ids), 'unique': len(set(ids)), 'duplicates': len(ids)-len(set(ids))}
     raise ValueError('unsupported director/task combination')
 
-def work_one(db, owner, director):
+def work_one(db, owner, director, *, business=None):
     from local_handoff import claim, complete
-    job = claim(db, owner, director)
+    job = claim(db, owner, director, business=business)
     if job is None: return None
     try:
         result = {'ok': True, 'output': run(director, json.loads(job['payload']))}
