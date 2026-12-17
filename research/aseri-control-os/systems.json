@@ -1,0 +1,247 @@
+{
+  "schema": "aseri-system-registry/1",
+  "scope": "Shared supporting architecture for the two existing projects only",
+  "systems": [
+    {
+      "sector": "AI",
+      "name": "AI OS",
+      "status": "concept"
+    },
+    {
+      "sector": "AI",
+      "name": "Agent OS",
+      "status": "concept"
+    },
+    {
+      "sector": "AI",
+      "name": "Intelligence Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "AI",
+      "name": "Model Gateway",
+      "status": "concept"
+    },
+    {
+      "sector": "Economy",
+      "name": "Economy OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Economy",
+      "name": "Commerce OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Economy",
+      "name": "Revenue OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Economy",
+      "name": "Marketplace Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Infrastructure",
+      "name": "Cloud OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Infrastructure",
+      "name": "Compute Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Infrastructure",
+      "name": "Storage Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Infrastructure",
+      "name": "Edge Network",
+      "status": "concept"
+    },
+    {
+      "sector": "Data",
+      "name": "Data OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Data",
+      "name": "Knowledge Graph",
+      "status": "concept"
+    },
+    {
+      "sector": "Data",
+      "name": "Memory Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Data",
+      "name": "Analytics OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Trust",
+      "name": "Trust OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Trust",
+      "name": "Security OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Trust",
+      "name": "Identity OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Trust",
+      "name": "Verification Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Growth",
+      "name": "Growth OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Growth",
+      "name": "SEO Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Growth",
+      "name": "Distribution OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Growth",
+      "name": "Marketing Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Business",
+      "name": "Business OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Business",
+      "name": "Operations OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Business",
+      "name": "Project OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Business",
+      "name": "CRM OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Finance",
+      "name": "Finance OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Finance",
+      "name": "Payment Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Finance",
+      "name": "Accounting OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Finance",
+      "name": "Risk Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Automation",
+      "name": "Automation OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Automation",
+      "name": "Workflow Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Automation",
+      "name": "Orchestration Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Automation",
+      "name": "Integration Hub",
+      "status": "concept"
+    },
+    {
+      "sector": "Development",
+      "name": "Developer OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Development",
+      "name": "API Gateway",
+      "status": "concept"
+    },
+    {
+      "sector": "Development",
+      "name": "Testing Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Development",
+      "name": "Deployment OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Research",
+      "name": "Research OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Research",
+      "name": "Simulation Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Research",
+      "name": "Innovation Labs",
+      "status": "concept"
+    },
+    {
+      "sector": "Research",
+      "name": "Market Intelligence",
+      "status": "concept"
+    },
+    {
+      "sector": "Control",
+      "name": "Control OS",
+      "status": "offline_prototype",
+      "entrypoint": "control.mjs"
+    },
+    {
+      "sector": "Control",
+      "name": "Governance OS",
+      "status": "concept"
+    },
+    {
+      "sector": "Control",
+      "name": "Monitoring Engine",
+      "status": "concept"
+    },
+    {
+      "sector": "Control",
+      "name": "Resource Manager",
+      "status": "concept"
+    }
+  ]
+}
