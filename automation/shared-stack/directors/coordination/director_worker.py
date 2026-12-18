@@ -35,9 +35,14 @@ def run(director, payload):
         if not cost.is_finite() or not cap.is_finite() or min(cost,cap) < 0: raise ValueError('invalid cost or cap')
         return {'within_cap': cost <= cap, 'payment_authorized': False}
     if director == 'operations' and kind == 'validate_batch':
+        from local_handoff import validate_job_id
         ids = payload['ids']
-        if not isinstance(ids, list) or any(not isinstance(x,str) or not x for x in ids): raise ValueError('invalid IDs')
-        return {'count': len(ids), 'unique': len(set(ids)), 'duplicates': len(ids)-len(set(ids))}
+        if not isinstance(ids, list):
+            raise ValueError('invalid IDs')
+        for job_id in ids:
+            validate_job_id(job_id)
+        unique = len(set(ids))
+        return {'count': len(ids), 'unique': unique, 'duplicates': len(ids) - unique}
     raise ValueError('unsupported director/task combination')
 
 def work_one(db, owner, director, *, business=None):

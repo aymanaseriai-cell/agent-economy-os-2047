@@ -21,7 +21,13 @@ def connect(path):
     db.execute(SCHEMA)
     return db
 
+def validate_job_id(job_id):
+    """Reject accidental padding without changing an existing job's identity."""
+    if not isinstance(job_id, str) or not job_id or job_id != job_id.strip():
+        raise ValueError('job ID must be nonempty text without surrounding whitespace')
+
 def enqueue(db, job_id, business, director, payload):
+    validate_job_id(job_id)
     if business not in ('AEONOMY', 'Aseri Systems'):
         raise ValueError('unknown business')
     if director not in ('operations','technology','marketing','sales','finance'):

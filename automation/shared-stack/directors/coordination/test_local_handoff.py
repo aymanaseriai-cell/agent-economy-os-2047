@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import local_handoff as queue
+from director_worker import run
 
 
 class HandoffTests(unittest.TestCase):
@@ -24,6 +25,24 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(self.db.execute('SELECT count(*) FROM jobs').fetchone()[0], 1)
         with self.assertRaises(ValueError):
             self.add(business='Aseri Systems')
+
+    def test_reject_ambiguous_ids_before_insert_or_batch_count(self):
+        self.add('j1')
+        for invalid in ('', ' ', ' j1', 'j1 ', 'j1\n', '\u00a0j1', None, 7, b'j1'):
+            with self.subTest(job=invalid):
+                with self.assertRaises(ValueError):
+                    self.add(invalid)
+                with self.assertRaises(ValueError):
+                    run('operations', {'kind': 'validate_batch', 'ids': ['j1', invalid]})
+        self.assertEqual([row['id'] for row in self.db.execute('SELECT id FROM jobs')], ['j1'])
+
+    def test_preserve_internal_spaces_and_distinct_revisions(self):
+        ids = ['Aseri Systems/sales/r1', 'Aseri Systems/sales/r1', 'Aseri Systems/sales/r2']
+        for job in ids:
+            self.add(job=job, business='Aseri Systems')
+        counts = run('operations', {'kind': 'validate_batch', 'ids': ids})
+        self.assertEqual(counts, {'count': 3, 'unique': 2, 'duplicates': 1})
+        self.assertEqual(self.db.execute('SELECT count(*) FROM jobs').fetchone()[0], 2)
 
     def test_invalid_scope(self):
         with self.assertRaises(ValueError):
