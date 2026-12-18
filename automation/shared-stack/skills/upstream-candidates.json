@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "status": "candidate_registry_not_installed",
+  "businesses": [
+    "AEONOMY",
+    "Aseri Systems"
+  ],
+  "activation": "review source and license, pin revision, test in isolation, then explicitly integrate",
+  "skills": [
+    {
+      "id": "web-quality",
+      "scope": "Audit supplied HTML, run existing local browser tests against authorized preview URLs, verify signup and purchase-link behavior without submitting purchases. Record failures and propose patches. Upstream reference: https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+      "enabled": false
+    },
+    {
+      "id": "integration-quality",
+      "scope": "Validate MCP and API contracts using mock credentials and fixtures; test timeout, error handling and idempotency. No production changes. Upstream reference: https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+      "enabled": false
+    },
+    {
+      "id": "document-intelligence",
+      "scope": "Extract authorized local documents into structured text, validate expected sections, and retain source references. Candidate tool: https://github.com/microsoft/markitdown; use local conversion only, disable optional remote services.",
+      "enabled": false
+    },
+    {
+      "id": "security-review",
+      "scope": "Inspect changed code for exposed credentials, unsafe inputs and missing authorization. Report reproducible issues; never reveal secret values. Upstream reference: https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices",
+      "enabled": false
+    }
+  ],
+  "constraints": {
+    "paid_actions": false,
+    "production_writes": false,
+    "external_outreach": false,
+    "unknown_cost": "stop"
+  }
+}
