@@ -43,23 +43,47 @@ class EnterpriseIntakeContractTests(unittest.TestCase):
         self.assertNotRegex(self.html, r"sb_secret_[A-Za-z0-9_-]{8,}")
 
     def test_public_fallback_preserves_privacy_boundary(self):
-        link = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml"
+        link = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112"
         self.assertIn(link, self.parser.links)
         self.assertIn("GitHub Issues are public", self.html)
         self.assertIn("Do not post your email", self.html)
         self.assertIn("Nothing is transferred automatically", self.html)
         self.assertIn("No payment", self.html)
-        self.assertIn("GitHub sign-in is required", self.html)
+        self.assertIn("Running the trial needs no account", self.html)
+        self.assertIn("posting optional public feedback requires GitHub sign-in", self.html)
+        self.assertIn("Do not open a service-request form for this trial.", self.html)
+        self.assertNotIn("template=service-request.yml", self.html)
 
     def test_design_partner_has_independent_free_routes(self):
-        self.assertIn("./index.html", self.parser.links)
-        self.assertIn("https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=evidence-challenge.yml", self.parser.links)
+        self.assertIn("./", self.parser.links)
+        self.assertIn("cutover-replay.html", self.parser.links)
+        self.assertTrue((PAGE.parent / "cutover-replay.html").is_file())
+        self.assertIn("https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112", self.parser.links)
+        self.assertNotIn("template=evidence-challenge.yml", self.html)
+        self.assertIn("Do not substitute customer or untrusted files.", self.html)
+        self.assertIn("new report filename", self.html)
         self.assertIn("https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/main/buyer-gate", self.parser.links)
         self.assertNotIn("floot.app", self.html)
         self.assertNotIn("supabase.co", self.html)
         pilot = (PAGE.parent / "ENTERPRISE_EVIDENCE_PILOT.md").read_text(encoding="utf-8")
         self.assertIn("GitHub sign-in required", pilot)
         self.assertNotIn("supabase.co/functions/v1/", pilot)
+
+    def test_free_route_matches_browser_scenario_and_canonical_paths(self):
+        self.assertNotIn("./index.html", self.parser.links)
+        self.assertIn("workflow-migration-validation-checklist.html", self.parser.links)
+        self.assertIn("AI Agent Deliverable Verification Trial", self.html)
+        demo = (PAGE.parent / "evidence-demo.html").read_text(encoding="utf-8")
+        self.assertIn("Repair case skipped", self.html)
+        self.assertIn("Repair case skipped", demo)
+        for link in self.parser.links:
+            if link.startswith("https://"):
+                self.assertIn(link, {
+                    "https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112",
+                    "https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/main/buyer-gate",
+                })
+            elif link != "./":
+                self.assertTrue((PAGE.parent / link).is_file(), link)
 
     def test_cutover_fit_route_does_not_collect_or_send_data(self):
         self.assertIn("evidence-demo.html", self.parser.links)
