@@ -654,7 +654,7 @@
       "days_observed": 1,
       "first_seen_day": "2026-12-18",
       "last_seen_day": "2026-12-18",
-      "score": 10,
+      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/Wxyziii/JadroServer/issues/33": {
@@ -720,13 +720,6 @@
       "score": 14,
       "tier": "research_only"
     },
-    "https://github.com/agenticcodingops/software-factory/issues/76": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-06",
-      "last_seen_day": "2026-12-07",
-      "score": 11,
-      "tier": "research_only"
-    },
     "https://github.com/ahrenatechnology/ahrena-code/issues/109": {
       "days_observed": 1,
       "first_seen_day": "2026-12-18",
@@ -788,6 +781,13 @@
       "first_seen_day": "2026-12-12",
       "last_seen_day": "2026-12-12",
       "score": 10,
+      "tier": "research_only"
+    },
+    "https://github.com/batman-begun/bad-heart-warfare/issues/6": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-18",
+      "last_seen_day": "2026-12-18",
+      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/bcgov/digital-trust-common-service/issues/230": {
@@ -1281,9 +1281,9 @@
       "tier": "research_only"
     },
     "https://github.com/ilpanich/axiam/issues/936": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-17",
+      "last_seen_day": "2026-12-18",
       "score": 20,
       "tier": "research_only"
     },
@@ -1306,6 +1306,13 @@
       "first_seen_day": "2026-12-17",
       "last_seen_day": "2026-12-17",
       "score": 9,
+      "tier": "research_only"
+    },
+    "https://github.com/irythill/orq/issues/123": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-18",
+      "last_seen_day": "2026-12-18",
+      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/ishaanmanoor/agent-audit/issues/57": {
@@ -1355,13 +1362,6 @@
       "first_seen_day": "2026-12-10",
       "last_seen_day": "2026-12-10",
       "score": 10,
-      "tier": "research_only"
-    },
-    "https://github.com/jpboliv/tails/issues/7": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-07",
-      "last_seen_day": "2026-12-07",
-      "score": 11,
       "tier": "research_only"
     },
     "https://github.com/jthorare/agentic-workflow/issues/5520": {
@@ -1427,17 +1427,10 @@
       "score": 13,
       "tier": "research_only"
     },
-    "https://github.com/laststance/design-world/issues/415": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-07",
-      "last_seen_day": "2026-12-07",
-      "score": 11,
-      "tier": "research_only"
-    },
     "https://github.com/legend-esc/carbonchain/issues/1594": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-13",
-      "last_seen_day": "2026-12-13",
+      "last_seen_day": "2026-12-18",
       "score": 10,
       "tier": "research_only"
     },
@@ -1568,9 +1561,9 @@
       "tier": "research_only"
     },
     "https://github.com/mduchp2103-web/levyrail/issues/856": {
-      "days_observed": 4,
+      "days_observed": 5,
       "first_seen_day": "2026-12-13",
-      "last_seen_day": "2026-12-17",
+      "last_seen_day": "2026-12-18",
       "score": 9,
       "tier": "research_only"
     },
@@ -1890,9 +1883,9 @@
       "tier": "research_only"
     },
     "https://github.com/siccfo/sic-escrow/issues/25": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
+      "last_seen_day": "2026-12-18",
       "score": 9,
       "tier": "research_only"
     },
@@ -1922,6 +1915,13 @@
       "first_seen_day": "2026-12-15",
       "last_seen_day": "2026-12-15",
       "score": 13,
+      "tier": "research_only"
+    },
+    "https://github.com/ssfgreen/literature-workbench/issues/10": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-18",
+      "last_seen_day": "2026-12-18",
+      "score": 12,
       "tier": "research_only"
     },
     "https://github.com/sssohrab/torchbase/issues/56": {
