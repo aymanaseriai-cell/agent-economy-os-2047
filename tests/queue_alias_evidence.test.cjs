@@ -16,6 +16,9 @@ function evaluate(c,entries,links){
  const all=new Set([...same,...bound.map(x=>x.job)]);
  if(all.size!==1)return 'UNKNOWN';
  const id=[...all][0];
+ // Any contradictory receipt for a bound alias makes the queue result uncertain.
+ const aliases=new Set(bound.map(l=>l.alias));
+ if(entries.some(e=>scoped(e)&&aliases.has(e.request)&&e.job!==id)) return 'UNKNOWN';
  if(!same.includes(id)&&!bound.some(l=>entries.some(e=>scoped(e)&&e.request===l.alias&&e.job===l.job))) return 'UNKNOWN';
  return 'QUEUED';
 }
@@ -33,3 +36,14 @@ const cases=[
  ['Alias points at job different from receipt',[B],[{...link,job:'job-99'}],'UNKNOWN']
 ];
 for (const [name,rows,l,want] of cases) test(name,()=>assert.equal(evaluate(context,rows,l),want));
+
+const conflict={...B,job:'job-99'};
+for(const [name,rows,want] of [
+ ['conflict last',[B,conflict],'UNKNOWN'],
+ ['conflict first',[conflict,B],'UNKNOWN'],
+ ['direct receipt cannot mask conflict',[{...B,request:context.request},conflict],'UNKNOWN'],
+ ['identical replay',[B,{...B}],'QUEUED'],
+ ['different queue',[B,{...conflict,queue:'other'}],'QUEUED'],
+ ['different tenant',[B,{...conflict,scope:'other'}],'QUEUED'],
+ ['untrusted conflict',[B,{...conflict,origin:'caller'}],'QUEUED']
+]) test(name,()=>assert.equal(evaluate(context,rows,[link]),want));
