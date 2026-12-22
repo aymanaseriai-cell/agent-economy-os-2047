@@ -19,6 +19,7 @@ body:
     attributes:
       label: What service do you want?
       options:
+        - "Starter: buyer-pinned output evidence, indicative 49 USD (public/synthetic only)"
         - "Evaluate agent handoff evidence and buyer acceptance (enterprise audit)"
         - Configure automated agent-evidence integrity checks
         - Add safer GitHub Actions CI automation
