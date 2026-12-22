@@ -9,6 +9,8 @@
 
 A free technical integration available at the repository's existing root action **and** standalone `buyer-gate/` action. A buyer first specifies and separately pins a technical acceptance policy; the gate checks files produced by an AI agent, rejects policy substitution and mismatched output, and creates a machine-readable report. **A changed producer-controlled manifest is not independent approval**, and even a passing buyer policy check is not external provenance or proof of execution.
 
+**[Try Buyer Gate locally in one command](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112#try-buyer-gate-locally-with-a-coding-agent-free).** Use the bundled synthetic example to get a local JSON result. Python 3 only; no account, file upload, or payment is needed to run it. A pass is a technical result, not approval to release.
+
 **[Installation, CI integration and limits](buyer-gate/README.md)** · [Agent-readable integration skill](skills/agent-economy-buyer-acceptance/SKILL.md) · [Buyer Gate regression tests](tests/test_buyer_gate.py) · [Offline pass/fail demo](examples/matrix-demo/README.md) · [GitHub Actions CI](https://github.com/aymanaseriai-cell/agent-economy-os-2047/actions/workflows/buyer-gate-ci.yml).
 
 Existing users of `action.yml` can continue providing only `manifest`, `root`, and `report`; buyer-controlled checks require both `policy` and **independently** pinned `policy-sha256`. Supplying only one of the two policy inputs is an error, not a fallback to legacy hash verification. No fees or private credentials are required.
