@@ -5,6 +5,10 @@
 
 **A working open-source toolkit for evidence integrity in AI-agent workflows and automatic public GitHub readiness reviews.**
 
+## Start here: free trial for coding agents
+
+[Run the pinned fictional Buyer Gate trial](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112) or read the [OpenClaw-compatible trial skill](skills/buyer-gate-local-trial/SKILL.md). This is a local technical check on the bundled sample only; no account, uploads, credentials, payment, or purchase is needed. This is a GitHub preview, not a ClawHub listing. Running the local trial requires no account; the optional GitHub feedback step needs an account and must not include files, logs or private details. Do not call legacy payment routes for the trial.
+
 ## Buyer-controlled AI agent acceptance gate — reusable GitHub Action
 
 A free technical integration available at the repository's existing root action **and** standalone `buyer-gate/` action. A buyer first specifies and separately pins a technical acceptance policy; the gate checks files produced by an AI agent, rejects policy substitution and mismatched output, and creates a machine-readable report. **A changed producer-controlled manifest is not independent approval**, and even a passing buyer policy check is not external provenance or proof of execution.
