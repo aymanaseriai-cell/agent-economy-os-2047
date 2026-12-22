@@ -1,0 +1,7 @@
+{
+  "network": "base",
+  "chain_id": 8453,
+  "address": "0xF89F9c88AEb24739340a16c67e2d6Cd9b99e13A4",
+  "purpose": "primary receiving wallet",
+  "runtime_activation_verified": false
+}
