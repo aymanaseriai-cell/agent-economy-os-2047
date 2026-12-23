@@ -258,6 +258,13 @@
       "score": 13,
       "tier": "research_only"
     },
+    "https://github.com/Edulynch/OpenCode-EvoSpec/issues/238": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 11,
+      "tier": "research_only"
+    },
     "https://github.com/EffortlessMetrics/perl-lsp-swarm/issues/13386": {
       "days_observed": 1,
       "first_seen_day": "2026-12-18",
@@ -293,17 +300,10 @@
       "score": 13,
       "tier": "research_only"
     },
-    "https://github.com/FabienMeyer/elims/issues/161": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
-      "score": 12,
-      "tier": "research_only"
-    },
     "https://github.com/FedorMilovanov/AuditRepo/issues/609": {
-      "days_observed": 15,
+      "days_observed": 16,
       "first_seen_day": "2026-12-02",
-      "last_seen_day": "2026-12-21",
+      "last_seen_day": "2026-12-23",
       "score": 15,
       "tier": "research_only"
     },
@@ -447,18 +447,18 @@
       "score": 14,
       "tier": "research_only"
     },
+    "https://github.com/OWASP/Agentic-Evidence/issues/120": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 13,
+      "tier": "research_only"
+    },
     "https://github.com/OWASP/Agentic-Evidence/issues/34": {
       "days_observed": 1,
       "first_seen_day": "2026-12-23",
       "last_seen_day": "2026-12-23",
       "score": 9,
-      "tier": "research_only"
-    },
-    "https://github.com/OWASP/Agentic-Evidence/issues/64": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
-      "score": 16,
       "tier": "research_only"
     },
     "https://github.com/OWASP/Agentic-Evidence/issues/77": {
@@ -686,9 +686,9 @@
       "tier": "research_only"
     },
     "https://github.com/aamarin/wfctl/issues/1155": {
-      "days_observed": 2,
+      "days_observed": 3,
       "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-19",
+      "last_seen_day": "2026-12-23",
       "score": 13,
       "tier": "research_only"
     },
@@ -944,13 +944,6 @@
       "score": 10,
       "tier": "research_only"
     },
-    "https://github.com/chester-hill-solutions/cf-opencode/issues/502": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-14",
-      "last_seen_day": "2026-12-16",
-      "score": 14,
-      "tier": "research_only"
-    },
     "https://github.com/chf3198/megingjord-harness/issues/3576": {
       "days_observed": 14,
       "first_seen_day": "2026-11-21",
@@ -958,17 +951,10 @@
       "score": 14,
       "tier": "research_only"
     },
-    "https://github.com/chhavikant03/Civic-Connect/issues/440": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-15",
-      "last_seen_day": "2026-12-16",
-      "score": 11,
-      "tier": "research_only"
-    },
     "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/2853": {
-      "days_observed": 3,
+      "days_observed": 4,
       "first_seen_day": "2026-12-19",
-      "last_seen_day": "2026-12-21",
+      "last_seen_day": "2026-12-23",
       "score": 14,
       "tier": "research_only"
     },
@@ -1019,13 +1005,6 @@
       "first_seen_day": "2026-12-17",
       "last_seen_day": "2026-12-17",
       "score": 15,
-      "tier": "research_only"
-    },
-    "https://github.com/digablesolutions/luotsi/issues/275": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
-      "score": 12,
       "tier": "research_only"
     },
     "https://github.com/dmoghnie/mailcraft/issues/179": {
@@ -1182,6 +1161,13 @@
       "score": 15,
       "tier": "research_only"
     },
+    "https://github.com/hgjr55mvv4-cell/Chapin-Road-Farm/issues/86": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 12,
+      "tier": "research_only"
+    },
     "https://github.com/hivecommons/buzzsaw/issues/305": {
       "days_observed": 2,
       "first_seen_day": "2026-12-22",
@@ -1238,18 +1224,18 @@
       "score": 10,
       "tier": "research_only"
     },
-    "https://github.com/iamthamanic/storypipe/issues/22": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
-      "score": 11,
-      "tier": "research_only"
-    },
     "https://github.com/igorsyrbu/openboard/issues/166": {
       "days_observed": 1,
       "first_seen_day": "2026-12-19",
       "last_seen_day": "2026-12-19",
       "score": 12,
+      "tier": "research_only"
+    },
+    "https://github.com/illins1/Elijah-os/issues/6": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/ilpanich/axiam/issues/936": {
@@ -1343,6 +1329,13 @@
       "score": 14,
       "tier": "research_only"
     },
+    "https://github.com/karnalooch/YetAnotherCyclingSim/issues/486": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 14,
+      "tier": "research_only"
+    },
     "https://github.com/keanehatescoding/anticheat_x86-64/issues/152": {
       "days_observed": 1,
       "first_seen_day": "2026-12-18",
@@ -1411,13 +1404,6 @@
       "first_seen_day": "2026-12-19",
       "last_seen_day": "2026-12-19",
       "score": 14,
-      "tier": "research_only"
-    },
-    "https://github.com/lionelakirahime/bghei-research/issues/11": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
-      "score": 12,
       "tier": "research_only"
     },
     "https://github.com/littlemex/distai-platform/issues/38": {
@@ -1519,9 +1505,9 @@
       "tier": "research_only"
     },
     "https://github.com/mduchp2103-web/levyrail/issues/856": {
-      "days_observed": 6,
+      "days_observed": 7,
       "first_seen_day": "2026-12-13",
-      "last_seen_day": "2026-12-22",
+      "last_seen_day": "2026-12-23",
       "score": 9,
       "tier": "research_only"
     },
@@ -1530,13 +1516,6 @@
       "first_seen_day": "2026-12-17",
       "last_seen_day": "2026-12-22",
       "score": 11,
-      "tier": "research_only"
-    },
-    "https://github.com/mfittko/dev-loops/issues/3906": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-11",
-      "last_seen_day": "2026-12-16",
-      "score": 15,
       "tier": "research_only"
     },
     "https://github.com/mirabase/mirabase/issues/228": {
@@ -1595,13 +1574,6 @@
       "score": 19,
       "tier": "research_only"
     },
-    "https://github.com/nervouna/typica/issues/105": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
-      "score": 15,
-      "tier": "research_only"
-    },
     "https://github.com/nirium-protocol/nirium/issues/629": {
       "days_observed": 5,
       "first_seen_day": "2026-12-19",
@@ -1624,9 +1596,9 @@
       "tier": "research_only"
     },
     "https://github.com/oahcom/AiMemoryBrainArchitecture/issues/4033": {
-      "days_observed": 6,
+      "days_observed": 7,
       "first_seen_day": "2026-12-12",
-      "last_seen_day": "2026-12-20",
+      "last_seen_day": "2026-12-23",
       "score": 12,
       "tier": "research_only"
     },
@@ -1658,13 +1630,6 @@
       "score": 12,
       "tier": "research_only"
     },
-    "https://github.com/opendefender/OpenRisk/issues/552": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
-      "score": 17,
-      "tier": "research_only"
-    },
     "https://github.com/opengamebase/public/issues/1": {
       "days_observed": 1,
       "first_seen_day": "2026-12-17",
@@ -1680,9 +1645,9 @@
       "tier": "research_only"
     },
     "https://github.com/oscal-compass/compliance-to-policy/issues/73": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-22",
-      "last_seen_day": "2026-12-22",
+      "last_seen_day": "2026-12-23",
       "score": 9,
       "tier": "research_only"
     },
@@ -1707,6 +1672,13 @@
       "score": 16,
       "tier": "research_only"
     },
+    "https://github.com/permitzip/mutinybim/issues/2370": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 14,
+      "tier": "research_only"
+    },
     "https://github.com/phatnguyen975/tripmind/issues/808": {
       "days_observed": 1,
       "first_seen_day": "2026-12-17",
@@ -1715,9 +1687,9 @@
       "tier": "research_only"
     },
     "https://github.com/physmat-lab/physmat-lab.github.io/issues/3": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-22",
-      "last_seen_day": "2026-12-22",
+      "last_seen_day": "2026-12-23",
       "score": 9,
       "tier": "research_only"
     },
@@ -1812,6 +1784,13 @@
       "score": 14,
       "tier": "research_only"
     },
+    "https://github.com/rocker-code/my-ai-skills/issues/100": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 11,
+      "tier": "research_only"
+    },
     "https://github.com/rubyrayjuntos/hermes-librarian/issues/328": {
       "days_observed": 2,
       "first_seen_day": "2026-12-20",
@@ -1882,13 +1861,6 @@
       "score": 10,
       "tier": "research_only"
     },
-    "https://github.com/shoaibyazdani/leo-agent/issues/351": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
-      "score": 13,
-      "tier": "research_only"
-    },
     "https://github.com/siccfo/sic-escrow/issues/111": {
       "days_observed": 4,
       "first_seen_day": "2026-12-20",
@@ -1903,18 +1875,18 @@
       "score": 9,
       "tier": "research_only"
     },
-    "https://github.com/slighter12/ai-agent-config/issues/2": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-16",
-      "score": 10,
-      "tier": "research_only"
-    },
     "https://github.com/soroban-tooling/soroban-keeper-network/issues/1361": {
       "days_observed": 1,
       "first_seen_day": "2026-12-17",
       "last_seen_day": "2026-12-17",
       "score": 13,
+      "tier": "research_only"
+    },
+    "https://github.com/srpadmanabhuni/agentest/issues/1282": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/sruja-ai/sruja/issues/305": {
@@ -1985,6 +1957,27 @@
       "first_seen_day": "2026-12-19",
       "last_seen_day": "2026-12-19",
       "score": 15,
+      "tier": "research_only"
+    },
+    "https://github.com/thervee/memoria/issues/10": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 9,
+      "tier": "research_only"
+    },
+    "https://github.com/thervee/memoria/issues/20": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 9,
+      "tier": "research_only"
+    },
+    "https://github.com/thervee/memoria/issues/22": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 11,
       "tier": "research_only"
     },
     "https://github.com/trionis-dev/Tag-chain/issues/51": {
@@ -2076,6 +2069,13 @@
       "first_seen_day": "2026-12-07",
       "last_seen_day": "2026-12-16",
       "score": 20,
+      "tier": "research_only"
+    },
+    "https://github.com/ynishimura/kurama/issues/133": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-23",
+      "score": 12,
       "tier": "research_only"
     },
     "https://github.com/yyhyyh01/AI-knows/issues/2": {
