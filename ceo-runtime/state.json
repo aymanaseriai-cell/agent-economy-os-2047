@@ -160,6 +160,20 @@
       "score": 21,
       "tier": "research_only"
     },
+    "https://github.com/CatalystPod/model/issues/45": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-24",
+      "last_seen_day": "2026-12-24",
+      "score": 14,
+      "tier": "research_only"
+    },
+    "https://github.com/CherryHQ/cherry-studio/issues/18978": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-24",
+      "last_seen_day": "2026-12-24",
+      "score": 19,
+      "tier": "research_only"
+    },
     "https://github.com/Chris0Jeky/Loomward/issues/81": {
       "days_observed": 1,
       "first_seen_day": "2026-12-19",
@@ -179,13 +193,6 @@
       "first_seen_day": "2026-12-16",
       "last_seen_day": "2026-12-21",
       "score": 12,
-      "tier": "research_only"
-    },
-    "https://github.com/CurateLabs/graphforge/issues/2435": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-17",
-      "score": 22,
       "tier": "research_only"
     },
     "https://github.com/CycloneDX/specification/issues/1016": {
@@ -263,6 +270,13 @@
       "first_seen_day": "2026-12-18",
       "last_seen_day": "2026-12-18",
       "score": 12,
+      "tier": "research_only"
+    },
+    "https://github.com/EffortlessMetrics/ripr-swarm/issues/20525": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-24",
+      "last_seen_day": "2026-12-24",
+      "score": 11,
       "tier": "research_only"
     },
     "https://github.com/EndpointElf/EndpointElf/issues/9": {
@@ -552,6 +566,13 @@
       "score": 10,
       "tier": "research_only"
     },
+    "https://github.com/SharbhDev/sharbh/issues/360": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-24",
+      "last_seen_day": "2026-12-24",
+      "score": 11,
+      "tier": "research_only"
+    },
     "https://github.com/Soulike/knowledge-base/issues/423": {
       "days_observed": 2,
       "first_seen_day": "2026-12-19",
@@ -606,13 +627,6 @@
       "first_seen_day": "2026-12-20",
       "last_seen_day": "2026-12-22",
       "score": 12,
-      "tier": "research_only"
-    },
-    "https://github.com/UnityChainxx/StellarHunts/issues/1135": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-16",
-      "last_seen_day": "2026-12-17",
-      "score": 19,
       "tier": "research_only"
     },
     "https://github.com/WGSExtract/wgsextract-cli/issues/2843": {
@@ -728,9 +742,9 @@
       "tier": "research_only"
     },
     "https://github.com/akoita/agent-forge/issues/843": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-23",
-      "last_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-24",
       "score": 16,
       "tier": "research_only"
     },
@@ -830,13 +844,6 @@
       "first_seen_day": "2026-12-07",
       "last_seen_day": "2026-12-20",
       "score": 12,
-      "tier": "research_only"
-    },
-    "https://github.com/bensmullen/personal-finance-app/issues/392": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-17",
-      "score": 19,
       "tier": "research_only"
     },
     "https://github.com/bhogesararam23/meridian-geospatial-platform/issues/149": {
@@ -1124,6 +1131,13 @@
       "first_seen_day": "2026-12-19",
       "last_seen_day": "2026-12-19",
       "score": 11,
+      "tier": "research_only"
+    },
+    "https://github.com/fike/sumex/issues/307": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-24",
+      "last_seen_day": "2026-12-24",
+      "score": 20,
       "tier": "research_only"
     },
     "https://github.com/getwinharris/agents/issues/195": {
@@ -1456,17 +1470,10 @@
       "tier": "research_only"
     },
     "https://github.com/lurkshark/fireweed/issues/43": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-23",
-      "last_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-24",
       "score": 16,
-      "tier": "research_only"
-    },
-    "https://github.com/madelineyounes/agent-sdlc/issues/10": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-17",
-      "score": 20,
       "tier": "research_only"
     },
     "https://github.com/marius-patrik/DarkFactory/issues/2694": {
@@ -1488,6 +1495,13 @@
       "first_seen_day": "2026-12-21",
       "last_seen_day": "2026-12-21",
       "score": 17,
+      "tier": "research_only"
+    },
+    "https://github.com/marmigrace/fdai-multi-agent-research/issues/23": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-24",
+      "last_seen_day": "2026-12-24",
+      "score": 11,
       "tier": "research_only"
     },
     "https://github.com/mashhq/mash/issues/487": {
@@ -1616,13 +1630,6 @@
       "score": 12,
       "tier": "research_only"
     },
-    "https://github.com/omerasik/investing_tradin_platform/issues/341": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-14",
-      "last_seen_day": "2026-12-17",
-      "score": 20,
-      "tier": "research_only"
-    },
     "https://github.com/oneshot-agent/sdk/issues/13": {
       "days_observed": 11,
       "first_seen_day": "2026-12-14",
@@ -1635,13 +1642,6 @@
       "first_seen_day": "2026-12-15",
       "last_seen_day": "2026-12-21",
       "score": 12,
-      "tier": "research_only"
-    },
-    "https://github.com/opengamebase/public/issues/1": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-17",
-      "score": 18,
       "tier": "research_only"
     },
     "https://github.com/oraragon/TPO_Harness/issues/26": {
@@ -1684,6 +1684,13 @@
       "first_seen_day": "2026-12-22",
       "last_seen_day": "2026-12-23",
       "score": 9,
+      "tier": "research_only"
+    },
+    "https://github.com/pitimon/8-habit-ai-dev/issues/434": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-24",
+      "last_seen_day": "2026-12-24",
+      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/pnpwin/codex-auto-workflow-plugin/issues/1": {
@@ -1922,13 +1929,6 @@
       "first_seen_day": "2026-12-19",
       "last_seen_day": "2026-12-19",
       "score": 10,
-      "tier": "research_only"
-    },
-    "https://github.com/swarm-ax/swarmready/issues/400": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-17",
-      "score": 18,
       "tier": "research_only"
     },
     "https://github.com/swarmrelay/openagentforum/issues/226": {
