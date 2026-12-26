@@ -35,9 +35,9 @@
       "tier": "research_only"
     },
     "https://github.com/AdamCankaya/PhDNeural/issues/520": {
-      "days_observed": 2,
+      "days_observed": 3,
       "first_seen_day": "2026-12-22",
-      "last_seen_day": "2026-12-23",
+      "last_seen_day": "2026-12-26",
       "score": 13,
       "tier": "research_only"
     },
@@ -97,25 +97,11 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/ArielSmoliar/Winnilab/issues/63": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-20",
-      "last_seen_day": "2026-12-20",
-      "score": 9,
-      "tier": "research_only"
-    },
     "https://github.com/Asun28/AIDLC/issues/1111": {
       "days_observed": 4,
       "first_seen_day": "2026-12-19",
       "last_seen_day": "2026-12-22",
       "score": 11,
-      "tier": "research_only"
-    },
-    "https://github.com/AvihaiShai/Hypertrophy-Toolbox-v3/issues/986": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-20",
-      "last_seen_day": "2026-12-20",
-      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/AxalNetwork/StudioOS/issues/11305": {
@@ -144,13 +130,6 @@
       "first_seen_day": "2026-12-16",
       "last_seen_day": "2026-12-21",
       "score": 16,
-      "tier": "research_only"
-    },
-    "https://github.com/BradGroux/veritas-kanban/issues/1912": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-19",
-      "last_seen_day": "2026-12-19",
-      "score": 21,
       "tier": "research_only"
     },
     "https://github.com/CVX-Hull/enactive/issues/987": {
@@ -216,6 +195,13 @@
       "score": 11,
       "tier": "research_only"
     },
+    "https://github.com/DecapodLabs/pincher/issues/74": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-26",
+      "last_seen_day": "2026-12-26",
+      "score": 10,
+      "tier": "research_only"
+    },
     "https://github.com/DocRoms/Kronn/issues/1200": {
       "days_observed": 3,
       "first_seen_day": "2026-12-17",
@@ -256,13 +242,6 @@
       "first_seen_day": "2026-12-24",
       "last_seen_day": "2026-12-24",
       "score": 11,
-      "tier": "research_only"
-    },
-    "https://github.com/EndpointElf/EndpointElf/issues/9": {
-      "days_observed": 3,
-      "first_seen_day": "2026-12-18",
-      "last_seen_day": "2026-12-20",
-      "score": 9,
       "tier": "research_only"
     },
     "https://github.com/FLI-Golf/FliHub-3/issues/94": {
@@ -416,7 +395,7 @@
       "days_observed": 2,
       "first_seen_day": "2026-12-25",
       "last_seen_day": "2026-12-26",
-      "score": 14,
+      "score": 20,
       "tier": "research_only"
     },
     "https://github.com/OlivierLB/Galeata/issues/195": {
@@ -776,6 +755,13 @@
       "score": 12,
       "tier": "research_only"
     },
+    "https://github.com/aimpact-inc/byok-rust/issues/382": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-26",
+      "last_seen_day": "2026-12-26",
+      "score": 16,
+      "tier": "research_only"
+    },
     "https://github.com/akasakariko/oh-my-sakana/issues/241": {
       "days_observed": 1,
       "first_seen_day": "2026-12-24",
@@ -850,6 +836,13 @@
       "days_observed": 1,
       "first_seen_day": "2026-12-20",
       "last_seen_day": "2026-12-20",
+      "score": 10,
+      "tier": "research_only"
+    },
+    "https://github.com/axisrow/agent-orchestrator/issues/652": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-26",
+      "last_seen_day": "2026-12-26",
       "score": 10,
       "tier": "research_only"
     },
@@ -1364,18 +1357,18 @@
       "score": 10,
       "tier": "research_only"
     },
+    "https://github.com/ikat5/Smartsales/issues/172": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-26",
+      "last_seen_day": "2026-12-26",
+      "score": 17,
+      "tier": "research_only"
+    },
     "https://github.com/illins1/Elijah-os/issues/6": {
       "days_observed": 1,
       "first_seen_day": "2026-12-23",
       "last_seen_day": "2026-12-23",
       "score": 13,
-      "tier": "research_only"
-    },
-    "https://github.com/ilpanich/axiam/issues/936": {
-      "days_observed": 3,
-      "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-19",
-      "score": 20,
       "tier": "research_only"
     },
     "https://github.com/imhttran/Detent/issues/57": {
@@ -1838,6 +1831,13 @@
       "first_seen_day": "2026-12-20",
       "last_seen_day": "2026-12-21",
       "score": 33,
+      "tier": "research_only"
+    },
+    "https://github.com/sachamm/ballistic-asphalt/issues/3": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-26",
+      "last_seen_day": "2026-12-26",
+      "score": 11,
       "tier": "research_only"
     },
     "https://github.com/sachamm/cyberpunk-red-foundry-v14/issues/11": {
