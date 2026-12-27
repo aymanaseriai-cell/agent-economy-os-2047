@@ -5,6 +5,16 @@
 
 **A working open-source toolkit for evidence integrity in AI-agent workflows and automatic public GitHub readiness reviews.**
 
+Generate a bounded starter integration scaffold locally with:
+
+```bash
+python3 tools/starter_scaffold.py --output buyer-gate-starter
+```
+
+This creates a policy example, read-only workflow, handoff artifact and limitations
+note. It performs no network requests, does not contact buyers, and makes no
+acceptance or payment claim.
+
 ## Buyer-controlled AI agent acceptance gate — reusable GitHub Action
 
 A free technical integration available at the repository's existing root action **and** standalone `buyer-gate/` action. A buyer first specifies and separately pins a technical acceptance policy; the gate checks files produced by an AI agent, rejects policy substitution and mismatched output, and creates a machine-readable report. **A changed producer-controlled manifest is not independent approval**, and even a passing buyer policy check is not external provenance or proof of execution.
