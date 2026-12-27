@@ -15,6 +15,18 @@ Expected exit codes: 0, then 1. The second fixture skips the required repair cas
 
 These are declared synthetic case values, not evidence that external tests ran. The example policy digest is published alongside the fixtures; it is NOT an independent real buyer pin.
 
+For a generated scaffold, run the local delivery reporter:
+
+```sh
+python3 tools/starter_scaffold.py --output buyer-gate-starter
+python3 tools/starter_delivery.py \
+  --scaffold buyer-gate-starter \
+  --json-out starter-delivery-report.json
+```
+
+The reporter writes a reproducible JSON handoff. It does not verify buyer
+identity, execution, source freshness, independent provenance, or payment.
+
 ## Human handoff checklist for a future engagement
 
 - Confirm one public repository, one workflow, up to three measurable predicates and the agreed exclusions.

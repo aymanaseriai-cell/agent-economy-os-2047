@@ -84,7 +84,10 @@ def generate(output: Path) -> dict:
         "2. Retain the exact policy SHA separately from the agent/output checkout.\n"
         "3. Replace `YOUR_REVIEWED_COMMIT_SHA` and "
         "`YOUR_SEPARATELY_PINNED_POLICY_SHA256` in the workflow.\n"
-        "4. Run `python3 -m unittest` and inspect the JSON report.\n",
+        "4. Rehearse locally from the source repository:\n"
+        "   `python3 tools/starter_delivery.py --scaffold buyer-gate-starter "
+        "--json-out starter-delivery-report.json`\n"
+        "5. Review the JSON report and retain the unresolved trust limitations.\n",
         encoding="utf-8",
     )
     return {"output": str(output), "files": sorted(files) + ["README.md"]}
