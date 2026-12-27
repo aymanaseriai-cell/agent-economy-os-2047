@@ -475,17 +475,17 @@
       "score": 15,
       "tier": "research_only"
     },
-    "https://github.com/Pui89/PUI89-Research/issues/295": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-19",
-      "last_seen_day": "2026-12-20",
-      "score": 16,
-      "tier": "research_only"
-    },
     "https://github.com/Quentinbest/Linen/issues/270": {
       "days_observed": 1,
       "first_seen_day": "2026-12-25",
       "last_seen_day": "2026-12-25",
+      "score": 11,
+      "tier": "research_only"
+    },
+    "https://github.com/Rhovian/niles/issues/698": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-27",
+      "last_seen_day": "2026-12-27",
       "score": 11,
       "tier": "research_only"
     },
