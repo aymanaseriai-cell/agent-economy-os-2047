@@ -56,3 +56,13 @@ The JSON report always keeps `buyer_identity_verified=false`, `agent_execution_v
 ## 4. Business relevance
 
 This is **a free technical pilot primitive**, not evidence of adoption or monetization. A team that needs an independently scoped, human-approved evidence audit can review the [enterprise pilot concept](../docs/ENTERPRISE_EVIDENCE_PILOT.md) and [submit an opt-in service inquiry](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml). Any USD $750 proposal is indicative and conditional on lawful contracting and invoicing; do not request USDC payment.
+
+For a small public-repository integration rehearsal, generate a local scaffold:
+
+```bash
+python3 tools/starter_scaffold.py --output buyer-gate-starter
+```
+
+The generator creates a buyer-policy example, read-only workflow, handoff artifact,
+and limitations note. It does not contact a buyer, infer authority, or collect
+credentials. Replace both workflow placeholders before use.
