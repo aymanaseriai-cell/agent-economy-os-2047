@@ -132,6 +132,13 @@
       "score": 19,
       "tier": "research_only"
     },
+    "https://github.com/Bochishido/nexus-skydive-project/issues/56": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-27",
+      "last_seen_day": "2026-12-27",
+      "score": 11,
+      "tier": "research_only"
+    },
     "https://github.com/Bokky73/cryptara/issues/285": {
       "days_observed": 6,
       "first_seen_day": "2026-12-16",
@@ -269,13 +276,6 @@
       "days_observed": 3,
       "first_seen_day": "2026-12-20",
       "last_seen_day": "2026-12-25",
-      "score": 14,
-      "tier": "research_only"
-    },
-    "https://github.com/Floorp-Projects/Floorp/issues/3343": {
-      "days_observed": 4,
-      "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-20",
       "score": 14,
       "tier": "research_only"
     },
@@ -648,6 +648,13 @@
       "first_seen_day": "2026-12-27",
       "last_seen_day": "2026-12-27",
       "score": 18,
+      "tier": "research_only"
+    },
+    "https://github.com/SynthReaper/Kenri/issues/398": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-27",
+      "last_seen_day": "2026-12-27",
+      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/TalaatElshazly/linkeCRM/issues/421": {
@@ -1168,6 +1175,13 @@
       "score": 13,
       "tier": "research_only"
     },
+    "https://github.com/drevendev/Devostasis/issues/128": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-27",
+      "last_seen_day": "2026-12-27",
+      "score": 11,
+      "tier": "research_only"
+    },
     "https://github.com/dyzkl/ai-memory-gate/issues/1": {
       "days_observed": 1,
       "first_seen_day": "2026-12-25",
@@ -1427,13 +1441,6 @@
       "score": 14,
       "tier": "research_only"
     },
-    "https://github.com/kenn-io/forge/issues/2470": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-20",
-      "last_seen_day": "2026-12-20",
-      "score": 14,
-      "tier": "research_only"
-    },
     "https://github.com/kenn-io/kata/issues/1835": {
       "days_observed": 1,
       "first_seen_day": "2026-12-23",
@@ -1460,13 +1467,6 @@
       "first_seen_day": "2026-12-24",
       "last_seen_day": "2026-12-24",
       "score": 11,
-      "tier": "research_only"
-    },
-    "https://github.com/loredesk/loredesk/issues/160": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-20",
-      "last_seen_day": "2026-12-20",
-      "score": 15,
       "tier": "research_only"
     },
     "https://github.com/lurkshark/fireweed/issues/43": {
@@ -1596,9 +1596,9 @@
       "tier": "research_only"
     },
     "https://github.com/mozandi1364-debug/pinkqueenplus-ads/issues/308": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-26",
-      "last_seen_day": "2026-12-26",
+      "last_seen_day": "2026-12-27",
       "score": 12,
       "tier": "research_only"
     },
@@ -1670,6 +1670,13 @@
       "first_seen_day": "2026-12-12",
       "last_seen_day": "2026-12-24",
       "score": 12,
+      "tier": "research_only"
+    },
+    "https://github.com/okproof/okproof/issues/175": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-27",
+      "last_seen_day": "2026-12-27",
+      "score": 11,
       "tier": "research_only"
     },
     "https://github.com/oneshot-agent/sdk/issues/13": {
@@ -1868,18 +1875,18 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/sedam-or/Natero-Agents/issues/51": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-20",
-      "last_seen_day": "2026-12-20",
-      "score": 14,
-      "tier": "research_only"
-    },
     "https://github.com/selcukyucel/tugboat/issues/52": {
       "days_observed": 1,
       "first_seen_day": "2026-12-20",
       "last_seen_day": "2026-12-20",
       "score": 17,
+      "tier": "research_only"
+    },
+    "https://github.com/sendaifun/solana-agent-kit/issues/683": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-27",
+      "last_seen_day": "2026-12-27",
+      "score": 14,
       "tier": "research_only"
     },
     "https://github.com/shai-ar/ai-engineering-research-lab/issues/8": {
@@ -1932,9 +1939,9 @@
       "tier": "research_only"
     },
     "https://github.com/sthamann/awesome-agentic-commerce/issues/11": {
-      "days_observed": 23,
+      "days_observed": 24,
       "first_seen_day": "2026-12-04",
-      "last_seen_day": "2026-12-26",
+      "last_seen_day": "2026-12-27",
       "score": 14,
       "tier": "research_only"
     },
@@ -2020,13 +2027,6 @@
       "first_seen_day": "2026-12-23",
       "last_seen_day": "2026-12-23",
       "score": 12,
-      "tier": "research_only"
-    },
-    "https://github.com/velella-sh/ebb/issues/2377": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-19",
-      "last_seen_day": "2026-12-20",
-      "score": 14,
       "tier": "research_only"
     },
     "https://github.com/voceassociation/github/issues/61": {
