@@ -20,13 +20,6 @@
       "score": 10,
       "tier": "research_only"
     },
-    "https://github.com/AJ78607860/ledgerslab/issues/194": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-20",
-      "last_seen_day": "2026-12-20",
-      "score": 16,
-      "tier": "research_only"
-    },
     "https://github.com/Abaniumbay/conveyor/issues/960": {
       "days_observed": 1,
       "first_seen_day": "2026-12-22",
@@ -370,6 +363,13 @@
       "score": 13,
       "tier": "research_only"
     },
+    "https://github.com/NethermindEth/LeanCIL/issues/989": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-27",
+      "last_seen_day": "2026-12-27",
+      "score": 10,
+      "tier": "research_only"
+    },
     "https://github.com/NightTrek/open-space-program/issues/102": {
       "days_observed": 2,
       "first_seen_day": "2026-12-26",
@@ -459,6 +459,13 @@
       "first_seen_day": "2026-12-22",
       "last_seen_day": "2026-12-23",
       "score": 18,
+      "tier": "research_only"
+    },
+    "https://github.com/Pixel-CLI/pixel/issues/1757": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-27",
+      "last_seen_day": "2026-12-27",
+      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/Planeshiffhter/agentic-human/issues/84": {
@@ -1581,6 +1588,13 @@
       "score": 9,
       "tier": "research_only"
     },
+    "https://github.com/mohsin68/ADEV/issues/13": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-27",
+      "last_seen_day": "2026-12-27",
+      "score": 16,
+      "tier": "research_only"
+    },
     "https://github.com/mols3131d/hive/issues/209": {
       "days_observed": 1,
       "first_seen_day": "2026-12-26",
@@ -1848,9 +1862,9 @@
       "tier": "research_only"
     },
     "https://github.com/sachamm/foundry4spycraft2/issues/224": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-26",
-      "last_seen_day": "2026-12-26",
+      "last_seen_day": "2026-12-27",
       "score": 11,
       "tier": "research_only"
     },
@@ -1894,13 +1908,6 @@
       "first_seen_day": "2026-12-17",
       "last_seen_day": "2026-12-22",
       "score": 29,
-      "tier": "research_only"
-    },
-    "https://github.com/shbhmrzd/agentview/issues/111": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-20",
-      "last_seen_day": "2026-12-20",
-      "score": 15,
       "tier": "research_only"
     },
     "https://github.com/siccfo/sic-escrow/issues/111": {
@@ -2033,13 +2040,6 @@
       "days_observed": 4,
       "first_seen_day": "2026-12-13",
       "last_seen_day": "2026-12-27",
-      "score": 15,
-      "tier": "research_only"
-    },
-    "https://github.com/voidbringer01/sprint-orchestration/issues/141": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-19",
-      "last_seen_day": "2026-12-20",
       "score": 15,
       "tier": "research_only"
     },
