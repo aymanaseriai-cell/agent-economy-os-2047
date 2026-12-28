@@ -41,6 +41,27 @@ class StarterScaffoldTests(unittest.TestCase):
             self.assertIn("YOUR_SEPARATELY_PINNED_POLICY_SHA256", workflow)
             self.assertTrue((output / "handoff.txt").is_file())
 
+    def test_refuses_to_overwrite_existing_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "starter"
+            output.mkdir()
+            readme = output / "README.md"
+            readme.write_text("keep this file\n", encoding="utf-8")
+
+            result = subprocess.run(
+                [sys.executable, str(SCAFFOLD), "--output", str(output)],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+            )
+
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("OUTPUT_FILES_ALREADY_EXIST", result.stderr)
+            self.assertEqual(readme.read_text(encoding="utf-8"), "keep this file\n")
+            self.assertFalse((output / ".buyer").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

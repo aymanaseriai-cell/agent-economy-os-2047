@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 
@@ -65,36 +66,59 @@ Limits:
 
 
 def generate(output: Path) -> dict:
-    output = output.resolve()
+    if output.is_symlink():
+        raise ValueError("OUTPUT_DIRECTORY_SYMLINK_NOT_ALLOWED")
+    output = output.expanduser().absolute()
     files = {
         ".buyer/approved-policy.json": json.dumps(POLICY, indent=2) + "\n",
         ".github/workflows/buyer-gate.yml": WORKFLOW,
         "handoff.txt": "READY_FOR_REVIEW\n",
         "BUYER_GATE_STARTER.md": HANDOFF,
+        "README.md": (
+            "# Buyer Gate starter\n\n"
+            "1. Have the buyer approve `.buyer/approved-policy.json`.\n"
+            "2. Retain the exact policy SHA separately from the agent/output checkout.\n"
+            "3. Replace `YOUR_REVIEWED_COMMIT_SHA` and "
+            "`YOUR_SEPARATELY_PINNED_POLICY_SHA256` in the workflow.\n"
+            "4. Review the workflow permissions and report path before enabling CI.\n\n"
+            "This scaffold does not independently verify buyer approval, execution, "
+            "provenance, or payment.\n"
+        ),
     }
 
+    if output.exists() and not output.is_dir():
+        raise ValueError("OUTPUT_PATH_NOT_DIRECTORY")
+    conflicts = []
+    for relative, content in files.items():
+        path = output / relative
+        current = output
+        for segment in Path(relative).parts:
+            current = current / segment
+            if current.is_symlink():
+                raise ValueError("OUTPUT_PATH_SYMLINK_NOT_ALLOWED")
+        if path.exists():
+            conflicts.append(relative)
+    if conflicts:
+        raise FileExistsError("OUTPUT_FILES_ALREADY_EXIST: " + ", ".join(sorted(conflicts)))
+
+    output.mkdir(parents=True, exist_ok=True)
     for relative, content in files.items():
         path = output / relative
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(content, encoding="utf-8")
 
-    (output / "README.md").write_text(
-        "# Buyer Gate starter\n\n"
-        "1. Have the buyer approve `.buyer/approved-policy.json`.\n"
-        "2. Retain the exact policy SHA separately from the agent/output checkout.\n"
-        "3. Replace `YOUR_REVIEWED_COMMIT_SHA` and "
-        "`YOUR_SEPARATELY_PINNED_POLICY_SHA256` in the workflow.\n"
-        "4. Run `python3 -m unittest` and inspect the JSON report.\n",
-        encoding="utf-8",
-    )
-    return {"output": str(output), "files": sorted(files) + ["README.md"]}
+    return {"output": str(output), "files": sorted(files)}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate a local Buyer Gate starter scaffold")
     parser.add_argument("--output", type=Path, default=Path("buyer-gate-starter"))
     args = parser.parse_args()
-    result = generate(args.output)
+    try:
+        result = generate(args.output)
+    except (OSError, ValueError) as exc:
+        print(f"STARTER_SCAFFOLD_FAIL: {exc}", file=sys.stderr)
+        return 2
     print(json.dumps(result, indent=2))
     return 0
 
