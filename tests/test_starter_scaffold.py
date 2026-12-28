@@ -65,6 +65,29 @@ class StarterScaffoldTests(unittest.TestCase):
             self.assertEqual(readme.read_text(encoding="utf-8"), "keep this file\n")
             self.assertFalse((output / ".buyer").exists())
 
+    def test_preflights_blocked_parent_before_writing_any_files(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "starter"
+            output.mkdir()
+            blocked_parent = output / ".github"
+            blocked_parent.write_text("preserve this file\n", encoding="utf-8")
+
+            result = subprocess.run(
+                [sys.executable, str(SCAFFOLD), "--output", str(output)],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                timeout=15,
+                check=False,
+            )
+
+            self.assertEqual(result.returncode, 2)
+            self.assertIn("OUTPUT_PARENT_NOT_DIRECTORY", result.stderr)
+            self.assertEqual(
+                blocked_parent.read_text(encoding="utf-8"), "preserve this file\n"
+            )
+            self.assertFalse((output / ".buyer").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

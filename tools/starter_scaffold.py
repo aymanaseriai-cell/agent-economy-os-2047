@@ -94,10 +94,13 @@ def generate(output: Path) -> dict:
     for relative, content in files.items():
         path = output / relative
         current = output
-        for segment in Path(relative).parts:
+        parts = Path(relative).parts
+        for index, segment in enumerate(parts):
             current = current / segment
             if current.is_symlink():
                 raise ValueError("OUTPUT_PATH_SYMLINK_NOT_ALLOWED")
+            if index < len(parts) - 1 and current.exists() and not current.is_dir():
+                raise ValueError("OUTPUT_PARENT_NOT_DIRECTORY")
         if path.exists():
             conflicts.append(relative)
     if conflicts:
