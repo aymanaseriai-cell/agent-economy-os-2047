@@ -38,7 +38,9 @@ jobs:
   buyer-gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
       - name: Verify independently pinned acceptance policy
         uses: aymanaseriai-cell/agent-economy-os-2047/buyer-gate@YOUR_REVIEWED_COMMIT_SHA
         with:
@@ -46,7 +48,7 @@ jobs:
           policy-sha256: YOUR_SEPARATELY_PINNED_POLICY_SHA256
           root: .
           report: buyer-gate-report.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: buyer-gate-report
