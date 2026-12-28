@@ -24,8 +24,10 @@ python3 tools/starter_delivery.py \
   --json-out starter-delivery-report.json
 ```
 
-The reporter writes a reproducible JSON handoff. It does not verify buyer
-identity, execution, source freshness, independent provenance, or payment.
+The reporter writes a reproducible JSON handoff. Its policy digest is computed
+from the same local file for rehearsal; it is **not** an independently held
+buyer pin. It does not verify buyer identity, execution, source freshness,
+independent provenance, or payment.
 
 ## Human handoff checklist for a future engagement
 

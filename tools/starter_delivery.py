@@ -41,6 +41,8 @@ def rehearse(scaffold: Path) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "scaffold": str(scaffold.resolve()),
         "policy_sha256": expected,
+        "policy_pin_source": "computed_from_same_local_policy_file_for_rehearsal",
+        "policy_pin_independently_held": False,
         "gate": gate,
         "claims": {
             "buyer_identity_verified": False,
@@ -51,9 +53,10 @@ def rehearse(scaffold: Path) -> dict:
             "payment_verified": False,
         },
         "trust_boundary": (
-            "Local pass/fail rehearsal only. It does not establish buyer authority, "
-            "agent execution, source freshness, independent provenance, payment, "
-            "or acceptance."
+            "The policy digest is computed from this local file for rehearsal; "
+            "it is not an independent buyer pin. This local pass/fail does not "
+            "establish buyer authority, agent execution, source freshness, "
+            "independent provenance, payment, or acceptance."
         ),
     }
     return report

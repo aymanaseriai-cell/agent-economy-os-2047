@@ -38,6 +38,11 @@ class StarterDeliveryTests(unittest.TestCase):
             report = json.loads(report_path.read_text(encoding="utf-8"))
             self.assertTrue(report["gate"]["local_checks_passed"])
             self.assertTrue(report["gate"]["policy_pin_matched"])
+            self.assertEqual(
+                report["policy_pin_source"],
+                "computed_from_same_local_policy_file_for_rehearsal",
+            )
+            self.assertFalse(report["policy_pin_independently_held"])
             for field in report["claims"].values():
                 self.assertFalse(field)
 
