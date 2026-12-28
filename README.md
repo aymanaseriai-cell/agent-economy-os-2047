@@ -15,6 +15,20 @@ This creates a policy example, read-only workflow, handoff artifact and limitati
 note. It performs no network requests, does not contact buyers, and makes no
 acceptance or payment claim.
 
+Prefer a ready-to-run archive? Download the [Buyer Gate Starter Kit v0.2.0](https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.0.zip) and its [SHA-256 file](https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.0.sha256), verify it, then run:
+
+```bash
+curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.0.zip
+curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.0.sha256
+sha256sum -c agent-economy-starter-kit-v0.2.0.sha256
+unzip agent-economy-starter-kit-v0.2.0.zip
+cd agent-economy-starter-kit-v0.2.0
+python3 tools/starter_delivery.py --scaffold generated-starter --json-out delivery-report.json
+```
+
+The report is a local technical rehearsal, not proof of buyer acceptance, agent
+execution, independent provenance, payment, or revenue.
+
 ## Buyer-controlled AI agent acceptance gate — reusable GitHub Action
 
 A free technical integration available at the repository's existing root action **and** standalone `buyer-gate/` action. A buyer first specifies and separately pins a technical acceptance policy; the gate checks files produced by an AI agent, rejects policy substitution and mismatched output, and creates a machine-readable report. **A changed producer-controlled manifest is not independent approval**, and even a passing buyer policy check is not external provenance or proof of execution.
