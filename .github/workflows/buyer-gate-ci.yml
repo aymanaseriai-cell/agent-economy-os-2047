@@ -7,6 +7,8 @@ on:
       - 'tests/test_buyer_gate*.py'
       - 'examples/buyer-gate/**'
       - 'examples/matrix-demo/**'
+      - 'tools/starter_*.py'
+      - 'tests/test_starter_*.py'
       - '.github/workflows/buyer-gate-ci.yml'
   pull_request:
     paths:
@@ -15,6 +17,8 @@ on:
       - 'tests/test_buyer_gate*.py'
       - 'examples/buyer-gate/**'
       - 'examples/matrix-demo/**'
+      - 'tools/starter_*.py'
+      - 'tests/test_starter_*.py'
       - '.github/workflows/buyer-gate-ci.yml'
   workflow_dispatch:
 permissions:
@@ -32,6 +36,22 @@ jobs:
           python-version: '3.12'
       - name: Adversarial local gate tests
         run: python3 -m unittest discover -s tests -p 'test_buyer_gate.py' -v
+      - name: Verify starter scaffold and delivery reporting
+        run: |
+          python3 -m unittest discover -s tests -p 'test_starter_*.py' -v
+          tmp="$(mktemp -d)"
+          python3 tools/starter_scaffold.py --output "$tmp/starter"
+          python3 tools/starter_delivery.py --scaffold "$tmp/starter" --json-out "$tmp/report.json"
+          python3 - "$tmp/report.json" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              report = json.load(handle)
+          assert report["gate"]["local_checks_passed"] is True
+          assert report["policy_pin_independently_held"] is False
+          assert report["claims"]["payment_verified"] is False
+          PY
       - name: Verify offline demo pass and fail
         shell: bash
         run: |
