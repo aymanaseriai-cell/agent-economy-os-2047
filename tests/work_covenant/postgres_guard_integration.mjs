@@ -1,0 +1,72 @@
+// Disposable CI database only. Never run against customer/hosted services.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {compileContract,evaluateContract} from '../../services/agent-work-covenant-2047/core.mjs';
+import {CHALLENGE_SCHEMA,signingMessage,verifyChallengeBoundWork} from '../../services/agent-work-covenant-2047/challenge_guard.mjs';
+import {createPostgresReplayStore} from '../../services/agent-work-covenant-2047/postgres-replay-store.mjs';
+assert.equal(process.env.REPLAY_TEST_ONLY,'1');
+assert.equal(process.env.PGHOST,'127.0.0.1');
+assert.equal(process.env.PGDATABASE,'replay91_ci');
+assert.equal(process.env.PGUSER,'replay_ci');
+const {default:pg}=await import(pathToFileURL(process.env.REPLAY_PG_CLIENT).href);
+const config={host:'127.0.0.1',port:5432,database:'replay91_ci',user:'replay_app_ci',password:'disposable_app_ci_only',max:2,connectionTimeoutMillis:3000,query_timeout:8000};
+const makePool=()=>new pg.Pool(config);
+const b64=a=>Buffer.from(a).toString('base64url');
+async function fixture(task,content='{"ok":true}'){
+  const compiled=await compileContract({task:{title:'Disposable integration',id:task},criteria:[{id:'json',type:'json_pointer_equals',artifact:'data.json',pointer:'/ok',expected:true}]});
+  const submission={artifacts:[{name:'data.json',content}]};
+  const proof=await evaluateContract({...compiled,submission});
+  const pair=await crypto.subtle.generateKey({name:'Ed25519'},true,['sign','verify']);
+  const envelope={schema:CHALLENGE_SCHEMA,audience:'synthetic.example/v1',task_id:task,contract_id:compiled.contract_id,proof_id:proof.proof_id,nonce:'AbCdEfGhIjKlMnOpQrStUv01234567',issued_at:'2026-11-19T12:00:00Z',expires_at:'2026-11-19T12:05:00Z'};
+  const sign=async e=>b64(await crypto.subtle.sign('Ed25519',pair.privateKey,new TextEncoder().encode(signingMessage(e))));
+  return {sign,input:{contract:compiled.contract,contract_id:compiled.contract_id,submission,envelope,signature_b64url:await sign(envelope),trusted_public_key_b64url:b64(await crypto.subtle.exportKey('raw',pair.publicKey)),expected_audience:envelope.audience,expected_task_id:task,expected_nonce:envelope.nonce,now_ms:Date.parse('2026-11-19T12:01:00Z')}};
+}
+function adminScript(name){
+  const sql=readFileSync(new URL('../../services/agent-work-covenant-2047/'+name,import.meta.url),'utf8');
+  execFileSync('psql',['-X','-q','-v','ON_ERROR_STOP=1','-c',sql],{timeout:10000,stdio:'pipe'});
+}
+test('real restricted pools: signed proof race, reconnect and re-sign replay',async()=>{
+  const {input,sign}=await fixture('pg-real-race');
+  const pools=Array.from({length:8},makePool);
+  try{
+    const roles=await pools[0].query("SELECT current_user AS role, rolsuper, rolbypassrls FROM pg_roles WHERE rolname=current_user");
+    assert.equal(roles.rows[0].role,'replay_app_ci');assert.equal(roles.rows[0].rolsuper,false);assert.equal(roles.rows[0].rolbypassrls,false);
+    const settled=await Promise.allSettled(pools.map(pool=>verifyChallengeBoundWork({...input,reserveReplayKey:createPostgresReplayStore(pool)})));
+    assert.equal(settled.filter(x=>x.status==='fulfilled').length,1);
+    assert.equal(settled.filter(x=>x.status==='rejected'&&/replay_detected_or_store_unavailable/.test(String(x.reason))).length,7);
+    const receipt=settled.find(x=>x.status==='fulfilled').value;
+    assert.equal(receipt.payment_verified,false);assert.equal(receipt.buyer_acceptance_verified,false);
+  }finally{await Promise.all(pools.map(p=>p.end()));}
+  const next=makePool();
+  try{
+    const env={...input.envelope,nonce:'0987654321vUtSrQpOnMlKjIhGfEdC'};
+    await assert.rejects(verifyChallengeBoundWork({...input,envelope:env,expected_nonce:env.nonce,signature_b64url:await sign(env),reserveReplayKey:createPostgresReplayStore(next)}),/replay_detected_or_store_unavailable/);
+  }finally{await next.end();}
+});
+test('signed ambiguous JSON rejected before any database reservation',async()=>{
+  const {input}=await fixture('pg-real-ambiguous','{"ok":false,"ok":true}');
+  const pool=makePool();let calls=0;
+  try{
+    const reserve=createPostgresReplayStore(pool);
+    await assert.rejects(verifyChallengeBoundWork({...input,reserveReplayKey:async(...args)=>{calls++;return reserve(...args);}}),/local_evidence_checks_failed/);
+    assert.equal(calls,0);
+  }finally{await pool.end();}
+});
+test('pause denies real pool, resume preserves old claim and allows new',async()=>{
+  const old=await fixture('pg-real-pause-old'), fresh=await fixture('pg-real-pause-new');
+  const pool=makePool(),reserve=createPostgresReplayStore(pool);
+  try{
+    await verifyChallengeBoundWork({...old.input,reserveReplayKey:reserve});
+    adminScript('postgres-replay-pause-review.sql');
+    try{
+      await assert.rejects(verifyChallengeBoundWork({...fresh.input,reserveReplayKey:reserve}),/replay_store_unavailable/);
+      await assert.rejects(pool.query("SELECT replay_key FROM ae_replay_private.claims"),/permission denied/);
+    }finally{adminScript('postgres-replay-resume-review.sql');}
+    await assert.rejects(verifyChallengeBoundWork({...old.input,reserveReplayKey:reserve}),/replay_detected_or_store_unavailable/);
+    const receipt=await verifyChallengeBoundWork({...fresh.input,reserveReplayKey:reserve});
+    assert.equal(receipt.status,'single_use_proof_reference_accepted');
+  }finally{await pool.end();}
+});
