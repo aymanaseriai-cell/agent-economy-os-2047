@@ -18,8 +18,8 @@ acceptance or payment claim.
 Download and verify the latest executable package:
 
 ```bash
-curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.1.zip
-curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.1.sha256
+curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.2.1/agent-economy-starter-kit-v0.2.1.zip
+curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.2.1/agent-economy-starter-kit-v0.2.1.sha256
 sha256sum -c agent-economy-starter-kit-v0.2.1.sha256
 unzip agent-economy-starter-kit-v0.2.1.zip
 cd agent-economy-starter-kit-v0.2.1
