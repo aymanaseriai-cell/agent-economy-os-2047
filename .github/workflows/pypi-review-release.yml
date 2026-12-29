@@ -1,0 +1,114 @@
+# LOCAL DRAFT ONLY. Do not copy to a live workflow or configure a publisher until approved.
+name: PyPI review-only fixture release (manual)
+on:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: 'Exact reviewed version, 0.0.1'
+        required: true
+        type: string
+      publish:
+        description: 'Explicit manual release; false builds/tests only'
+        required: true
+        type: boolean
+        default: false
+      expected_wheel_sha256:
+        description: 'Required for publishing: reviewed preview-run wheel SHA256'
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: aeonomy-fixtures-pypi-review
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && inputs.release_version == '0.0.1'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      wheel_sha256: ${{ steps.verify.outputs.wheel_sha256 }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: e6d491f4dd6c66f3002c2dd1887abf2df9eba28f
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: '3.12.16'
+      - name: Build only the exact reviewed source
+        working-directory: examples/buyer-gate-mcp-fixtures/package-review
+        env:
+          SOURCE_DATE_EPOCH: '1798560000'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = e6d491f4dd6c66f3002c2dd1887abf2df9eba28f
+          python - <<'PY'
+          import pathlib, tomllib
+          p=tomllib.loads(pathlib.Path('pyproject.toml').read_text())['project']
+          assert p['name']=='aeonomy-buyer-gate-fixtures'
+          assert p['version']=='0.0.1'
+          assert p['scripts']['aeonomy-buyer-gate-fixtures']=='aeonomy_buyer_gate_fixtures.cli:run'
+          PY
+          python -m pip install --disable-pip-version-check 'setuptools==84.2.1' 'wheel==0.48.0'
+          python -m pip wheel --no-deps --no-build-isolation --wheel-dir "$RUNNER_TEMP/review-dist" .
+      - name: Test the installed wheel in a disposable environment
+        env:
+          PACKAGE_DIR: examples/buyer-gate-mcp-fixtures/package-review
+        run: |
+          set -euo pipefail
+          python -m venv "$RUNNER_TEMP/fixture-venv"
+          "$RUNNER_TEMP/fixture-venv/bin/python" -m pip install "$RUNNER_TEMP/review-dist/aeonomy_buyer_gate_fixtures-0.0.1-py3-none-any.whl"
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/fixture-venv/bin/python" "$GITHUB_WORKSPACE/$PACKAGE_DIR/verify_installed.py"
+      - name: Record the exact tested artifact; fail closed if publish digest differs
+        id: verify
+        env:
+          PUBLISH_REQUESTED: ${{ inputs.publish }}
+          APPROVED_SHA256: ${{ inputs.expected_wheel_sha256 }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/review-dist"
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 1
+          wheel=aeonomy_buyer_gate_fixtures-0.0.1-py3-none-any.whl
+          test -f "$wheel"
+          sha=$(sha256sum "$wheel" | cut -d ' ' -f 1)
+          if [ "$PUBLISH_REQUESTED" = 'true' ]; then
+            [[ "$APPROVED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+            test "$sha" = "$APPROVED_SHA256"
+          fi
+          echo "wheel_sha256=$sha" >> "$GITHUB_OUTPUT"
+          printf '%s %s\n' "$sha" "$wheel" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        id: upload
+        with:
+          name: tested-fixtures-0.0.1
+          path: ${{ runner.temp }}/review-dist/*.whl
+          if-no-files-found: error
+          retention-days: 7
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.publish == true && inputs.release_version == '0.0.1' && needs.prepare.outputs.wheel_sha256 == inputs.expected_wheel_sha256
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          path: dist
+      - name: Verify only the pre-tested wheel is present
+        env:
+          APPROVED_SHA256: ${{ inputs.expected_wheel_sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$APPROVED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          test "$(find dist -type f | wc -l)" -eq 1
+          printf '%s  %s\n' "$APPROVED_SHA256" dist/aeonomy_buyer_gate_fixtures-0.0.1-py3-none-any.whl | sha256sum -c -
+      - uses: pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b # v1.14.0
+        with:
+          packages-dir: dist/
