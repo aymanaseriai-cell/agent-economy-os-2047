@@ -101,6 +101,7 @@ jobs:
         with:
           artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
           path: dist
+          merge-multiple: true
       - name: Verify only the pre-tested wheel is present
         env:
           APPROVED_SHA256: ${{ inputs.expected_wheel_sha256 }}
