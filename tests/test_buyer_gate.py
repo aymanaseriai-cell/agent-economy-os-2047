@@ -202,5 +202,35 @@ class BuyerPinnedGateTests(unittest.TestCase):
         self.assertEqual(self.run_gate()["errors"], ["POLICY_TOO_LARGE"])
 
 
+class BuyerGateTrialReadmeTests(unittest.TestCase):
+    TRIAL_URL = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/112"
+
+    def setUp(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        _, heading, tail = readme.partition(
+            "## Buyer-controlled AI agent acceptance gate — reusable GitHub Action\n"
+        )
+        self.assertTrue(heading, "Missing Buyer Gate README section")
+        section = tail.split("\n## ", 1)[0]
+        matches = [
+            paragraph for paragraph in section.split("\n\n")
+            if self.TRIAL_URL in paragraph
+        ]
+        self.assertEqual(len(matches), 1, "Expected exactly one current trial entry")
+        self.assertEqual(readme.count(self.TRIAL_URL), 1)
+        self.entry = matches[0]
+
+    def test_trial_starts_with_public_local_python_entry(self):
+        self.assertIn(
+            f"[Run Buyer Gate’s free local Python trial]({self.TRIAL_URL})",
+            self.entry,
+        )
+
+    def test_trial_keeps_bundled_only_and_no_upload_or_payment_boundaries(self):
+        self.assertIn("Use only the bundled synthetic sample.", self.entry)
+        self.assertIn("No uploads or payments.", self.entry)
+        self.assertIn("does not establish independent approval.", self.entry)
+
+
 if __name__ == "__main__":
     unittest.main()
