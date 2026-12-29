@@ -107,8 +107,15 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$APPROVED_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          mapfile -t wheels < <(find dist -type f -name '*.whl')
+          test "${#wheels[@]}" -eq 1
           test "$(find dist -type f | wc -l)" -eq 1
-          printf '%s  %s\n' "$APPROVED_SHA256" dist/aeonomy_buyer_gate_fixtures-0.0.1-py3-none-any.whl | sha256sum -c -
+          wheel="${wheels[0]}"
+          printf '%s  %s\n' "$APPROVED_SHA256" "$wheel" | sha256sum -c -
+          release_wheel="dist/aeonomy_buyer_gate_fixtures-0.0.1-py3-none-any.whl"
+          if [ "$wheel" != "$release_wheel" ]; then
+            mv "$wheel" "$release_wheel"
+          fi
       - uses: pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b # v1.14.0
         with:
           packages-dir: dist/
