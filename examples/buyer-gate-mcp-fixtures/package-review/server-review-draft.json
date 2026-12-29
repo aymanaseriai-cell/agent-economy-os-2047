@@ -9,7 +9,10 @@
       "registryType": "pypi",
       "identifier": "aeonomy-buyer-gate-fixtures",
       "version": "0.0.1",
-      "transport": {"type": "stdio"}
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "uvx"
     }
   ]
 }

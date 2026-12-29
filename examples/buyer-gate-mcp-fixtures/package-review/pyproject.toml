@@ -5,12 +5,19 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aeonomy-buyer-gate-fixtures"
 version = "0.0.1"
-description = "Local fictional evidence review MCP stdio prototype (unpublished candidate)"
+description = "Local fictional evidence review MCP stdio prototype, review only"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = ["mcp==1.29.0"]
+
+[project.scripts]
+aeonomy-buyer-gate-fixtures = "aeonomy_buyer_gate_fixtures.cli:run"
+
+[project.urls]
+"Reviewed source branch" = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/review/buyer-gate-mcp-fixtures-20261229/examples/buyer-gate-mcp-fixtures/package-review"
+"Reviewed source snapshot" = "https://github.com/aymanaseriai-cell/agent-economy-os-2047/tree/80071fe3bd9f4b61b6937e98f17933cb39be884c/examples/buyer-gate-mcp-fixtures/package-review"
 
 [tool.setuptools.packages.find]
 where = ["src"]

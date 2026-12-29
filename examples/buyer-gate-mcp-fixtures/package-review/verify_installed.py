@@ -10,7 +10,11 @@ async def main():
     assert importlib.metadata.version("mcp") == "1.29.0"
     assert Path(f.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     print("INSTALLED IMPORT PASS")
-    params=StdioServerParameters(command=sys.executable,args=["-B","-m","aeonomy_buyer_gate_fixtures"])
+    console = Path(sys.executable).parent / "aeonomy-buyer-gate-fixtures"
+    assert console.is_file()
+    assert tuple(importlib.metadata.entry_points(group="console_scripts", name="aeonomy-buyer-gate-fixtures"))[0].value == "aeonomy_buyer_gate_fixtures.cli:run"
+    print("INSTALLED CONSOLE ENTRY POINT PASS")
+    params=StdioServerParameters(command=str(console),args=[])
     async with stdio_client(params) as (reader,writer):
         async with ClientSession(reader,writer) as session:
             init=await session.initialize()
