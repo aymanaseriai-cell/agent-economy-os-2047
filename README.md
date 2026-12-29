@@ -30,6 +30,12 @@ The result is a local rehearsal only. It does not verify buyer identity,
 authority, agent execution, source freshness, independent provenance, payment,
 or revenue.
 
+## Try a workflow migration check in minutes
+
+Matching final order rows can hide a duplicate accepted confirmation. See the [free 30-second fictional browser replay](https://aymanaseriai-cell.github.io/agent-economy-os-2047/cutover-replay.html), then reproduce the [accepted-delivery evidence rehearsal](examples/cutover-delivery-evidence/README.md) locally. It separates attempts from accepted effects, covers a lost acknowledgement and replay, and checks a distinct order independently. No account, uploads, payment or live message delivery is needed for these examples.
+
+For a real evaluation, first review the [bounded $750 indicative enterprise pilot](docs/ENTERPRISE_EVIDENCE_PILOT.md) or the separate [$49 indicative starter integration](docs/STARTER_INTEGRATION_OFFER.md). Both are nonbinding scope proposals, not checkout or payment authorization. Keep real customer data out of public issues. A fictional local result is not a production cutover decision.
+
 ## Buyer-controlled AI agent acceptance gate — reusable GitHub Action
 
 A free technical integration available at the repository's existing root action **and** standalone `buyer-gate/` action. A buyer first specifies and separately pins a technical acceptance policy; the gate checks files produced by an AI agent, rejects policy substitution and mismatched output, and creates a machine-readable report. **A changed producer-controlled manifest is not independent approval**, and even a passing buyer policy check is not external provenance or proof of execution.
