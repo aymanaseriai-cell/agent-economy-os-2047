@@ -24,6 +24,23 @@ class ChallengeTests(unittest.TestCase):
                 self.assertIn("version-pinned", result)
     def test_missing_consent_fails_closed(self):
         self.assertIsNone(build_response(make_issue(next(iter(SCENARIOS)), checked=False)))
+    def test_consent_must_be_unique_final_permission_field(self):
+        name = next(iter(SCENARIOS))
+        checked = "- [X] " + CONSENT
+        valid = make_issue(name)
+        self.assertIsNotNone(build_response(valid))
+        self.assertIsNotNone(build_response({**valid, "body": valid["body"].replace("\n", "\r\n")}))
+        self.assertIsNotNone(build_response({**valid, "body": valid["body"].replace("- [X]", "- [x]")}))
+        for issue in (
+            make_issue(name, checked=False, context=checked),
+            make_issue(name, checked=False, context="### Public-only permission\n\n" + checked),
+            {**valid, "body": valid["body"].replace("### Public-only permission\n\n", "")},
+            {**valid, "body": valid["body"] + "\n\n### Public-only permission\n\n- [ ] " + CONSENT},
+            {**valid, "body": valid["body"] + "\n\nextra text"},
+        ):
+            with self.subTest(body=issue["body"]):
+                self.assertIsNone(build_response(issue))
+
     def test_unknown_choice_fails_closed(self):
         self.assertIsNone(build_response(make_issue("Attempt a real payment")))
     def test_unknown_next_step_fails_closed(self):
@@ -33,8 +50,22 @@ class ChallengeTests(unittest.TestCase):
         self.assertNotIn("DO_NOT_REPEAT_SECRET_12345", body)
     def test_opted_in_business_case_nonbinding(self):
         x = build_response(make_issue(next(iter(SCENARIOS)), step="Explore a scoped enterprise pilot (no payment)"))
-        self.assertIn("USD $750", x)
-        self.assertIn("non-binding", x)
+        self.assertIn("/issues/112", x)
+        self.assertIn("No quote, contract, order or payment is requested", x)
+        self.assertIn("bundled fictional evidence only", x)
+        self.assertNotIn("USD", x)
+        self.assertNotIn("$750", x)
+        self.assertNotIn("ENTERPRISE_EVIDENCE_PILOT.md", x)
+        self.assertNotIn("template=service-request.yml", x)
+    def test_free_comparison_choice_matches_legacy_response(self):
+        scenario = next(iter(SCENARIOS))
+        current = build_response(make_issue(scenario, step="Compare with the free Buyer Gate evaluation"))
+        legacy = build_response(make_issue(scenario, step="Explore a scoped enterprise pilot (no payment)"))
+        self.assertIsNotNone(current)
+        self.assertEqual(current, legacy)
+        self.assertIn("/issues/112", current)
+        self.assertIsNone(build_response(make_issue(scenario, step="Compare with the free Buyer Gate evaluation", checked=False)))
+
     def test_corrupt_fixture_fails_closed(self):
         path = Path(__file__).resolve().parents[1] / "fixtures" / "handoff-claims-v1" / "handoff_claims_v1_1.json"
         fixture = copy.deepcopy(json.loads(path.read_text(encoding="utf-8")))

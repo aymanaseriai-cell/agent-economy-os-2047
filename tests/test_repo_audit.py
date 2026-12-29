@@ -1,9 +1,10 @@
+import re
 import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'automation'))
 from repo_audit import analyze, markdown_report
-from issue_router import find_repo, build_response
+from issue_router import SERVICE_ACK, TRIAL_URL, find_repo, build_response
 
 
 def fake_fetch(path):
@@ -38,69 +39,82 @@ class RepoAuditTests(unittest.TestCase):
         self.assertIn('100/100', response)
         self.assertIn('No payment is taken', response)
 
-    def test_enterprise_service_routes_to_enterprise_offer(self):
-        choice = "Evaluate agent handoff evidence and buyer acceptance (enterprise audit)"
-        body = "### What service do you want?\n\n" + choice + "\n\n### Public GitHub repository\n\nhttps://github.com/example/demo"
-        response = build_response({"title": "[Service request] public agent evidence review", "body": body}, fetch=fake_fetch)
-        self.assertIn("USD $750", response)
-        self.assertIn("One qualification question", response)
-        self.assertNotIn("USD $49", response)
-        self.assertIn("NOT an invoice", response)
-
-    def test_enterprise_service_without_public_repo_no_incorrect_requirement(self):
-        body = ("### What service do you want?\n\n"
-                "Evaluate agent handoff evidence and buyer acceptance (enterprise audit)"
-                "\n\n### Public GitHub repository\n\n_No response_"
-                "\n\n### Public, non-sensitive scope\n\n"
-                "An AI agent produces a summary and we need reproducible acceptance tests.")
-        response = build_response({"title": "[Service request] enterprise review", "body": body}, fetch=fake_fetch)
-        self.assertIn("USD $750", response)
-        self.assertIn("A public GitHub repository is optional", response)
-        self.assertIn("No automated repository-readiness check was performed", response)
-        self.assertNotIn("Please include a full public repository link", response)
+    def test_acknowledged_service_request_only_routes_to_free_opt_in(self):
+        def unexpected_fetch(path):
+            self.fail("Service requests must not audit repositories")
+        body = ("### Public GitHub repository\n\nhttps://github.com/example/demo\n\n"
+                "### Public, non-sensitive scope\n\nDO_NOT_ECHO\n\n"
+                "### Public submission acknowledgement\n\n- [x] " + SERVICE_ACK)
+        response = build_response({"title": "[Service request] test", "body": body}, fetch=unexpected_fetch)
+        self.assertIn("/issues/112", response)
+        self.assertIn("No quote, order or payment is requested", response)
+        self.assertNotIn("DO_NOT_ECHO", response)
+        self.assertNotIn("USD", response)
         self.assertNotIn("Checklist score", response)
 
-    def test_small_service_without_public_repo_no_incorrect_requirement(self):
-        body = ("### What service do you want?\n\n"
-                "Configure automated agent-evidence integrity checks"
-                "\n\n### Public GitHub repository\n\n_No response_")
-        response = build_response({"title": "[Service request] integration", "body": body}, fetch=fake_fetch)
-        self.assertIn("USD $49", response)
-        self.assertIn("A public GitHub repository is optional", response)
-        self.assertNotIn("Please include a full public repository link", response)
+    def test_service_requires_exact_checked_form_acknowledgement(self):
+        for body in (
+            "", None,
+            "### Public submission acknowledgement\n\n- [ ] " + SERVICE_ACK,
+            "### Unrelated heading\n\n- [x] " + SERVICE_ACK,
+            "### Public submission acknowledgement\n\n- [x] Different words",
+        ):
+            with self.subTest(body=body):
+                self.assertIsNone(build_response({"title": "[Service request] test", "body": body}))
 
-    def test_starter_response_links_scope_and_rehearsal(self):
-        response = build_response({
-            "title": "[Service request] evidence integration",
-            "body": "### What service do you want?\n\nConfigure automated agent-evidence integrity checks"
-        }, fetch=fake_fetch)
-        self.assertIn("USD $49", response)
-        self.assertIn("STARTER_INTEGRATION_OFFER.md", response)
-        self.assertIn("STARTER_DELIVERY_REHEARSAL.md", response)
-        self.assertIn("NOT an invoice", response)
-        self.assertIn("remains free", response)
-        self.assertNotIn("USD $750", response)
+    def test_service_consent_unique_final_field(self):
+        heading = "### Public submission acknowledgement\n\n"
+        accepted = heading + "- [x] " + SERVICE_ACK
+        rejected = heading + "- [ ] " + SERVICE_ACK
+        def unexpected_fetch(path):
+            self.fail("Service intake must not fetch repository data")
+        for body in (accepted, accepted.replace("\n", "\r\n"), accepted.replace("[x]", "[X]")):
+            with self.subTest(body=body):
+                self.assertIn(TRIAL_URL, build_response(
+                    {"title": "[Service request] test", "body": body}, fetch=unexpected_fetch))
+        for body in (
+            accepted + "\n\n" + rejected,
+            rejected + "\n\n" + accepted,
+            accepted + "\n\nExtra text",
+            accepted + "\n- [ ] " + SERVICE_ACK,
+            "### Optional context\n\n- [x] " + SERVICE_ACK + "\n\n" + rejected,
+            "x" * 16001 + "\n\n" + accepted,
+        ):
+            with self.subTest(body=body[:300]):
+                self.assertIsNone(build_response(
+                    {"title": "[Service request] test", "body": body}, fetch=unexpected_fetch))
 
-    def test_unrelated_integration_does_not_claim_starter_scope(self):
-        response = build_response({
-            "title": "[Service request] other work",
-            "body": "### What service do you want?\n\nAdd safer GitHub Actions CI automation"
-        }, fetch=fake_fetch)
-        self.assertIn("Custom integration request", response)
-        self.assertNotIn("STARTER_DELIVERY_REHEARSAL.md", response)
+    def test_service_form_scope_and_router_contract(self):
+        # Check the deliberately small template without adding a YAML dependency.
+        form = (Path(__file__).resolve().parents[1] / ".github" /
+                "ISSUE_TEMPLATE" / "service-request.yml").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r"^  - type: (\w+)$", form, re.M),
+                         ["markdown", "checkboxes"])
+        self.assertIn(TRIAL_URL, form)
+        title = re.search(r'^title: "([^"]+)"$', form, re.M).group(1)
+        self.assertEqual(title, "[Service request] ")
+        heading = re.search(r"^      label: (.+)$", form, re.M).group(1)
+        self.assertEqual(heading, "Public submission acknowledgement")
+        ack = re.search(r"^        - label: (.+)$", form, re.M).group(1)
+        self.assertEqual(ack, SERVICE_ACK)
+        self.assertIn("          required: true", form)
+        def unexpected_fetch(path):
+            self.fail("Free evaluation intake must not fetch repository data")
+        for mark in ("x", "X", " "):
+            with self.subTest(mark=mark):
+                body = f"### {heading}\n\n- [{mark}] {ack}"
+                response = build_response({"title": title + "Example", "body": body},
+                                          fetch=unexpected_fetch)
+                if mark == " ":
+                    self.assertIsNone(response)
+                else:
+                    self.assertIn(TRIAL_URL, response)
+                    self.assertNotIn("USD", response)
 
     def test_free_audit_still_requires_public_repo(self):
         response = build_response({"title": "[Free audit] please check", "body": "_No response_"}, fetch=fake_fetch)
         self.assertIn("Please include a full public repository link", response)
         self.assertNotIn("USD $750", response)
-
-    def test_service_scope_link_is_not_a_repository_request(self):
-        body = ("### Public GitHub repository\n\n_No response_\n\n"
-                "### Public, non-sensitive scope\n\nExample https://github.com/example/demo")
-        def unexpected_fetch(path):
-            self.fail("Must not audit incidental links")
-        response = build_response({"title": "[Service request] demo", "body": body}, fetch=unexpected_fetch)
-        self.assertIn("No automated repository-readiness check was performed", response)
 
     def test_free_audit_rejects_non_repository_url(self):
         for url in ("https://github.com/example/demo/issues/12", "https://github.com/example/demo?x=1"):
@@ -109,15 +123,6 @@ class RepoAuditTests(unittest.TestCase):
                     self.fail("Must not audit a non-repository URL")
                 response = build_response({"title": "[Free audit] demo", "body": url}, fetch=unexpected_fetch)
                 self.assertIn("Please include a full public repository link", response)
-
-    def test_free_preference_overrides_paid_scope(self):
-        body = ("### What service do you want?\n\n"
-                "Evaluate agent handoff evidence and buyer acceptance (enterprise audit)\n\n"
-                "### Preferred next step\n\nHelp integrating the free Buyer Gate")
-        response = build_response({"title": "[Service request] free", "body": body}, fetch=fake_fetch)
-        self.assertIn("Free Buyer Gate integration help", response)
-        self.assertNotIn("USD $750", response)
-        self.assertNotIn("USD $49", response)
 
     def test_does_not_respond_unrelated(self):
         self.assertIsNone(build_response({'title': 'Bug: broken'}))
