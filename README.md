@@ -15,14 +15,14 @@ This creates a policy example, read-only workflow, handoff artifact and limitati
 note. It performs no network requests, does not contact buyers, and makes no
 acceptance or payment claim.
 
-Prefer a ready-to-run archive? Download the [Buyer Gate Starter Kit v0.2.0](https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.0.zip) and its [SHA-256 file](https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.0.sha256), verify it, then run:
+Prefer a ready-to-run archive? Download the [Buyer Gate Starter Kit v0.2.1](https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.1.zip) and its [SHA-256 file](https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.1.sha256), verify it, then run:
 
 ```bash
-curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.0.zip
-curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.0.sha256
-sha256sum -c agent-economy-starter-kit-v0.2.0.sha256
-unzip agent-economy-starter-kit-v0.2.0.zip
-cd agent-economy-starter-kit-v0.2.0
+curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.1.zip
+curl -fLO https://github.com/aymanaseriai-cell/agent-economy-os-2047/releases/download/starter-kit-v0.1.0/agent-economy-starter-kit-v0.2.1.sha256
+sha256sum -c agent-economy-starter-kit-v0.2.1.sha256
+unzip agent-economy-starter-kit-v0.2.1.zip
+cd agent-economy-starter-kit-v0.2.1
 python3 tools/starter_delivery.py --scaffold generated-starter --json-out delivery-report.json
 ```
 
