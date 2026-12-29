@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aeonomy-buyer-gate-fixtures"
+version = "0.0.1"
+description = "Local fictional evidence review MCP stdio prototype (unpublished candidate)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["mcp==1.29.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

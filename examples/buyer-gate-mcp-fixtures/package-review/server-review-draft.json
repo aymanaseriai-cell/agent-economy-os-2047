@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.aymanaseriai-cell/buyer-gate-fixtures",
+  "title": "AEONOMY Buyer Gate Fixtures (unpublished candidate)",
+  "description": "UNPUBLISHED LOCAL REVIEW ONLY. Fixed fictional evidence cases; no external acceptance or payment.",
+  "version": "0.0.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "aeonomy-buyer-gate-fixtures",
+      "version": "0.0.1",
+      "transport": {"type": "stdio"}
+    }
+  ]
+}
