@@ -1,0 +1,28 @@
+name: Evidence verifier | Windows compatibility
+on:
+  pull_request:
+    paths:
+      - verifier.py
+      - tests/test_verifier.py
+      - tests/test_verifier_security.py
+      - evidence-manifest.json
+      - examples/output.txt
+      - .gitattributes
+      - .github/workflows/verifier-portability.yml
+permissions:
+  contents: read
+jobs:
+  windows-verifier:
+    runs-on: windows-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run verifier security and compatibility tests
+        run: python -m unittest discover -s tests -p "test_verifier*.py" -v
+      - name: Verify the canonical bundled manifest
+        run: python verifier.py evidence-manifest.json --root .
