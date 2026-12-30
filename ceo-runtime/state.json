@@ -118,6 +118,13 @@
       "score": 11,
       "tier": "research_only"
     },
+    "https://github.com/CKissinger1988/ClydeVibe/issues/167": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-30",
+      "last_seen_day": "2026-12-30",
+      "score": 11,
+      "tier": "research_only"
+    },
     "https://github.com/CVX-Hull/enactive/issues/987": {
       "days_observed": 2,
       "first_seen_day": "2026-12-25",
@@ -305,13 +312,6 @@
       "first_seen_day": "2026-12-27",
       "last_seen_day": "2026-12-27",
       "score": 9,
-      "tier": "research_only"
-    },
-    "https://github.com/Masterleeaus/Titan-Zero/issues/636": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-19",
-      "last_seen_day": "2026-12-23",
-      "score": 10,
       "tier": "research_only"
     },
     "https://github.com/Millennium-Robotics-Lab/bluecafe/issues/16": {
@@ -1371,6 +1371,13 @@
       "score": 13,
       "tier": "research_only"
     },
+    "https://github.com/iterion-cloud/agora/issues/45": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-30",
+      "last_seen_day": "2026-12-30",
+      "score": 11,
+      "tier": "research_only"
+    },
     "https://github.com/izavdev/flowlens/issues/25": {
       "days_observed": 1,
       "first_seen_day": "2026-12-23",
@@ -1469,13 +1476,6 @@
       "score": 11,
       "tier": "research_only"
     },
-    "https://github.com/kenn-io/kata/issues/1835": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-23",
-      "last_seen_day": "2026-12-23",
-      "score": 10,
-      "tier": "research_only"
-    },
     "https://github.com/kerindo-labs/kerindo-app/issues/18": {
       "days_observed": 2,
       "first_seen_day": "2026-12-29",
@@ -1504,10 +1504,10 @@
       "score": 18,
       "tier": "research_only"
     },
-    "https://github.com/libredb/libredb-studio/issues/3889": {
+    "https://github.com/lhpaul/ai-dev-framework-template/issues/2423": {
       "days_observed": 1,
-      "first_seen_day": "2026-12-23",
-      "last_seen_day": "2026-12-23",
+      "first_seen_day": "2026-12-30",
+      "last_seen_day": "2026-12-30",
       "score": 10,
       "tier": "research_only"
     },
