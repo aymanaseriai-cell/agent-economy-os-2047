@@ -370,6 +370,13 @@
       "score": 14,
       "tier": "research_only"
     },
+    "https://github.com/Noetfield-Systems/WildCrew/issues/2": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-31",
+      "last_seen_day": "2026-12-31",
+      "score": 16,
+      "tier": "research_only"
+    },
     "https://github.com/OWASP/Agentic-Evidence/issues/120": {
       "days_observed": 2,
       "first_seen_day": "2026-12-23",
@@ -440,13 +447,6 @@
       "score": 14,
       "tier": "research_only"
     },
-    "https://github.com/OwO-Workshop/homebrew-owo/issues/21": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-22",
-      "last_seen_day": "2026-12-23",
-      "score": 18,
-      "tier": "research_only"
-    },
     "https://github.com/Pixel-CLI/pixel/issues/1757": {
       "days_observed": 1,
       "first_seen_day": "2026-12-27",
@@ -494,13 +494,6 @@
       "first_seen_day": "2026-12-25",
       "last_seen_day": "2026-12-25",
       "score": 16,
-      "tier": "research_only"
-    },
-    "https://github.com/Satobloc/HsH/issues/3471": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-23",
-      "last_seen_day": "2026-12-23",
-      "score": 15,
       "tier": "research_only"
     },
     "https://github.com/Satobloc/HsH/issues/3480": {
@@ -958,13 +951,6 @@
       "score": 15,
       "tier": "research_only"
     },
-    "https://github.com/canonic2/canonic/issues/854": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-23",
-      "score": 17,
-      "tier": "research_only"
-    },
     "https://github.com/chandrabhan-singh-27d/contract-driven-workflow/issues/5": {
       "days_observed": 1,
       "first_seen_day": "2026-12-25",
@@ -1049,6 +1035,13 @@
       "score": 9,
       "tier": "research_only"
     },
+    "https://github.com/dczerwinskipl/nevo-specflow/issues/611": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-31",
+      "last_seen_day": "2026-12-31",
+      "score": 12,
+      "tier": "research_only"
+    },
     "https://github.com/deepikagandla74/ai-campus-placement-agent/issues/2803": {
       "days_observed": 2,
       "first_seen_day": "2026-12-24",
@@ -1105,13 +1098,6 @@
       "score": 16,
       "tier": "research_only"
     },
-    "https://github.com/docxology/bond-licence_to_kill/issues/15": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-23",
-      "last_seen_day": "2026-12-23",
-      "score": 16,
-      "tier": "research_only"
-    },
     "https://github.com/docxology/bond-never_say_never_again/issues/22": {
       "days_observed": 1,
       "first_seen_day": "2026-12-24",
@@ -1119,25 +1105,11 @@
       "score": 13,
       "tier": "research_only"
     },
-    "https://github.com/docxology/bond-octopussy/issues/13": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-23",
-      "last_seen_day": "2026-12-23",
-      "score": 21,
-      "tier": "research_only"
-    },
     "https://github.com/docxology/bond-quantum_of_solace/issues/20": {
       "days_observed": 1,
       "first_seen_day": "2026-12-24",
       "last_seen_day": "2026-12-24",
       "score": 14,
-      "tier": "research_only"
-    },
-    "https://github.com/docxology/bond-the_living_daylights/issues/12": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-23",
-      "last_seen_day": "2026-12-23",
-      "score": 18,
       "tier": "research_only"
     },
     "https://github.com/docxology/media/issues/14": {
@@ -1280,6 +1252,13 @@
       "score": 9,
       "tier": "research_only"
     },
+    "https://github.com/hassanraza-ai/Swarm/issues/6": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-31",
+      "last_seen_day": "2026-12-31",
+      "score": 14,
+      "tier": "research_only"
+    },
     "https://github.com/henss/campo/issues/316": {
       "days_observed": 1,
       "first_seen_day": "2026-12-27",
@@ -1301,13 +1280,6 @@
       "score": 12,
       "tier": "research_only"
     },
-    "https://github.com/hivecommons/buzzsaw/issues/305": {
-      "days_observed": 2,
-      "first_seen_day": "2026-12-22",
-      "last_seen_day": "2026-12-23",
-      "score": 21,
-      "tier": "research_only"
-    },
     "https://github.com/homelab-0/open-approval/issues/97": {
       "days_observed": 1,
       "first_seen_day": "2026-12-29",
@@ -1322,6 +1294,13 @@
       "score": 10,
       "tier": "research_only"
     },
+    "https://github.com/ifBars/goldeneye-rs/issues/51": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-31",
+      "last_seen_day": "2026-12-31",
+      "score": 12,
+      "tier": "research_only"
+    },
     "https://github.com/ikat5/Smartsales/issues/172": {
       "days_observed": 2,
       "first_seen_day": "2026-12-26",
@@ -1334,13 +1313,6 @@
       "first_seen_day": "2026-12-30",
       "last_seen_day": "2026-12-30",
       "score": 11,
-      "tier": "research_only"
-    },
-    "https://github.com/izavdev/flowlens/issues/25": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-23",
-      "last_seen_day": "2026-12-23",
-      "score": 15,
       "tier": "research_only"
     },
     "https://github.com/jackhtsong/JS-code/issues/8": {
@@ -1400,9 +1372,9 @@
       "tier": "research_only"
     },
     "https://github.com/karanaylawadi/wikipedia-visualizer/issues/36": {
-      "days_observed": 3,
+      "days_observed": 4,
       "first_seen_day": "2026-12-28",
-      "last_seen_day": "2026-12-30",
+      "last_seen_day": "2026-12-31",
       "score": 13,
       "tier": "research_only"
     },
@@ -1581,6 +1553,20 @@
       "score": 13,
       "tier": "research_only"
     },
+    "https://github.com/michael-rechani/foundry-agent-accelerator/issues/1045": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-31",
+      "last_seen_day": "2026-12-31",
+      "score": 12,
+      "tier": "research_only"
+    },
+    "https://github.com/midknight-org/profily/issues/35": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-31",
+      "last_seen_day": "2026-12-31",
+      "score": 12,
+      "tier": "research_only"
+    },
     "https://github.com/mikara89/factory-engineering-lc/issues/7": {
       "days_observed": 1,
       "first_seen_day": "2026-12-28",
@@ -1603,9 +1589,9 @@
       "tier": "research_only"
     },
     "https://github.com/mkilijanek/ARTEX/issues/820": {
-      "days_observed": 1,
+      "days_observed": 2,
       "first_seen_day": "2026-12-30",
-      "last_seen_day": "2026-12-30",
+      "last_seen_day": "2026-12-31",
       "score": 19,
       "tier": "research_only"
     },
@@ -1665,6 +1651,13 @@
       "score": 19,
       "tier": "research_only"
     },
+    "https://github.com/neilsh/stunt-reel/issues/3911": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-31",
+      "last_seen_day": "2026-12-31",
+      "score": 12,
+      "tier": "research_only"
+    },
     "https://github.com/nettrades/nettrades-platform/issues/325": {
       "days_observed": 1,
       "first_seen_day": "2026-12-24",
@@ -1708,9 +1701,9 @@
       "tier": "research_only"
     },
     "https://github.com/oahcom/AiMemoryBrainArchitecture/issues/4033": {
-      "days_observed": 9,
+      "days_observed": 10,
       "first_seen_day": "2026-12-12",
-      "last_seen_day": "2026-12-30",
+      "last_seen_day": "2026-12-31",
       "score": 12,
       "tier": "research_only"
     },
@@ -1733,6 +1726,13 @@
       "first_seen_day": "2026-12-26",
       "last_seen_day": "2026-12-27",
       "score": 17,
+      "tier": "research_only"
+    },
+    "https://github.com/orhunakkan/agentic-library/issues/238": {
+      "days_observed": 1,
+      "first_seen_day": "2026-12-31",
+      "last_seen_day": "2026-12-31",
+      "score": 12,
       "tier": "research_only"
     },
     "https://github.com/paulomac1000/ai-skills/issues/234": {
