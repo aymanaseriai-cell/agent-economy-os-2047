@@ -138,6 +138,12 @@ def inspect(expected_payee=None):
               "sales_verification_scope": "NOT_CHECKED",
               "notes": "Tool callable via unproven lane may coexist with origin-level settlement_required. A ready tool is not a sale.",
               "routes": []}
+    if not isinstance(expected_payee, str) or not re.fullmatch(r"0x[0-9a-fA-F]{40}", expected_payee) or int(expected_payee, 16) == 0:
+        report["independent_receiving_wallet_supplied"] = False
+        report["independent_receiving_wallet_quotes_match"] = None
+        report["all_ready"] = False
+        report["blocked_reason"] = "missing_or_invalid_independent_payee"
+        return report
     for slug, amount, route in ROUTES:
         origin = SUPABASE + "/" + slug
         row = {"slug": slug, "route": route, "origin": origin, "expected_price_usdc": amount / 1_000_000}
@@ -149,7 +155,7 @@ def inspect(expected_payee=None):
             row["index"] = check_index(json.loads(body), origin, amount, route)
             quote_url = origin + (route + "?tx=0x" + "0" * 64 if route == "/api/v1/receipt" else route)
             status, headers, _ = http(quote_url)
-            row["quote"] = check_quote(status, headers, amount, PAYEE if expected_payee is None else expected_payee)
+            row["quote"] = check_quote(status, headers, amount, expected_payee)
         except (OSError, ValueError, urllib.error.URLError, UnicodeError) as exc:
             row["probe_error_type"] = type(exc).__name__
         row["ready_for_unproven_route"] = (
