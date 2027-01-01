@@ -475,6 +475,13 @@
       "score": 18,
       "tier": "research_only"
     },
+    "https://github.com/SPRO-Labs/Gossip/issues/9": {
+      "days_observed": 1,
+      "first_seen_day": "2027-01-01",
+      "last_seen_day": "2027-01-01",
+      "score": 9,
+      "tier": "research_only"
+    },
     "https://github.com/Saifallah-star/AEGIS/issues/21": {
       "days_observed": 1,
       "first_seen_day": "2026-12-25",
@@ -559,6 +566,13 @@
       "score": 14,
       "tier": "research_only"
     },
+    "https://github.com/Starisian-Technologies/sparxstar-code-conformance/issues/128": {
+      "days_observed": 1,
+      "first_seen_day": "2027-01-01",
+      "last_seen_day": "2027-01-01",
+      "score": 9,
+      "tier": "research_only"
+    },
     "https://github.com/StorXNetwork/storx-mcp-gateway/issues/7": {
       "days_observed": 1,
       "first_seen_day": "2026-12-27",
@@ -641,13 +655,6 @@
       "first_seen_day": "2027-01-01",
       "last_seen_day": "2027-01-01",
       "score": 21,
-      "tier": "research_only"
-    },
-    "https://github.com/aamarin/wfctl/issues/1155": {
-      "days_observed": 4,
-      "first_seen_day": "2026-12-17",
-      "last_seen_day": "2026-12-24",
-      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/aamarin/wfctl/issues/1493": {
@@ -1070,25 +1077,11 @@
       "score": 16,
       "tier": "research_only"
     },
-    "https://github.com/docxology/Skillarum/issues/20": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-24",
-      "last_seen_day": "2026-12-24",
-      "score": 13,
-      "tier": "research_only"
-    },
     "https://github.com/docxology/antropy/issues/34": {
       "days_observed": 1,
       "first_seen_day": "2026-12-24",
       "last_seen_day": "2026-12-24",
       "score": 16,
-      "tier": "research_only"
-    },
-    "https://github.com/docxology/bond-never_say_never_again/issues/22": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-24",
-      "last_seen_day": "2026-12-24",
-      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/docxology/bond-quantum_of_solace/issues/20": {
@@ -1110,13 +1103,6 @@
       "first_seen_day": "2026-12-31",
       "last_seen_day": "2027-01-01",
       "score": 18,
-      "tier": "research_only"
-    },
-    "https://github.com/dreamkinRU/drmLLMstudio/issues/159": {
-      "days_observed": 1,
-      "first_seen_day": "2026-12-24",
-      "last_seen_day": "2026-12-24",
-      "score": 13,
       "tier": "research_only"
     },
     "https://github.com/drevendev/Devostasis/issues/128": {
@@ -1644,6 +1630,13 @@
       "score": 19,
       "tier": "research_only"
     },
+    "https://github.com/mylonasc/synirmos/issues/262": {
+      "days_observed": 1,
+      "first_seen_day": "2027-01-01",
+      "last_seen_day": "2027-01-01",
+      "score": 15,
+      "tier": "research_only"
+    },
     "https://github.com/neilsh/stunt-reel/issues/3911": {
       "days_observed": 1,
       "first_seen_day": "2026-12-31",
@@ -1747,6 +1740,13 @@
       "first_seen_day": "2026-12-23",
       "last_seen_day": "2026-12-30",
       "score": 14,
+      "tier": "research_only"
+    },
+    "https://github.com/permitzip/mutinybim/issues/5079": {
+      "days_observed": 1,
+      "first_seen_day": "2027-01-01",
+      "last_seen_day": "2027-01-01",
+      "score": 16,
       "tier": "research_only"
     },
     "https://github.com/perrychapman/OrgAI/issues/122": {
