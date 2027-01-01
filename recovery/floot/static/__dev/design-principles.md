@@ -1,0 +1,1 @@
+A technical evidence instrument: midnight navy, clear teal signal, fine slate borders and tabular details. Dark-only. Generous landing-page pacing with compact proof results. System fonts and monospace identifiers; restrained corner radii, no decorative graphics. Strong contrast, visible focus, clear limitations and honest recovery state. No collection or paid paths.
