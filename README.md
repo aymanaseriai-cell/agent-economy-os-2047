@@ -7,6 +7,8 @@
 
 **Looking for a practical next step?** Install the [free Buyer Gate](buyer-gate/README.md), request a [small, human-led integration](docs/STARTER_INTEGRATION_OFFER.md) with an indicative USD $49 scope, or review the [larger USD $750 pilot hypothesis](docs/ENTERPRISE_EVIDENCE_PILOT.md). These are separate, nonbinding service proposals—not checkout links or payment requests. A public [scope request](https://github.com/aymanaseriai-cell/agent-economy-os-2047/issues/new?template=service-request.yml) is not confidential; share no private code, credentials, or customer data.
 
+**Prefer to see the two service scopes before opening a GitHub issue?** Use the [public ASERIVO Buyer Gate scope selector](https://aserivo.com/buyer-gate/#scope-choices). It is a free, no-collection example of the indicative $49 starter and $750 pilot scopes; it does not submit a request or authorize a purchase. Read the separate scope terms before contacting us.
+
 Generate a bounded starter integration scaffold locally with:
 
 ```bash
